@@ -67,7 +67,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${plusJakartaSans.variable} ${bebasNeue.variable} ${jetbrainsMono.variable} bg-obsidian-950 text-slate-100 antialiased selection:bg-solar-500/30 selection:text-white min-h-screen relative overflow-x-hidden`}
+        className={`${plusJakartaSans.variable} ${bebasNeue.variable} ${jetbrainsMono.variable} bg-surface-canvas text-text-primary antialiased selection:bg-border-subtle selection:text-text-primary min-h-screen relative overflow-x-hidden`}
       >
         <div className="noise-overlay" aria-hidden="true" />
         {children}
