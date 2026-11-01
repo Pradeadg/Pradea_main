@@ -16,118 +16,142 @@ export default function CaseStudies() {
     : CASE_STUDIES.filter(p => p.category === selectedCategory);
 
   return (
-    <section id="work" className="py-24 relative overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 -left-48 w-96 h-96 bg-solar-500/10 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-96 h-96 bg-sky-500/10 rounded-full blur-[100px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="work" className="py-24 sm:py-32 bg-[#141414] text-[#c2c2c2] relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-8">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-solar-500/10 border border-solar-500/20 text-solar-400 text-xs font-mono uppercase tracking-wider">
-              <FolderGit2 className="w-3.5 h-3.5" />
-              <span>Selected Portfolio</span>
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8a8a8a]">
+              <FolderGit2 className="w-3.5 h-3.5 text-[#8a8a8a]" />
+              <span>Selected Works / 01</span>
             </div>
             {/* Copyright (c) Rendy Ariawindana - 081805040354 - rendy.ariawindana@gmail.com */}
-            <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight">
+            <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#dedede] tracking-tight">
               Featured Case Studies &amp; <br className="hidden sm:inline" />
-              <span 
-                className="text-gradient-split heading-glitch"
-                data-text="Digital Products"
-              >
-                Digital Products
-              </span>
+              Digital Products
             </h2>
-            <p className="text-sm sm:text-base text-chrome-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed">
               Selected digital products, SaaS workflows, and scalable design architecture.
             </p>
           </div>
 
-          {/* Clean Category Filter Pills */}
-          <div className="flex flex-wrap gap-1.5 p-1 rounded-xl bg-obsidian-900/80 border border-white/[0.08] backdrop-blur-md self-start md:self-auto">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setSelectedCategory(category)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-all duration-200 ${
-                  selectedCategory === category
-                    ? "bg-solar-500 text-white shadow-sm"
-                    : "text-chrome-400 hover:text-white hover:bg-white/[0.04]"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
+          {/* Minimalist Text Filter Pills (rounded-full) */}
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            {categories.map((category) => {
+              const isSelected = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all duration-200 ${
+                    isSelected
+                      ? "bg-[#dedede] text-[#141414] font-medium"
+                      : "text-[#8a8a8a] hover:text-[#dedede] border border-[#2d2d2d] hover:border-[#393939] bg-transparent"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Simplified, Clean Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Clean Editorial Project Rows separated by 1px hairline border in #2d2d2d */}
+        <div className="border-t border-[#2d2d2d] divide-y divide-[#2d2d2d]">
           {filteredProjects.map((project, idx) => (
-            <div
+            <article
               key={project.id}
               onClick={() => setActiveProject(project)}
-              className="group p-7 rounded-2xl bg-obsidian-900/60 hover:bg-obsidian-900/90 border border-white/[0.08] hover:border-solar-500/40 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 cursor-pointer flex flex-col justify-between space-y-6"
+              className="group py-10 sm:py-14 cursor-pointer transition-colors duration-200"
             >
-              <div className="space-y-4">
-                {/* Top Meta */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono text-solar-400 font-semibold">
-                      0{idx + 1}
-                    </span>
-                    <span className="text-white/20">•</span>
-                    <span className="text-xs font-mono px-2 py-0.5 rounded bg-white/[0.04] text-chrome-300 border border-white/[0.06]">
-                      {project.category}
-                    </span>
+              {/* Split Info Row */}
+              <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-8">
+                {/* Left: Project title (subtle hover translation) + category */}
+                <div className="space-y-3 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-mono text-[#8a8a8a]">
+                    <span className="text-[#dedede] font-medium">0{idx + 1}</span>
+                    <span>/</span>
+                    <span className="uppercase tracking-wider">{project.category}</span>
+                    <span>•</span>
+                    <span>{project.period}</span>
+                    <span>•</span>
+                    <span className="text-[#707070]">{project.clientOrContext}</span>
                   </div>
-                  <span className="text-xs font-mono text-chrome-500">
-                    {project.period}
-                  </span>
-                </div>
 
-                {/* Title & Arrow */}
-                <div className="flex items-start justify-between gap-4">
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-solar-400 transition-colors leading-snug">
-                    {project.title}
+                  <h3 className="font-display font-medium text-2xl sm:text-3xl lg:text-4xl text-[#dedede] group-hover:text-white transition-transform duration-200 group-hover:translate-x-1.5 flex items-center gap-3">
+                    <span>{project.title}</span>
+                    <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#8a8a8a] group-hover:text-[#dedede] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
                   </h3>
-                  <div className="w-8 h-8 rounded-full bg-white/[0.04] group-hover:bg-solar-500 group-hover:text-white text-chrome-400 border border-white/[0.08] flex items-center justify-center shrink-0 transition-all">
-                    <ArrowUpRight className="w-4 h-4 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+
+                  <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed line-clamp-2">
+                    {project.tagline}
+                  </p>
+                </div>
+
+                {/* Right: Impact metrics & tags in #8a8a8a typography */}
+                <div className="flex flex-col lg:items-end gap-4 shrink-0">
+                  {/* Impact Metrics */}
+                  <div className="flex flex-wrap items-center gap-6 lg:gap-8">
+                    {project.metrics.map((m, mIdx) => (
+                      <div key={mIdx} className="text-left lg:text-right">
+                        <div className="font-mono font-semibold text-base sm:text-xl text-[#dedede]">
+                          {m.value}
+                        </div>
+                        <div className="text-[11px] font-mono uppercase tracking-wider text-[#8a8a8a]">
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tags in #8a8a8a typography */}
+                  <div className="flex flex-wrap gap-2 lg:justify-end">
+                    {project.tags.map((tag, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="text-xs font-mono text-[#8a8a8a]"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
+              </div>
 
-                {/* Tagline */}
-                <p className="text-sm text-chrome-400 leading-relaxed line-clamp-2">
-                  {project.tagline}
-                </p>
+              {/* Clean 16:9 preview container with rounded-xl, subtle zoom on hover (scale-[1.02]), remove cyberpunk neon glow effects */}
+              <div className="relative w-full aspect-[16/9] sm:aspect-[21/9] lg:aspect-[16/9] rounded-xl overflow-hidden border border-[#2d2d2d] bg-[#1c1c1c]">
+                <div className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-[1.02] flex flex-col justify-between p-6 sm:p-10">
+                  {/* Subtle architectural background texture */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#242424]/40 via-[#1c1c1c] to-[#141414] pointer-events-none" />
+                  
+                  {/* Top of preview card */}
+                  <div className="relative z-10 flex items-center justify-between text-xs font-mono text-[#8a8a8a]">
+                    <span className="uppercase tracking-widest">{project.category}</span>
+                    <span className="text-[11px] text-[#707070]">{project.deliverables.length} Key Deliverables</span>
+                  </div>
 
-                {/* Key Metrics Chips */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {project.metrics.map((m, mIdx) => (
-                    <span
-                      key={mIdx}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.06] text-xs font-mono text-chrome-300"
-                    >
-                      <span className="text-solar-400 font-bold">{m.value}</span>
-                      <span className="text-chrome-500 text-[11px]">{m.label}</span>
+                  {/* Center editorial overview */}
+                  <div className="relative z-10 max-w-2xl space-y-3">
+                    <span className="inline-block text-xs font-mono uppercase tracking-wider text-[#8a8a8a] bg-[#141414]/90 px-3 py-1 rounded-full border border-[#2d2d2d]">
+                      {project.clientOrContext}
                     </span>
-                  ))}
+                    <h4 className="font-display font-medium text-lg sm:text-2xl text-[#dedede] leading-snug line-clamp-2">
+                      {project.overview}
+                    </h4>
+                  </div>
+
+                  {/* Bottom strip */}
+                  <div className="relative z-10 flex items-center justify-between pt-4 border-t border-[#2d2d2d]/80 text-xs font-mono text-[#8a8a8a]">
+                    <span className="hidden sm:inline">Interactive Deep Dive Available</span>
+                    <span className="text-[#dedede] group-hover:underline flex items-center gap-1 font-medium ml-auto sm:ml-0">
+                      <span>View Case Study</span>
+                      <span>→</span>
+                    </span>
+                  </div>
                 </div>
               </div>
-
-              {/* Clean Footer */}
-              <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                <span className="text-chrome-500 truncate max-w-[200px]">
-                  {project.clientOrContext}
-                </span>
-                <span className="text-solar-400 group-hover:underline flex items-center gap-1 font-semibold">
-                  <span>View Study</span>
-                  <span>→</span>
-                </span>
-              </div>
-            </div>
+            </article>
           ))}
         </div>
 
