@@ -10,6 +10,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        surface: {
+          canvas: "#141414",
+          card: "#1c1c1c",
+          hover: "#242424",
+        },
+        border: {
+          subtle: "#2d2d2d",
+          strong: "#393939",
+        },
+        text: {
+          primary: "#dedede",
+          body: "#c2c2c2",
+          muted: "#8a8a8a",
+        },
+        accent: {
+          gold: "#ffdd1a",
+          green: "#16ca52",
+          "green-glow": "#4af382",
+        },
         background: "#08080C",
         foreground: "#F8FAFC",
         obsidian: {

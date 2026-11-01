@@ -2,6 +2,37 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-neutral-100: #141414;
+  --color-neutral-200: #1c1c1c;
+  --color-neutral-300: #242424;
+  --color-neutral-400: #2d2d2d;
+  --color-neutral-500: #393939;
+  --color-neutral-600: #484848;
+  --color-neutral-700: #707070;
+  --color-neutral-800: #8a8a8a;
+  --color-neutral-900: #c2c2c2;
+  --color-neutral-950: #dedede;
+
+  --color-surface-canvas: var(--color-neutral-100);
+  --color-surface-card: var(--color-neutral-200);
+  --color-surface-hover: var(--color-neutral-300);
+  --color-border-subtle: var(--color-neutral-400);
+  --color-border-strong: var(--color-neutral-500);
+
+  --color-text-primary: var(--color-neutral-950);
+  --color-text-body: var(--color-neutral-900);
+  --color-text-muted: var(--color-neutral-800);
+
+  --color-accent-gold: #ffdd1a;
+  --color-status-green: #16ca52;
+  --color-status-green-glow: #4af382;
+
+  --nav-backdrop-bg: rgba(28, 28, 28, 0.72);
+  --shadow-editorial: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+}
+
+
 /* ─── HERO PRADEA GLITCH EFFECT (MATCHING NAVBAR GLITCH STYLE) ─── */
 .hero-glitch {
   position: relative;
@@ -525,8 +556,8 @@ html {
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: #F1F5F9;
+  background-color: #141414;
+  color: #c2c2c2;
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
   selection-background-color: #FF6600;
