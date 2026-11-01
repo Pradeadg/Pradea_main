@@ -109,7 +109,10 @@ body {
   }
 }
 
-.marquee-track:hover {
+.marquee-track:hover,
+.marquee-track:focus-within,
+.marquee-container:focus-within .marquee-track,
+.marquee-container:focus .marquee-track {
   animation-play-state: paused;
 }
 
@@ -117,6 +120,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none !important;
+    animation-play-state: paused !important;
     transform: none !important;
   }
   .marquee-container {
