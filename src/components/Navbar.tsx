@@ -64,7 +64,12 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-6">
+    <header
+      className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-6"
+      style={{
+        paddingRight: "var(--scrollbar-width, 0px)",
+      }}
+    >
       {/* ─── DESKTOP / TABLET: Centered Floating Pill ─── */}
       <div className="hidden sm:flex pointer-events-auto mx-auto w-full max-w-3xl h-14 items-center justify-between px-6 bg-[#1c1c1c]/75 backdrop-blur-md border border-[#2d2d2d] rounded-full shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all duration-300">
         {/* Brand Mark: Clean 'Adam Teja' minimalist wordmark */}
