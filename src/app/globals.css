@@ -26,101 +26,62 @@
 
   --color-accent-gold: #ffdd1a;
   --color-status-green: #16ca52;
-  --color-status-green-glow: #4af382;
 
   --nav-backdrop-bg: rgba(28, 28, 28, 0.72);
   --shadow-editorial: 0 10px 40px -10px rgba(0, 0, 0, 0.5);
+
+  /* Directional cursor glow custom properties */
+  --mouse-x: 50%;
+  --mouse-y: 50%;
+  --glow-color: rgba(255, 221, 26, 0.08);
+  --glow-radius: 350px;
 }
 
-
-/* ─── HERO PRADEA GLITCH EFFECT (MATCHING NAVBAR GLITCH STYLE) ─── */
-.hero-glitch {
-  position: relative;
-  display: inline-block;
-  user-select: none;
-  animation: hero-glitch-jitter 7s infinite;
-  background: linear-gradient(180deg, #FFFFFF 15%, #F1F5F9 55%, #CBD5E1 85%, #94A3B8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Base editorial styles on html and body */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: #141414;
+  color: #dedede;
 }
 
-/* Slice A */
-.hero-glitch::before {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #FFFFFF 15%, #F8FAFC 55%, #CBD5E1 85%, #94A3B8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  pointer-events: none;
-  animation: hero-glitch-slice-a 7s infinite;
+body {
+  background-color: #141414;
+  color: #dedede;
+  font-family: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
 }
 
-/* Slice B */
-.hero-glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, #FFFFFF 10%, #E2E8F0 50%, #94A3B8 85%, #64748B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  pointer-events: none;
-  animation: hero-glitch-slice-b 7s infinite;
+/* Text selection with subtle accent gold tint */
+::selection {
+  background-color: rgba(255, 221, 26, 0.2);
+  color: #dedede;
 }
 
-@keyframes hero-glitch-jitter {
-  0%, 14.9%, 16.1%, 49.9%, 51.1%, 79.9%, 81.1%, 100% {
-    transform: translate(0, 0) skewX(0deg);
-  }
-  15%   { transform: translate(-0.012em, 0) skewX(-1deg); }
-  15.3% { transform: translate(0.015em, 0.002em) skewX(0.8deg); }
-  15.7% { transform: translate(-0.008em, -0.002em) skewX(-0.4deg); }
-  16%   { transform: translate(0.005em, 0) skewX(0deg); }
-  50%   { transform: translate(0.014em, -0.002em) skewX(1deg); }
-  50.4% { transform: translate(-0.012em, 0.002em) skewX(-0.8deg); }
-  50.8% { transform: translate(0.006em, 0) skewX(0.4deg); }
-  80%   { transform: translate(-0.012em, 0) skewX(-0.8deg); }
-  80.4% { transform: translate(0.012em, 0) skewX(0.8deg); }
+/* Accessible focus ring on :focus-visible */
+:focus-visible {
+  outline: 2px solid #ffdd1a;
+  outline-offset: 2px;
 }
 
-@keyframes hero-glitch-slice-a {
-  0%, 14.9%, 16.2%, 49.9%, 51.2%, 79.9%, 81.2%, 100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  15%   { opacity: 0.95; clip-path: inset(10% 0 65% 0); transform: translate(0.022em, 0); }
-  15.4% { opacity: 0.85; clip-path: inset(45% 0 25% 0); transform: translate(-0.022em, 0); }
-  15.8% { opacity: 0.95; clip-path: inset(70% 0 5% 0); transform: translate(0.018em, 0); }
-  16.1% { opacity: 0; }
-  50%   { opacity: 0.95; clip-path: inset(5% 0 75% 0); transform: translate(-0.025em, 0); }
-  50.5% { opacity: 0.85; clip-path: inset(50% 0 20% 0); transform: translate(0.022em, 0); }
-  51.1% { opacity: 0; }
-  80%   { opacity: 0.95; clip-path: inset(25% 0 45% 0); transform: translate(0.022em, 0); }
-  80.6% { opacity: 0.9; clip-path: inset(60% 0 15% 0); transform: translate(-0.02em, 0); }
+/* Editorial Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-@keyframes hero-glitch-slice-b {
-  0%, 15.1%, 16.3%, 50.1%, 51.3%, 80.1%, 81.3%, 100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  15.2% { opacity: 0.9; clip-path: inset(25% 0 45% 0); transform: translate(-0.022em, 0); }
-  15.6% { opacity: 0.95; clip-path: inset(60% 0 10% 0); transform: translate(0.022em, 0); }
-  16.2% { opacity: 0; }
-  50.2% { opacity: 0.95; clip-path: inset(30% 0 40% 0); transform: translate(0.022em, 0); }
-  50.7% { opacity: 0.9; clip-path: inset(65% 0 5% 0); transform: translate(-0.018em, 0); }
-  51.2% { opacity: 0; }
-  80.2% { opacity: 0.9; clip-path: inset(15% 0 55% 0); transform: translate(-0.022em, 0); }
-  80.8% { opacity: 0.95; clip-path: inset(45% 0 30% 0); transform: translate(0.018em, 0); }
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d2d2d;
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #393939;
 }
 
 /* ─── MARQUEE TICKER ─── */
@@ -144,292 +105,7 @@
   animation-play-state: paused;
 }
 
-/* ─── NAVBAR PRADEA GLITCH EFFECT (BROKEN SCREEN / DIGITAL SLICE) ─── */
-.nav-glitch {
-  position: relative;
-  display: inline-block;
-  user-select: none;
-  animation: nav-glitch-jitter 7s infinite;
-}
-
-.nav-glitch-text {
-  position: relative;
-  display: inline-block;
-  color: #ffffff;
-  transition: text-shadow 0.2s ease, color 0.2s ease;
-}
-
-/* Slice A */
-.nav-glitch::before {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  color: #ffffff;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  pointer-events: none;
-  animation: nav-glitch-slice-a 7s infinite;
-}
-
-/* Slice B */
-.nav-glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  color: #e2e8f0;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  pointer-events: none;
-  animation: nav-glitch-slice-b 7s infinite;
-}
-
-/* Hover effect: fast responsive digital glitch burst */
-.group:hover .nav-glitch,
-.nav-glitch:hover {
-  animation: nav-glitch-hover-jitter 0.35s steps(2, end) infinite;
-}
-
-.group:hover .nav-glitch::before,
-.nav-glitch:hover::before {
-  animation: nav-glitch-hover-slice-a 0.35s steps(2, end) infinite;
-  opacity: 0.95;
-}
-
-.group:hover .nav-glitch::after,
-.nav-glitch:hover::after {
-  animation: nav-glitch-hover-slice-b 0.35s steps(2, end) infinite;
-  opacity: 0.95;
-}
-
-.group:hover .nav-glitch .nav-glitch-text,
-.nav-glitch:hover .nav-glitch-text {
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
-}
-
-/* Ambient keyframes: periodic subtle screen twitch (7s loop) */
-@keyframes nav-glitch-jitter {
-  0%, 14.9%, 16.1%, 49.9%, 51.1%, 79.9%, 81.1%, 100% {
-    transform: translate(0, 0) skewX(0deg);
-  }
-  15%   { transform: translate(-2px, 0) skewX(-1.5deg); }
-  15.3% { transform: translate(2.5px, 0.5px) skewX(1deg); }
-  15.7% { transform: translate(-1.5px, -0.5px) skewX(-0.5deg); }
-  16%   { transform: translate(1px, 0) skewX(0deg); }
-  50%   { transform: translate(2px, -0.5px) skewX(1.5deg); }
-  50.4% { transform: translate(-2px, 0.5px) skewX(-1deg); }
-  50.8% { transform: translate(1px, 0) skewX(0.5deg); }
-  80%   { transform: translate(-2px, 0) skewX(-1deg); }
-  80.4% { transform: translate(2px, 0) skewX(1deg); }
-}
-
-@keyframes nav-glitch-slice-a {
-  0%, 14.9%, 16.2%, 49.9%, 51.2%, 79.9%, 81.2%, 100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  15%   { opacity: 0.9; clip-path: inset(10% 0 65% 0); transform: translate(3px, 0); }
-  15.4% { opacity: 0.8; clip-path: inset(45% 0 25% 0); transform: translate(-3px, 0); }
-  15.8% { opacity: 0.9; clip-path: inset(70% 0 5% 0); transform: translate(2px, 0); }
-  16.1% { opacity: 0; }
-  50%   { opacity: 0.95; clip-path: inset(5% 0 75% 0); transform: translate(-3.5px, 0); }
-  50.5% { opacity: 0.8; clip-path: inset(50% 0 20% 0); transform: translate(3px, 0); }
-  51.1% { opacity: 0; }
-  80%   { opacity: 0.9; clip-path: inset(25% 0 45% 0); transform: translate(3px, 0); }
-  80.6% { opacity: 0.85; clip-path: inset(60% 0 15% 0); transform: translate(-2.5px, 0); }
-}
-
-@keyframes nav-glitch-slice-b {
-  0%, 15.1%, 16.3%, 50.1%, 51.3%, 80.1%, 81.3%, 100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  15.2% { opacity: 0.85; clip-path: inset(25% 0 45% 0); transform: translate(-3px, 0); }
-  15.6% { opacity: 0.9; clip-path: inset(60% 0 10% 0); transform: translate(3px, 0); }
-  16.2% { opacity: 0; }
-  50.2% { opacity: 0.9; clip-path: inset(30% 0 40% 0); transform: translate(3px, 0); }
-  50.7% { opacity: 0.85; clip-path: inset(65% 0 5% 0); transform: translate(-2px, 0); }
-  51.2% { opacity: 0; }
-  80.2% { opacity: 0.85; clip-path: inset(15% 0 55% 0); transform: translate(-3px, 0); }
-  80.8% { opacity: 0.9; clip-path: inset(45% 0 30% 0); transform: translate(2px, 0); }
-}
-
-/* Fast hover glitch keyframes */
-@keyframes nav-glitch-hover-jitter {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-2px, 1px) skewX(-1.5deg); }
-  50% { transform: translate(2px, -1px) skewX(1.5deg); }
-  75% { transform: translate(-1.5px, -0.5px) skewX(0.5deg); }
-  100% { transform: translate(1px, 0.5px) skewX(-1deg); }
-}
-
-@keyframes nav-glitch-hover-slice-a {
-  0% { opacity: 0.9; clip-path: inset(15% 0 55% 0); transform: translate(3px, 0); }
-  33% { opacity: 0.7; clip-path: inset(50% 0 20% 0); transform: translate(-3px, 0); }
-  66% { opacity: 0.9; clip-path: inset(5% 0 75% 0); transform: translate(2px, 0); }
-  100% { opacity: 0.8; clip-path: inset(70% 0 5% 0); transform: translate(-2px, 0); }
-}
-
-@keyframes nav-glitch-hover-slice-b {
-  0% { opacity: 0.8; clip-path: inset(40% 0 30% 0); transform: translate(-3px, 0); }
-  33% { opacity: 0.9; clip-path: inset(10% 0 60% 0); transform: translate(3px, 0); }
-  66% { opacity: 0.75; clip-path: inset(65% 0 10% 0); transform: translate(-2.5px, 0); }
-  100% { opacity: 0.85; clip-path: inset(25% 0 45% 0); transform: translate(2.5px, 0); }
-}
-
-/* ==========================================================================
-   SECTION HEADING GLITCH SYSTEM
-   Copyright (c) Rendy Ariawindana - 081805040354 - rendy.ariawindana@gmail.com
-   ========================================================================== */
-
-.heading-glitch {
-  position: relative;
-  display: inline-block;
-  cursor: pointer;
-  user-select: none;
-  animation: heading-glitch-jitter 8s infinite;
-}
-
-.heading-glitch::before,
-.heading-glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  background: inherit;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  opacity: 0;
-}
-
-/* Ambient periodic slice A */
-@keyframes heading-glitch-slice-a {
-  0%, 19.9%, 21.2%, 59.9%, 61.2%, 89.9%, 91.2%, 100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  20%   { opacity: 0.95; clip-path: inset(15% 0 55% 0); transform: translate(3px, -1px); }
-  20.4% { opacity: 0.85; clip-path: inset(55% 0 20% 0); transform: translate(-3px, 1px); }
-  20.8% { opacity: 0.9; clip-path: inset(75% 0 5% 0); transform: translate(2px, 0); }
-  21.1% { opacity: 0; }
-  60%   { opacity: 0.95; clip-path: inset(8% 0 70% 0); transform: translate(-3px, 0); }
-  60.5% { opacity: 0.85; clip-path: inset(45% 0 25% 0); transform: translate(3px, -1px); }
-  61.1% { opacity: 0; }
-  90%   { opacity: 0.95; clip-path: inset(25% 0 45% 0); transform: translate(3px, 1px); }
-  90.6% { opacity: 0.85; clip-path: inset(65% 0 10% 0); transform: translate(-2px, 0); }
-}
-
-/* Ambient periodic slice B */
-@keyframes heading-glitch-slice-b {
-  0%, 20.1%, 21.3%, 60.1%, 61.3%, 90.1%, 91.3%, 100% {
-    opacity: 0;
-    transform: translate(0, 0);
-  }
-  20.2% { opacity: 0.9; clip-path: inset(30% 0 40% 0); transform: translate(-3px, 0); }
-  20.6% { opacity: 0.85; clip-path: inset(65% 0 10% 0); transform: translate(3px, 0); }
-  21.2% { opacity: 0; }
-  60.2% { opacity: 0.95; clip-path: inset(20% 0 50% 0); transform: translate(3px, 0); }
-  60.7% { opacity: 0.85; clip-path: inset(70% 0 5% 0); transform: translate(-2px, 1px); }
-  61.2% { opacity: 0; }
-  90.2% { opacity: 0.9; clip-path: inset(10% 0 65% 0); transform: translate(-3px, 0); }
-  90.8% { opacity: 0.95; clip-path: inset(50% 0 25% 0); transform: translate(2px, -1px); }
-}
-
-@keyframes heading-glitch-jitter {
-  0%, 19.9%, 21.2%, 59.9%, 61.2%, 89.9%, 91.2%, 100% {
-    transform: translate(0, 0) skewX(0deg);
-  }
-  20%   { transform: translate(-2px, 0) skewX(-1.5deg); }
-  20.4% { transform: translate(2.5px, 0.5px) skewX(1deg); }
-  20.8% { transform: translate(-1.5px, 0) skewX(-0.5deg); }
-  21.1% { transform: translate(0, 0) skewX(0deg); }
-  60%   { transform: translate(2px, -0.5px) skewX(1.5deg); }
-  60.5% { transform: translate(-2px, 0.5px) skewX(-1deg); }
-  61%   { transform: translate(0, 0) skewX(0deg); }
-  90%   { transform: translate(-2px, 0) skewX(-1deg); }
-  90.5% { transform: translate(2px, 0) skewX(1deg); }
-}
-
-/* Fast responsive hover glitch burst */
-.heading-glitch:hover {
-  animation: heading-glitch-hover-jitter 0.35s steps(2, end) infinite;
-}
-.heading-glitch:hover::before {
-  animation: heading-glitch-hover-slice-a 0.35s steps(2, end) infinite;
-  opacity: 0.95;
-}
-.heading-glitch:hover::after {
-  animation: heading-glitch-hover-slice-b 0.35s steps(2, end) infinite;
-  opacity: 0.95;
-}
-
-@keyframes heading-glitch-hover-jitter {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-2px, 1px) skewX(-1.5deg); }
-  50% { transform: translate(2px, -1px) skewX(1.5deg); }
-  75% { transform: translate(-1.5px, -0.5px) skewX(0.5deg); }
-  100% { transform: translate(1px, 0.5px) skewX(-1deg); }
-}
-
-@keyframes heading-glitch-hover-slice-a {
-  0% { opacity: 0.9; clip-path: inset(15% 0 55% 0); transform: translate(3px, 0); }
-  33% { opacity: 0.7; clip-path: inset(50% 0 20% 0); transform: translate(-3px, 0); }
-  66% { opacity: 0.9; clip-path: inset(5% 0 75% 0); transform: translate(2px, 0); }
-  100% { opacity: 0.8; clip-path: inset(70% 0 5% 0); transform: translate(-2px, 0); }
-}
-
-@keyframes heading-glitch-hover-slice-b {
-  0% { opacity: 0.8; clip-path: inset(40% 0 30% 0); transform: translate(-3px, 0); }
-  33% { opacity: 0.9; clip-path: inset(10% 0 60% 0); transform: translate(3px, 0); }
-  66% { opacity: 0.75; clip-path: inset(65% 0 10% 0); transform: translate(-2.5px, 0); }
-  100% { opacity: 0.85; clip-path: inset(25% 0 45% 0); transform: translate(2.5px, 0); }
-}
-
-/* ─── RETRO 70s CRT TV GLITCH ─── */
-@keyframes crt-scan-sweep {
-  0% { top: -10%; opacity: 0; }
-  10% { opacity: 0.6; }
-  90% { opacity: 0.6; }
-  100% { top: 110%; opacity: 0; }
-}
-
-@keyframes crt-screen-flicker {
-  0%, 100% { opacity: 0.98; }
-  25% { opacity: 1; }
-  50% { opacity: 0.95; }
-  75% { opacity: 1; }
-  92% { opacity: 0.89; }
-  94% { opacity: 1; }
-}
-
-@keyframes crt-glitch-displacement {
-  0%, 89%, 93%, 100% { transform: translateX(0); }
-  90% { transform: translateX(-2px) skewX(-1deg); }
-  91% { transform: translateX(2.5px) skewX(1deg); }
-  92% { transform: translateX(-1px); }
-}
-
-.crt-scan-line {
-  animation: crt-scan-sweep 3.5s linear infinite;
-}
-
-.crt-flicker {
-  animation: crt-screen-flicker 0.2s infinite;
-}
-
-.crt-glitch {
-  animation: crt-glitch-displacement 4.5s infinite;
-}
-
-/* ─── GENTLE WATER WAVE RIPPLES (GELOMBANG AIR) ───
-   Copyright (c) Rendy Ariawindana - 081805040354 - rendy.ariawindana@gmail.com */
+/* ─── GENTLE WATER WAVE RIPPLES (GELOMBANG AIR) ─── */
 @keyframes ai-water-ripple-1 {
   0% {
     transform: scale(0.95);
@@ -518,7 +194,7 @@
   backface-visibility: hidden;
 }
 
-/* ─── BOT EYE BLINKING ANIMATION (SNAPPY NATURAL 3.5s CYCLE) ─── */
+/* ─── BOT EYE BLINKING ANIMATION ─── */
 @keyframes bot-eye-blink {
   0%, 93%, 100% {
     transform: scaleY(1);
@@ -537,165 +213,7 @@
   will-change: transform;
 }
 
-:root {
-  --bg-primary: #070709;
-  --bg-secondary: #0D0E15;
-  --bg-card: rgba(18, 19, 28, 0.7);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-solar: rgba(255, 102, 0, 0.3);
-  --solar-primary: #FF6600;
-  --solar-amber: #FF9500;
-  --chrome-silver: #E2E8F0;
-  --chrome-cool: #94A3B8;
-  --cyber-cyan: #38BDF8;
-}
-
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
-body {
-  background-color: #141414;
-  color: #c2c2c2;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  overflow-x: hidden;
-  selection-background-color: #FF6600;
-  selection-color: #FFFFFF;
-}
-
-::selection {
-  background-color: rgba(255, 102, 0, 0.4);
-  color: #FFFFFF;
-}
-
-/* Custom Cyber Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: #070709;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 102, 0, 0.3);
-  border-radius: 9999px;
-  transition: background 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 102, 0, 0.7);
-}
-
-/* Kinetic Background Grid */
-.cyber-grid-bg {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.radial-mask {
-  mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 70%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 0%, #000 70%, transparent 100%);
-}
-
-/* Glassmorphism Styles */
-.glass-panel {
-  background: rgba(13, 14, 21, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-}
-
-.glass-panel-solar {
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.08) 0%, rgba(13, 14, 21, 0.8) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 102, 0, 0.2);
-  box-shadow: 0 10px 40px -10px rgba(255, 102, 0, 0.15);
-}
-
-.glass-panel-chrome {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(13, 14, 21, 0.85) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(226, 232, 240, 0.15);
-  box-shadow: 0 10px 40px -10px rgba(56, 189, 248, 0.1);
-}
-
-/* Typography Gradient Utilities */
-.text-gradient-solar {
-  background: linear-gradient(135deg, #FFFFFF 0%, #FF9500 50%, #FF6600 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-chrome {
-  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 50%, #94A3B8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-gradient-split {
-  background: linear-gradient(110deg, #FF7A00 0%, #FFA84A 28%, #F59E0B 48%, #0EA5E9 78%, #0284C7 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Editorial Ghosting & Double Exposure Visuals */
-.ghost-container {
-  position: relative;
-  overflow: hidden;
-}
-
-.ghost-trail-warm {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: screen;
-  filter: blur(6px);
-  opacity: 0.55;
-  transform: translate(-10px, 4px) scale(1.02);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-.ghost-trail-cool {
-  position: absolute;
-  inset: 0;
-  mix-blend-mode: screen;
-  filter: blur(8px) hue-rotate(180deg);
-  opacity: 0.45;
-  transform: translate(12px, -6px) scale(0.98);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: none;
-}
-
-/* Glowing Orbs */
-.orb-solar {
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(255, 102, 0, 0.28) 0%, rgba(255, 102, 0, 0.05) 50%, transparent 70%);
-  filter: blur(50px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.orb-cool {
-  position: absolute;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(148, 163, 184, 0.05) 50%, transparent 70%);
-  filter: blur(50px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Noise overlay */
+/* Editorial subtle noise texture */
 .noise-overlay {
   position: fixed;
   inset: 0;
