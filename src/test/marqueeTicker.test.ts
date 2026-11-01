@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+// @ts-ignore TS5097: Node native runner requires .ts extension for ESM resolution
 import { TOOL_STACK, SKILL_CATEGORIES } from "../data/portfolioData.ts";
 
 const __filename = fileURLToPath(import.meta.url);
