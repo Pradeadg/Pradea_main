@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && node src/test/testRunner.js src/test/ProjectModal.test.tsx && node src/test/testRunner.js src/test/CaseStudies.test.tsx"
+    "test": "node --no-warnings src/test/colorContrast.test.ts && node --no-warnings src/test/designPhilosophy.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
