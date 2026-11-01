@@ -84,13 +84,13 @@ body {
   background: #393939;
 }
 
-/* ─── MARQUEE TICKER ─── */
+/* ─── MARQUEE TICKER (TASK-024, TASK-026, TASK-027) ─── */
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-33.333333%);
+    transform: translate3d(-33.333333%, 0, 0);
   }
 }
 
@@ -101,8 +101,27 @@ body {
   will-change: transform;
 }
 
+/* Pause on hover for fine-pointer devices (pointer: fine) */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-track:hover,
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* Reduced motion override for ticker (Requirement 2.5) */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .marquee-container {
+    overflow-x: auto;
+  }
 }
 
 /* ─── GENTLE WATER WAVE RIPPLES (GELOMBANG AIR) ─── */
