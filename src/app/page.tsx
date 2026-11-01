@@ -14,7 +14,7 @@ import RetroAIBot from "@/components/RetroAIBot";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-surface-canvas text-text-primary flex flex-col">
+<main className="relative min-h-screen bg-surface-canvas text-text-primary flex flex-col">
       {/* Sticky Navigation Bar */}
       <Navbar />
 

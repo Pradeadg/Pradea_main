@@ -57,7 +57,7 @@ export default function RootLayout({
       className="dark scroll-smooth bg-surface-canvas text-text-primary selection:bg-accent-gold/20 selection:text-text-primary antialiased"
     >
       <body
-        className={`${plusJakartaSans.variable} bg-surface-canvas text-text-primary selection:bg-accent-gold/20 selection:text-text-primary antialiased min-h-screen relative overflow-x-hidden`}
+className={`${plusJakartaSans.variable} bg-surface-canvas text-text-primary selection:bg-accent-gold/20 selection:text-text-primary antialiased min-h-screen relative overflow-x-hidden`}
       >
         <div className="noise-overlay" aria-hidden="true" />
         {children}
