@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --no-warnings src/test/colorContrast.test.ts && node --no-warnings src/test/designPhilosophy.test.ts"
+    "test": "node --no-warnings src/test/colorContrast.test.ts && node --no-warnings src/test/designPhilosophy.test.ts && node --no-warnings src/test/marqueeTicker.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
