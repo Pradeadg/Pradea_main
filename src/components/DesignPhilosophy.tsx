@@ -53,7 +53,7 @@ export default function DesignPhilosophy() {
       id="philosophy" 
       className="py-24 sm:py-32 bg-[#141414] text-[#c2c2c2] relative border-b border-[#2d2d2d]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ─── SECTION HEADER: Editorial Pill Badge, Title & Philosophy Quote ─── */}
         <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20 space-y-4">
@@ -111,7 +111,7 @@ export default function DesignPhilosophy() {
           </div>
         </div>
 
-        {/* ─── TIER B: 4-Stage End-to-End Product Design Lifecycle Framework ─── */}
+I'll read the conflict in the file so the merged lines match the current side exactly.        {/* ─── TIER B: 4-Stage End-to-End Product Design Lifecycle Framework ─── */}
         <div className="p-6 sm:p-8 lg:p-10 rounded-2xl bg-[#1c1c1c] border border-[#2d2d2d] shadow-2xl">
           {/* Bento Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-[#2d2d2d] gap-4">
