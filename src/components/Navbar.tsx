@@ -137,22 +137,14 @@ export default function Navbar() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-6 transition-[margin,padding] duration-200"
+      className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-6"
       style={{
-        marginRight: "var(--scrollbar-width, 0px)",
+        paddingRight: "var(--scrollbar-width, 0px)",
       }}
-      data-scrollbar-compensation="true"
     >
-      {/* ─── DESKTOP: Centered Floating Navigation Pill Dock (>= 1024px) ─── */}
-      <div
-        className={`hidden lg:flex pointer-events-auto mx-auto w-full max-w-5xl h-14 items-center justify-between px-6 rounded-full transition-all duration-300 ${
-          isScrolled
-            ? "backdrop-blur-md bg-[rgba(28,28,28,0.72)] border border-[#2d2d2d] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
-            : "bg-transparent border border-transparent shadow-none"
-        }`}
-        data-viewport="desktop"
-      >
-        {/* Monogram: "AT / PRADEA" */}
+      {/* ─── DESKTOP / TABLET: Centered Floating Pill ─── */}
+      <div className="hidden sm:flex pointer-events-auto mx-auto w-full max-w-3xl h-14 items-center justify-between px-6 bg-[#1c1c1c]/75 backdrop-blur-md border border-[#2d2d2d] rounded-full shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all duration-300">
+        {/* Brand Mark: Clean 'Adam Teja' minimalist wordmark */}
         <a
           href="#"
           onClick={(e) => handleNavClick(e, "#")}

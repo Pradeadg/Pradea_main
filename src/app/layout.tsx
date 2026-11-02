@@ -1,23 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Bebas_Neue, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta",
-  display: "swap",
-});
-
-const bebasNeue = Bebas_Neue({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-bebas",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -65,9 +52,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html
+      lang="en"
+      className="dark scroll-smooth bg-surface-canvas text-text-primary selection:bg-accent-gold/20 selection:text-text-primary antialiased"
+    >
       <body
-        className={`${plusJakartaSans.variable} ${bebasNeue.variable} ${jetbrainsMono.variable} bg-obsidian-950 text-slate-100 antialiased selection:bg-solar-500/30 selection:text-white min-h-screen relative overflow-x-hidden`}
+className={`${plusJakartaSans.variable} bg-surface-canvas text-text-primary selection:bg-accent-gold/20 selection:text-text-primary antialiased min-h-screen relative overflow-x-hidden`}
       >
         <div className="noise-overlay" aria-hidden="true" />
         {children}
