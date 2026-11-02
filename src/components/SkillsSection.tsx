@@ -10,11 +10,105 @@ import {
   Palette
 } from "lucide-react";
 
-export default function SkillsSection() {
-  // Triple tool stack for seamless infinite marquee loop
-  const TOOL_MARQUEE = [...TOOL_STACK, ...TOOL_STACK, ...TOOL_STACK];
+/**
+ * Geometric SVG for Figma matching Lucide icon stroke weight and geometry.
+ * Lucide does not ship trademark brand logos.
+ */
+function FigmaIcon({ className, ...props }: React.ComponentProps<"svg">) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z" />
+      <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z" />
+      <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z" />
+      <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z" />
+      <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z" />
+    </svg>
+  );
+}
+
+const TOOL_ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  Figma: FigmaIcon,
+  Image: ImageIcon,
+  PenTool: PenTool,
+  Layout: Layout,
+  GitFork: GitFork,
+  FileText: FileText,
+  CheckSquare: CheckSquare,
+  Palette: Palette,
+  Video: Video,
+  Printer: Printer,
+};
+
+interface ToolCardProps {
+  tool: (typeof TOOL_STACK)[number];
+}
+
+/**
+ * Bento card representing a single tool stack item.
+ * Integrated with useCursorGlow for directional radial glow positioning
+ * and tactile scale: 1.02 hover transition on fine-pointer screens.
+ */
+export function ToolCard({ tool }: ToolCardProps) {
+  const cardRef = useCursorGlow<HTMLDivElement>({
+    glowColor: "rgba(255, 221, 26, 0.08)",
+    glowRadius: "300px",
+  });
+
+  const IconComponent = TOOL_ICON_MAP[tool.icon] || Wrench;
 
   return (
+    <div
+      ref={cardRef}
+      data-testid="tool-card"
+      data-proficiency={tool.proficiency}
+      className="group relative rounded-2xl bg-[#1c1c1c] border border-[#2d2d2d] p-5 sm:p-6 overflow-hidden transition-all duration-300 ease-out hover:border-[#393939] [@media(hover:hover)_and_(pointer:fine)]:hover:scale-[1.02] motion-reduce:hover:scale-100 motion-reduce:transition-none cursor-default"
+    >
+      {/* Directional Cursor Glow Overlay */}
+      <div
+        data-testid="tool-card-glow"
+        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+        style={{
+          background:
+            "radial-gradient(var(--glow-radius, 300px) circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--glow-color, rgba(255, 221, 26, 0.08)), transparent 80%)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Card Content */}
+      <div className="relative z-10 flex flex-col justify-between h-full space-y-5">
+        {/* Top: Icon + Proficiency Tier Tag */}
+        <div className="flex items-center justify-between">
+          <div className="w-10 h-10 rounded-xl bg-[#141414] border border-[#2d2d2d] flex items-center justify-center text-[#dedede] group-hover:text-[#ffdd1a] group-hover:border-[#ffdd1a]/30 transition-colors duration-300">
+            <IconComponent className="w-5 h-5" />
+          </div>
+          <span
+            data-testid="proficiency-tag"
+            className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+              tool.proficiency === "Expert"
+                ? "bg-[#ffdd1a]/10 text-[#ffdd1a] border-[#ffdd1a]/25 font-medium"
+                : "bg-[#141414] text-[#8a8a8a] border-[#2d2d2d]"
+            }`}
+          >
+            {tool.proficiency}
+          </span>
+        </div>
+
+        {/* Bottom: Tool Name & Categorical Label */}
+        <div className="space-y-1">
+          <h4 className="font-display font-medium text-base text-[#dedede] tracking-tight group-hover:text-white transition-colors">
+            {tool.name}
+          </h4>
+          <p className="text-xs font-mono text-[#8a8a8a]">
+            {tool.category}
     <section 
       id="skills" 
       className="py-24 bg-surface-canvas text-text-body relative overflow-hidden border-b border-border-subtle"
@@ -35,6 +129,10 @@ export default function SkillsSection() {
             Over 6 years of honed discipline in end-to-end product thinking, heuristic research, design systems, and visual creative direction.
           </p>
         </div>
+      </div>
+    </div>
+  );
+}
 
         {/* ─── Core Competencies Cards (No Progress Bars) ─── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
@@ -44,7 +142,6 @@ export default function SkillsSection() {
               className="p-7 sm:p-8 rounded-3xl bg-surface-card border border-border-subtle hover:border-border-strong transition-colors duration-300 flex flex-col justify-between"
             >
               <div className="space-y-6">
-                
                 {/* Category Header */}
                 <div className="space-y-2 pb-5 border-b border-border-subtle">
                   <div className="flex items-center justify-between">
@@ -65,9 +162,9 @@ export default function SkillsSection() {
                   </p>
                 </div>
 
-                {/* Modern Capability Badges Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {cat.skills.map((skill, sIdx) => (
+                {/* Minimal Hairline Metric Meters List */}
+                <div className="space-y-4">
+                  {cat.skills.map((skill) => (
                     <div
                       key={sIdx}
                       className="p-3 rounded-xl bg-surface-hover border border-border-subtle hover:border-border-strong transition-colors duration-200 flex items-center justify-between gap-2"
@@ -85,7 +182,6 @@ export default function SkillsSection() {
                     </div>
                   ))}
                 </div>
-
               </div>
 
               {/* Card Bottom Meta */}
@@ -96,7 +192,6 @@ export default function SkillsSection() {
                 </span>
                 <span className="text-accent-gold font-semibold">6+ Years Active</span>
               </div>
-
             </div>
           ))}
         </div>
@@ -116,7 +211,6 @@ export default function SkillsSection() {
             <span className="w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse" />
             <span>Daily Production Workflow Ready</span>
           </div>
-        </div>
 
         {/* Full-width strip across the whole screen */}
         <div 
@@ -153,7 +247,6 @@ export default function SkillsSection() {
           </div>
         </div>
       </div>
-
     </section>
   );
 }
