@@ -19,7 +19,7 @@
 
 
 
-    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts"
+    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts && node src/test/testRunner.js src/test/heroSection.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
