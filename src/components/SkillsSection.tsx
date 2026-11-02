@@ -2,12 +2,22 @@
 
 import React from "react";
 import { SKILL_CATEGORIES, TOOL_STACK } from "@/data/portfolioData";
-import { 
-  Wrench, 
-  CheckCircle2, 
-  Cpu, 
-  Compass, 
-  Palette
+import { useCursorGlow } from "@/hooks/useCursorGlow";
+import {
+  CheckCircle2,
+  CheckSquare,
+  Compass,
+  Cpu,
+  FileText,
+  GitFork,
+  Image as ImageIcon,
+  Layout,
+  Palette,
+  PenTool,
+  Printer,
+  Sparkles,
+  Video,
+  Wrench,
 } from "lucide-react";
 
 /**
@@ -109,24 +119,6 @@ export function ToolCard({ tool }: ToolCardProps) {
           </h4>
           <p className="text-xs font-mono text-[#8a8a8a]">
             {tool.category}
-    <section 
-      id="skills" 
-      className="py-24 bg-surface-canvas text-text-body relative overflow-hidden border-b border-border-subtle"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-surface-card border border-border-subtle text-text-muted text-xs font-mono uppercase tracking-wider">
-            <Cpu className="w-3.5 h-3.5 text-text-muted" />
-            <span>Core Competencies &amp; Toolkit</span>
-          </div>
-          {/* Copyright (c) Rendy Ariawindana - 081805040354 - rendy.ariawindana@gmail.com */}
-          <h2 className="font-display font-medium text-3xl sm:text-5xl text-text-primary tracking-tight">
-            Crafted for Precision &amp; Scale
-          </h2>
-          <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-            Over 6 years of honed discipline in end-to-end product thinking, heuristic research, design systems, and visual creative direction.
           </p>
         </div>
       </div>
@@ -134,30 +126,62 @@ export function ToolCard({ tool }: ToolCardProps) {
   );
 }
 
-        {/* ─── Core Competencies Cards (No Progress Bars) ─── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
+export default function SkillsSection() {
+  return (
+    <section
+      id="skills"
+      data-testid="skills-section"
+      className="py-24 sm:py-32 bg-[#141414] text-[#c2c2c2] relative border-b border-[#2d2d2d]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#8a8a8a]">
+              <Cpu className="w-3.5 h-3.5 text-[#8a8a8a]" />
+              <span>Competencies &amp; Tooling / 03</span>
+            </div>
+            {/* Copyright (c) Rendy Ariawindana - 081805040354 - rendy.ariawindana@gmail.com */}
+            <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#dedede] tracking-tight">
+              Crafted for Precision &amp; <br className="hidden sm:inline" />
+              Scalable Impact
+            </h2>
+            <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed">
+              Over 6 years of honed discipline in end-to-end product thinking, heuristic research, design systems, and visual creative direction.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs font-mono text-[#8a8a8a] self-start md:self-auto">
+            <Sparkles className="w-3.5 h-3.5 text-[#8a8a8a]" />
+            <span>Production-Grade Disciplines</span>
+          </div>
+        </div>
+
+        {/* ─── Core Competencies Cards (Hairline Metric Meters) ─── */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
           {SKILL_CATEGORIES.map((cat, idx) => (
             <div
-              key={idx}
-              className="p-7 sm:p-8 rounded-3xl bg-surface-card border border-border-subtle hover:border-border-strong transition-colors duration-300 flex flex-col justify-between"
+              key={cat.category}
+              data-testid="competency-category"
+              className="p-6 sm:p-8 rounded-2xl bg-[#1c1c1c] border border-[#2d2d2d] flex flex-col justify-between"
             >
               <div className="space-y-6">
                 {/* Category Header */}
-                <div className="space-y-2 pb-5 border-b border-border-subtle">
+                <div className="space-y-2 pb-5 border-b border-[#2d2d2d]">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display font-medium text-xl text-text-primary flex items-center gap-2.5">
+                    <h3 className="font-display font-medium text-xl text-[#dedede] flex items-center gap-2.5">
                       {idx === 0 ? (
-                        <Compass className="w-5 h-5 text-accent-gold" />
+                        <Compass className="w-5 h-5 text-[#8a8a8a]" />
                       ) : (
-                        <Palette className="w-5 h-5 text-text-muted" />
+                        <Palette className="w-5 h-5 text-[#8a8a8a]" />
                       )}
                       <span>{cat.category}</span>
                     </h3>
-                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-surface-hover text-text-muted border border-border-subtle">
-                      {cat.skills.length} Specialties
+                    <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-[#141414] text-[#8a8a8a] border border-[#2d2d2d]">
+                      {cat.skills.length} Disciplines
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-text-muted leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#8a8a8a] leading-relaxed">
                     {cat.description}
                   </p>
                 </div>
@@ -166,83 +190,75 @@ export function ToolCard({ tool }: ToolCardProps) {
                 <div className="space-y-4">
                   {cat.skills.map((skill) => (
                     <div
-                      key={sIdx}
-                      className="p-3 rounded-xl bg-surface-hover border border-border-subtle hover:border-border-strong transition-colors duration-200 flex items-center justify-between gap-2"
+                      key={skill.name}
+                      data-testid="skill-item"
+                      className="space-y-1.5"
                     >
-                      <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-1.5 h-1.5 rounded-full bg-border-strong shrink-0" />
-                        <span className="text-xs font-medium text-text-primary truncate">
-                          {skill.name}
+                      <div className="flex items-center justify-between text-xs sm:text-sm">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[#dedede] font-medium">
+                            {skill.name}
+                          </span>
+                          {skill.highlight && (
+                            <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-[#141414] text-[#8a8a8a] border border-[#2d2d2d]">
+                              Core
+                            </span>
+                          )}
+                        </div>
+                        <span className="font-mono text-xs text-[#8a8a8a]">
+                          {skill.level}%
                         </span>
                       </div>
 
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-text-muted shrink-0">
-                        {skill.highlight ? "Mastery" : "Advanced"}
-                      </span>
+                      {/* Minimal hairline metric meter in #dedede over hairline track */}
+                      <div
+                        data-testid="hairline-meter"
+                        className="w-full h-[2px] bg-[#242424] rounded-full overflow-hidden"
+                      >
+                        <div
+                          className="h-full bg-[#dedede] rounded-full transition-all duration-500 ease-out"
+                          style={{ width: `${skill.level}%` }}
+                        />
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Card Bottom Meta */}
-              <div className="pt-6 mt-6 border-t border-border-subtle flex items-center justify-between text-xs font-mono text-text-muted">
+              <div className="pt-6 mt-6 border-t border-[#2d2d2d] flex items-center justify-between text-xs font-mono text-[#8a8a8a]">
                 <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-green" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#16ca52]" />
                   <span>80+ Real Projects Validated</span>
                 </span>
-                <span className="text-accent-gold font-semibold">6+ Years Active</span>
+                <span className="text-[#dedede] font-medium">6+ Years Active</span>
               </div>
             </div>
           ))}
         </div>
 
-      </div>
-
-      {/* ─── Primary Tool Stack & Software: Edge-to-Edge FULL WIDTH Marquee ─── */}
-      <div className="w-full mt-4 pt-10 border-t border-border-subtle select-none">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Wrench className="w-4 h-4 text-text-muted" />
-            <h3 className="text-xs font-mono uppercase tracking-[0.18em] text-text-primary font-bold">
-              Primary Tool Stack &amp; Software
-            </h3>
+        {/* ─── Master Tool Stack & Software Bento Grid ─── */}
+        <div className="pt-8 sm:pt-12 border-t border-[#2d2d2d]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 sm:mb-10 gap-3">
+            <div className="flex items-center gap-2.5">
+              <Wrench className="w-4 h-4 text-[#8a8a8a]" />
+              <h3 className="text-xs font-mono uppercase tracking-[0.2em] text-[#dedede] font-medium">
+                Primary Tool Stack &amp; Software
+              </h3>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-mono text-[#8a8a8a]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#16ca52]" />
+              <span>Daily Production Workflow Ready</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-xs font-mono text-text-muted">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent-green animate-pulse" />
-            <span>Daily Production Workflow Ready</span>
-          </div>
 
-        {/* Full-width strip across the whole screen */}
-        <div 
-          tabIndex={0}
-          role="region"
-          aria-label="Primary tool stack and software marquee"
-          className="relative w-full overflow-x-auto focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-strong py-3 bg-surface-card border-y border-border-subtle"
-        >
-          {/* Left/Right Gradient Fades */}
-          <div className="absolute left-0 top-0 bottom-0 w-24 sm:w-44 z-10 bg-gradient-to-r from-surface-canvas to-transparent pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-24 sm:w-44 z-10 bg-gradient-to-l from-surface-canvas to-transparent pointer-events-none" />
-
-          <div className="marquee-track flex items-center gap-4 whitespace-nowrap motion-reduce:animate-none motion-reduce:transform-none focus-within:[animation-play-state:paused]">
-            {TOOL_MARQUEE.map((tool, idx) => (
-              <div
-                key={idx}
-                tabIndex={0}
-                className="inline-flex items-center gap-3 px-5 py-3 rounded-xl bg-surface-hover hover:bg-surface-canvas border border-border-subtle hover:border-border-strong transition-colors duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-strong"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-border-strong shrink-0" />
-                <div>
-                  <p className="text-xs font-semibold text-text-primary tracking-wide">
-                    {tool.name}
-                  </p>
-                  <p className="text-[10px] font-mono text-text-muted">
-                    {tool.category}
-                  </p>
-                </div>
-                <span className="ml-2 text-[9px] font-mono uppercase px-2 py-0.5 rounded bg-surface-card border border-border-subtle text-text-muted">
-                  {tool.proficiency}
-                </span>
-              </div>
+          {/* Responsive Bento Grid: 4 cols desktop, 2 cols tablet, 1 col mobile */}
+          <div
+            data-testid="tool-bento-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6"
+          >
+            {TOOL_STACK.map((tool) => (
+              <ToolCard key={tool.name} tool={tool} />
             ))}
           </div>
         </div>

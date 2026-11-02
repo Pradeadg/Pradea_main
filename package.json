@@ -7,19 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-
-
-
-
-
-
-
-
-
-
-
-
-    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts"
+    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts && jiti src/test/skillsSection.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
