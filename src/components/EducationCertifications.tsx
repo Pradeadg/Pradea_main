@@ -3,6 +3,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { EDUCATION_LIST } from "@/data/portfolioData";
+
+
 import { GraduationCap, CheckCircle2, Award, Calendar } from "lucide-react";
 import { 
   SPRING_PILL_HOVER_SCALE, 
@@ -15,6 +17,8 @@ export default function EducationCertifications() {
   const prefersReduced = usePrefersReducedMotion();
 
   return (
+
+
     <section 
       id="education" 
       className="py-24 sm:py-32 bg-[#141414] text-[#c2c2c2] relative border-b border-[#2d2d2d]"
@@ -93,6 +97,10 @@ export default function EducationCertifications() {
                   </div>
                 </div>
               </div>
+
+
+
+
 
               {/* Card Footer: Verification Badge & Index */}
               <div className="pt-6 mt-6 border-t border-[#2d2d2d] flex items-center justify-between">

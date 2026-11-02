@@ -71,6 +71,25 @@ export const CARD_HOVER_IMAGE_ZOOM_DURATION_MS = 400;
 export const CARD_HOVER_IMAGE_ZOOM_EASING = "ease-out";
 export const CARD_HOVER_IMAGE_ZOOM_TRANSITION = "transform 400ms ease-out";
 
+/**
+ * Tool Stack Bento Card Hover Scaling Constants
+ * Subtle scale: 1.02 with 300ms ease-out duration on fine-pointer devices
+ */
+export const TOOL_CARD_HOVER_SCALE = 1.02;
+export const TOOL_CARD_HOVER_DURATION_MS = 300;
+export const TOOL_CARD_HOVER_DURATION = 0.3;
+export const TOOL_CARD_HOVER_EASING = "ease-out";
+export const TOOL_CARD_HOVER_TRANSITION = "all 300ms ease-out";
+
+export const TOOL_CARD_HOVER = {
+  scale: TOOL_CARD_HOVER_SCALE,
+  duration: TOOL_CARD_HOVER_DURATION,
+  durationMs: TOOL_CARD_HOVER_DURATION_MS,
+  ease: "easeOut" as const,
+  cssEasing: TOOL_CARD_HOVER_EASING,
+  cssTransition: TOOL_CARD_HOVER_TRANSITION,
+} as const;
+
 export const CARD_IMAGE_ZOOM = {
   scale: CARD_HOVER_IMAGE_ZOOM_SCALE,
   duration: CARD_HOVER_IMAGE_ZOOM_DURATION,
