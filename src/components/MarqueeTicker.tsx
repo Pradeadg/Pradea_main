@@ -17,10 +17,10 @@ for (let i = 0; i < maxLength; i++) {
   if (i < capabilities.length) TICKER_ITEMS.push(capabilities[i]);
 }
 
-// Subtle editorial delimiters: geometric dot (•) and asterisk (✦) styled in #ffdd1a or #2d2d2d
+// Subtle editorial delimiters: geometric star (✦) and diamond (◈) styled in #ffdd1a or muted neutral #707070
 const DELIMITERS = [
-  { symbol: "✦", colorClass: "text-[#ffdd1a] text-accent-gold" },
-  { symbol: "•", colorClass: "text-[#2d2d2d] text-border-subtle" },
+  { symbol: "✦", colorClass: "text-accent-gold text-[#ffdd1a]" },
+  { symbol: "◈", colorClass: "text-[#707070]" },
 ];
 
 export default function MarqueeTicker() {
@@ -31,10 +31,10 @@ export default function MarqueeTicker() {
       tabIndex={0}
       className="marquee-container relative w-full overflow-hidden motion-reduce:overflow-x-auto h-12 sm:h-14 motion-reduce:h-auto motion-reduce:py-3.5 bg-surface-card border-y border-border-subtle flex items-center select-none group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-strong"
     >
-      {/* Left editorial gradient fade */}
-      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-surface-canvas via-surface-canvas/80 to-transparent pointer-events-none motion-reduce:hidden" />
-      {/* Right editorial gradient fade */}
-      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-surface-canvas via-surface-canvas/80 to-transparent pointer-events-none motion-reduce:hidden" />
+      {/* Left editorial gradient fade blending smoothly into canvas #141414 */}
+      <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-surface-canvas to-transparent pointer-events-none motion-reduce:hidden" />
+      {/* Right editorial gradient fade blending smoothly into canvas #141414 */}
+      <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-surface-canvas to-transparent pointer-events-none motion-reduce:hidden" />
 
       {/* Marquee Track: duplicated 3 times for zero-stutter infinite CSS translation */}
       <div className="marquee-track flex items-center gap-0 whitespace-nowrap motion-reduce:whitespace-normal motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:animate-none motion-reduce:transform-none group-hover:[animation-play-state:paused] hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">

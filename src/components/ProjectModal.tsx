@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { CaseStudy } from "@/data/portfolioData";
+import { CaseStudy, PERSONAL_INFO } from "@/data/portfolioData";
 import {
   X,
   ArrowUpRight,
@@ -20,16 +20,17 @@ import {
   ExternalLink,
   Target,
   Lightbulb,
+  MessageCircle,
 } from "lucide-react";
 
 export interface ProjectModalProps {
   project: CaseStudy | null;
-  isOpen: boolean;
+  isOpen?: boolean;
   onClose: () => void;
 }
 
 function FeatureIcon({ name }: { name: string }) {
-  const iconProps = { className: "w-4 h-4 text-[#dedede] shrink-0" };
+  const iconProps = { className: "w-4 h-4 text-text-primary shrink-0" };
   switch (name) {
     case "FolderKanban":
       return <FolderKanban {...iconProps} />;
@@ -68,9 +69,12 @@ export default function ProjectModal({
   const modalRef = useRef<HTMLDivElement>(null);
   const previousActiveElementRef = useRef<HTMLElement | null>(null);
 
+  // If isOpen is provided, respect it; otherwise fall back to whether project exists
+  const isModalActive = isOpen !== undefined ? Boolean(isOpen && project) : Boolean(project);
+
   // CLS scrollbar width compensation and body scroll locking
   useEffect(() => {
-    if (!isOpen || !project) return;
+    if (!isModalActive || !project) return;
     if (typeof window === "undefined" || typeof document === "undefined") return;
 
     // Calculate scrollbar width
@@ -97,11 +101,11 @@ export default function ProjectModal({
       document.body.style.paddingRight = prevPaddingRight;
       document.documentElement.style.removeProperty("--scrollbar-width");
     };
-  }, [isOpen, project]);
+  }, [isModalActive, project]);
 
   // Focus trapping and keyboard Escape dismissal
   useEffect(() => {
-    if (!isOpen || !project) return;
+    if (!isModalActive || !project) return;
     if (typeof document === "undefined") return;
 
     // Store the currently active element to restore focus on dismiss
@@ -179,9 +183,9 @@ export default function ProjectModal({
         previousActiveElementRef.current.focus();
       }
     };
-  }, [isOpen, project, onClose]);
+  }, [isModalActive, project, onClose]);
 
-  if (!isOpen || !project) return null;
+  if (!isModalActive || !project) return null;
 
   return (
     <div
@@ -190,14 +194,14 @@ export default function ProjectModal({
         paddingRight: "var(--scrollbar-width, 0px)",
       }}
     >
-      {/* Backdrop */}
+      {/* Backdrop with high blur and 80% opacity */}
       <div
         onClick={onClose}
-        className="fixed inset-0 bg-[#141414]/85 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity"
         aria-hidden="true"
       />
 
-      {/* Modal Dialog Card */}
+      {/* Modal Dialog Card Container */}
       <div
         ref={modalRef}
         role="dialog"
@@ -205,34 +209,35 @@ export default function ProjectModal({
         aria-labelledby="modal-project-title"
         aria-describedby="modal-project-overview"
         tabIndex={-1}
-        className="relative w-full max-w-4xl bg-[#1c1c1c] border border-[#2d2d2d] rounded-2xl shadow-2xl overflow-hidden z-10 my-auto max-h-[90vh] flex flex-col focus:outline-none"
+        className="relative w-full max-w-4xl bg-surface-card border border-border-subtle rounded-2xl shadow-2xl overflow-hidden z-10 my-auto max-h-[90vh] flex flex-col focus:outline-none"
       >
         {/* Modal Header */}
-        <div className="p-6 sm:p-8 border-b border-[#2d2d2d] bg-[#171717] flex items-start justify-between relative">
+        <div className="p-6 sm:p-8 border-b border-border-subtle bg-surface-card flex items-start justify-between relative">
           <div className="space-y-3 pr-8">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#8a8a8a]">
-              <span className="px-2.5 py-1 rounded-full bg-[#141414] text-[#dedede] font-medium border border-[#2d2d2d]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-text-muted">
+              <span className="px-2.5 py-1 rounded-full bg-surface-canvas text-text-primary font-medium border border-border-subtle">
                 {project.category}
               </span>
               <span>•</span>
               <span>{project.period}</span>
               <span>•</span>
-              <span className="text-[#707070]">{project.clientOrContext}</span>
+              <span className="text-text-muted">{project.clientOrContext}</span>
             </div>
             <h2
               id="modal-project-title"
-              className="font-display font-medium text-2xl sm:text-4xl text-[#dedede] tracking-tight"
+              className="font-display font-medium text-2xl sm:text-4xl text-text-primary tracking-tight"
             >
               {project.title}
             </h2>
-            <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed">
+            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
               {project.tagline}
             </p>
           </div>
 
+          {/* Dismiss button: min 44x44px touch target on mobile */}
           <button
             onClick={onClose}
-            className="p-2.5 rounded-full bg-[#141414] hover:bg-[#242424] text-[#8a8a8a] hover:text-[#dedede] border border-[#2d2d2d] hover:border-[#393939] transition-colors shrink-0"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-surface-canvas hover:bg-surface-hover text-text-muted hover:text-text-primary border border-border-subtle hover:border-border-strong transition-colors shrink-0 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
             aria-label="Close case study dialog"
           >
             <X className="w-5 h-5" />
@@ -243,25 +248,28 @@ export default function ProjectModal({
         <div className="p-6 sm:p-8 space-y-8 overflow-y-auto">
           {/* Executive Overview */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#8a8a8a]">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-text-muted">
               Executive Overview
             </h3>
             <p
               id="modal-project-overview"
-              className="text-sm sm:text-base text-[#dedede] leading-relaxed"
+              className="text-sm sm:text-base text-text-primary leading-relaxed"
             >
               {project.overview}
             </p>
           </div>
 
-          {/* Key Metrics Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 rounded-xl bg-[#141414] border border-[#2d2d2d]">
+          {/* Key Metrics Strip: bg-surface-hover, border-border-subtle, values in #dedede, labels in #8a8a8a */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {project.metrics.map((metric, idx) => (
-              <div key={idx} className="space-y-1">
-                <p className="text-[11px] font-mono uppercase tracking-wider text-[#8a8a8a]">
+              <div
+                key={idx}
+                className="p-4 sm:p-5 rounded-xl bg-surface-hover border border-border-subtle space-y-1"
+              >
+                <p className="text-[11px] font-mono uppercase tracking-wider text-text-muted">
                   {metric.label}
                 </p>
-                <p className="font-mono font-semibold text-2xl sm:text-3xl text-[#dedede]">
+                <p className="font-mono font-semibold text-2xl sm:text-3xl text-text-primary">
                   {metric.value}
                 </p>
               </div>
@@ -270,22 +278,22 @@ export default function ProjectModal({
 
           {/* Problem & Solution Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-5 rounded-xl bg-[#141414] border border-[#2d2d2d] space-y-3">
-              <div className="flex items-center gap-2 text-[#dedede] font-medium text-sm">
-                <Target className="w-4 h-4 text-[#8a8a8a]" />
+            <div className="p-5 rounded-xl bg-surface-canvas border border-border-subtle space-y-3">
+              <div className="flex items-center gap-2 text-text-primary font-medium text-sm">
+                <Target className="w-4 h-4 text-text-muted" />
                 <span className="font-mono uppercase tracking-wider text-xs">The Problem &amp; Friction</span>
               </div>
-              <p className="text-sm text-[#c2c2c2] leading-relaxed">
+              <p className="text-sm text-text-body leading-relaxed">
                 {project.problem}
               </p>
             </div>
 
-            <div className="p-5 rounded-xl bg-[#141414] border border-[#2d2d2d] space-y-3">
-              <div className="flex items-center gap-2 text-[#dedede] font-medium text-sm">
-                <Lightbulb className="w-4 h-4 text-[#ffdd1a]" />
+            <div className="p-5 rounded-xl bg-surface-canvas border border-border-subtle space-y-3">
+              <div className="flex items-center gap-2 text-text-primary font-medium text-sm">
+                <Lightbulb className="w-4 h-4 text-accent-gold" />
                 <span className="font-mono uppercase tracking-wider text-xs">The UX / UI Solution</span>
               </div>
-              <p className="text-sm text-[#c2c2c2] leading-relaxed">
+              <p className="text-sm text-text-body leading-relaxed">
                 {project.solution}
               </p>
             </div>
@@ -293,22 +301,22 @@ export default function ProjectModal({
 
           {/* Key Features Breakdown with Icons */}
           <div className="space-y-4">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#8a8a8a]">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-text-muted">
               Architected Features &amp; Workflows
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {project.features.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="p-4 rounded-xl bg-[#141414] border border-[#2d2d2d] space-y-2 flex flex-col justify-start"
+                  className="p-4 rounded-xl bg-surface-canvas border border-border-subtle space-y-2 flex flex-col justify-start"
                 >
                   <div className="flex items-center gap-2">
                     <FeatureIcon name={feat.iconName} />
-                    <h4 className="text-xs font-mono font-medium text-[#dedede]">
+                    <h4 className="text-xs font-mono font-medium text-text-primary">
                       {feat.title}
                     </h4>
                   </div>
-                  <p className="text-xs text-[#8a8a8a] leading-relaxed">
+                  <p className="text-xs text-text-muted leading-relaxed">
                     {feat.description}
                   </p>
                 </div>
@@ -316,30 +324,30 @@ export default function ProjectModal({
             </div>
           </div>
 
-          {/* Core Deliverables */}
+          {/* Core Deliverables: bg-surface-canvas, border-border-subtle, text-text-body */}
           <div className="space-y-3">
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[#8a8a8a]">
+            <h3 className="text-xs font-mono uppercase tracking-wider text-text-muted">
               Core Deliverables &amp; Artifacts
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {project.deliverables.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2.5 p-3 rounded-lg bg-[#141414] border border-[#2d2d2d] text-xs text-[#c2c2c2]"
+                  className="flex items-center gap-2.5 p-3 rounded-lg bg-surface-canvas border border-border-subtle text-xs text-text-body"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-[#16ca52] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-accent-green shrink-0" />
                   <span>{item}</span>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Tags */}
-          <div className="flex flex-wrap gap-2 pt-2 border-t border-[#2d2d2d]">
+          {/* Tags: bg-surface-canvas, border-border-subtle, text-text-body */}
+          <div className="flex flex-wrap gap-2 pt-2 border-t border-border-subtle">
             {project.tags.map((tag, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-1 rounded-full bg-[#141414] border border-[#2d2d2d] text-[11px] font-mono text-[#8a8a8a]"
+                className="px-2.5 py-1 rounded-full bg-surface-canvas border border-border-subtle text-[11px] font-mono text-text-body"
               >
                 #{tag}
               </span>
@@ -348,46 +356,50 @@ export default function ProjectModal({
         </div>
 
         {/* Modal Footer with Action Links */}
-        <div className="p-4 sm:p-6 border-t border-[#2d2d2d] bg-[#171717] flex flex-wrap items-center justify-between gap-4">
-          <div className="text-xs text-[#8a8a8a] font-mono">
+        <div className="p-4 sm:p-6 border-t border-border-subtle bg-surface-card flex flex-wrap items-center justify-between gap-4">
+          <div className="text-xs text-text-muted font-mono">
             Designed &amp; Delivered by{" "}
-            <strong className="text-[#dedede] font-medium">Adam Teja / Pradea</strong>
+            <strong className="text-text-primary font-medium">Adam Teja / Pradea</strong>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Interactive Prototype Action Link */}
-            <a
-              href={project.prototypeLink || "https://behance.net/pradea"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#141414] hover:bg-[#242424] text-[#dedede] border border-[#2d2d2d] hover:border-[#393939] text-xs font-mono transition-colors"
-            >
-              <span>Prototype</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-[#8a8a8a]" />
-            </a>
+            {/* Interactive Prototype Action Link (Conditional: rendered IF AND ONLY IF defined and non-empty) */}
+            {Boolean(project.prototypeLink && project.prototypeLink.trim()) && (
+              <a
+                href={project.prototypeLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-card hover:bg-surface-hover text-text-body hover:text-text-primary border border-border-subtle hover:border-border-strong text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
+              >
+                <span>Prototype</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted" />
+              </a>
+            )}
 
-            {/* Figma Workspace Action Link */}
-            <a
-              href={project.figmaMockupUrl || "https://figma.com/@pradea"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#141414] hover:bg-[#242424] text-[#dedede] border border-[#2d2d2d] hover:border-[#393939] text-xs font-mono transition-colors"
-            >
-              <span>Figma</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#8a8a8a]" />
-            </a>
+            {/* Figma Workspace Action Link (Conditional: rendered IF AND ONLY IF defined and non-empty) */}
+            {Boolean(project.figmaMockupUrl && project.figmaMockupUrl.trim()) && (
+              <a
+                href={project.figmaMockupUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-card hover:bg-surface-hover text-text-body hover:text-text-primary border border-border-subtle hover:border-border-strong text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
+              >
+                <span>Figma</span>
+                <ExternalLink className="w-3.5 h-3.5 text-text-muted" />
+              </a>
+            )}
 
-            {/* Direct Inquiry Action Link */}
+            {/* Standardized Primary WhatsApp Consultation CTA */}
             <a
-              href={`https://wa.me/6285819699796?text=Hi%20Adam,%20I'm%20interested%20in%20discussing%20your%20case%20study:%20${encodeURIComponent(
-                project.title
+              href={`${PERSONAL_INFO.contacts.whatsappUrl}?text=${encodeURIComponent(
+                `Hi Adam, I'm interested in discussing a project similar to ${project.title}`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#dedede] hover:bg-white text-[#141414] font-medium text-xs font-mono transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-hover hover:bg-border-strong text-text-primary border border-border-subtle text-xs font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold"
             >
+              <MessageCircle className="w-3.5 h-3.5 text-text-primary shrink-0" />
               <span>Discuss Project</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
