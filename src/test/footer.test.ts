@@ -1,9 +1,11 @@
-import fs from "fs";
-import path from "path";
-import { execSync } from "child_process";
-import { PERSONAL_INFO } from "../data/portfolioData.ts";
+/**
+ * Unit and Regression Tests for Footer (TASK-110, TASK-111, TASK-112, TASK-113)
+ * Verifies container tokens, glitch removal, editorial typography, navigation anchors,
+ * and Back to Top smooth scroll interaction.
+ */
 
-console.log("=== TASK-065 Verification: Editorial Footer Overhaul ===\n");
+import fs from "node:fs";
+import path from "node:path";
 
 let passed = 0;
 let failed = 0;
@@ -15,61 +17,96 @@ function assert(condition: boolean, message: string) {
   } else {
     console.error(`[FAIL] ${message}`);
     failed++;
+    throw new Error(`[FAIL] ${message}`);
   }
 }
 
-const componentPath = path.resolve(process.cwd(), "src/components/Footer.tsx");
-const footerContent = fs.readFileSync(componentPath, "utf-8");
+export function runFooterTests() {
+  console.log("=== Running Footer Editorial Verification Suite ===");
 
-// 1. Editorial Styling & Palette Conformance
-console.log("--- 1. Editorial Styling & Palette Conformance ---");
-assert(footerContent.includes("bg-[#141414]"), "Footer canvas background styled with #141414");
-assert(footerContent.includes("border-[#2d2d2d]"), "Hairline divider and container borders styled with #2d2d2d");
-assert(footerContent.includes("text-[#dedede]"), "Primary brand and back-to-top styled with #dedede");
-assert(footerContent.includes("text-[#8a8a8a]"), "Secondary metadata and nav links styled with #8a8a8a");
-assert(footerContent.includes("#ffdd1a"), "Hover / focus accent styled with #ffdd1a");
-assert(!footerContent.includes("bg-obsidian-"), "Removed obsidian dark theme classes");
-assert(!footerContent.includes("nav-glitch"), "Removed cyberpunk nav-glitch effect");
-assert(!footerContent.includes("nav-glitch-text"), "Removed cyberpunk nav-glitch-text class");
-assert(!footerContent.includes("text-solar-"), "Removed neon text-solar classes");
+  const componentPath = path.resolve(process.cwd(), "src/components/Footer.tsx");
+  assert(fs.existsSync(componentPath), "Footer.tsx exists");
+  const source = fs.readFileSync(componentPath, "utf-8");
 
-// 2. Status Beacon
-console.log("\n--- 2. #16ca52 Status Beacon ---");
-assert(footerContent.includes("bg-[#16ca52]"), "Status beacon dot uses #16ca52");
-assert(footerContent.includes("text-[#16ca52]"), "Status beacon label uses #16ca52 text");
-assert(footerContent.includes("Available for"), "Status beacon text indicates availability status");
+  // 1. TASK-111: Restyle container and remove glitch branding
+  console.log("\n--- TASK-111: Container Styling & Glitch Removal ---");
+  assert(
+    source.includes("bg-surface-canvas"),
+    "Footer background is styled with bg-surface-canvas (#141414)"
+  );
+  assert(
+    source.includes("border-t border-border-subtle") || source.includes("border-border-subtle"),
+    "Footer top border is styled with border-border-subtle (#2d2d2d)"
+  );
+  assert(
+    !source.includes("nav-glitch"),
+    "Legacy .nav-glitch class has been completely removed"
+  );
+  assert(
+    !source.includes("nav-glitch-text"),
+    "Legacy .nav-glitch-text class has been completely removed"
+  );
+  assert(
+    !source.includes('data-text="PRADEA"'),
+    "Glitch pseudo-element data-text attribute has been removed"
+  );
+  assert(
+    source.includes("PRADEA") && source.includes("text-text-primary"),
+    "Brand title 'PRADEA' is styled with clean editorial typography in text-text-primary (#dedede)"
+  );
 
-// 3. Editorial Metadata, Copyright, Year, and Location Stamp
-console.log("\n--- 3. Metadata, Copyright, Year & Location Stamp ---");
-const currentYear = new Date().getFullYear().toString();
-assert(footerContent.includes("currentYear") || footerContent.includes("getFullYear"), "Dynamically renders current year in copyright notice");
-assert(footerContent.includes(PERSONAL_INFO.fullName) || footerContent.includes("PERSONAL_INFO.fullName"), `Includes full name copyright notice for ${PERSONAL_INFO.fullName}`);
-assert(footerContent.includes("All rights reserved"), "Includes 'All rights reserved' notice");
-assert(footerContent.includes("PERSONAL_INFO.location") || footerContent.includes(PERSONAL_INFO.location), `Displays location coordinate for ${PERSONAL_INFO.location}`);
-assert(footerContent.includes("GMT+7"), "Displays GMT+7 timezone stamp");
+  // 2. TASK-112: Refactor navigational links and back-to-top button
+  console.log("\n--- TASK-112: Navigation Links & Back to Top Button ---");
+  const requiredNavHrefs = ["#about", "#work", "#skills", "#experience", "#contact"];
+  requiredNavHrefs.forEach((href) => {
+    assert(
+      source.includes(`href="${href}"`),
+      `Navigation anchor for '${href}' is present`
+    );
+  });
 
-// 4. Back to Top Smooth Scroll to (0, 0)
-console.log("\n--- 4. Back to Top Trigger ---");
-assert(footerContent.includes("window.scrollTo"), "Includes window.scrollTo call");
-assert(footerContent.includes("top: 0"), "Scrolls to top: 0 coordinate");
-assert(footerContent.includes("left: 0"), "Scrolls to left: 0 coordinate to prevent horizontal jump");
-assert(footerContent.includes("behavior: \"smooth\""), "Scroll behavior is set to 'smooth'");
-assert(footerContent.includes("Back to Top"), "Renders 'Back to Top' trigger label");
+  assert(
+    source.includes("text-text-muted") && source.includes("hover:text-text-primary"),
+    "Navigation anchors and typography transition from text-text-muted (#8a8a8a) to text-text-primary (#dedede) on hover"
+  );
 
-// 5. Navigation Links
-console.log("\n--- 5. Navigation Links ---");
-assert(footerContent.includes("href=\"#work\""), "Includes anchor to #work");
-assert(footerContent.includes("href=\"#about\""), "Includes anchor to #about");
-assert(footerContent.includes("href=\"#skills\""), "Includes anchor to #skills");
-assert(footerContent.includes("href=\"#experience\""), "Includes anchor to #experience");
-assert(footerContent.includes("href=\"#contact\""), "Includes anchor to #contact");
+  assert(
+    source.includes("bg-surface-card"),
+    "Back to Top button is styled with bg-surface-card (#1c1c1c)"
+  );
+  assert(
+    source.includes("border-border-subtle"),
+    "Back to Top button border is styled with border-border-subtle (#2d2d2d)"
+  );
+  assert(
+    source.includes("hover:bg-surface-hover"),
+    "Back to Top button hover state is styled with bg-surface-hover (#242424)"
+  );
 
-// 6. Data Integrity
-console.log("\n--- 6. Data Integrity Check ---");
-const gitStatus = execSync("git status --porcelain src/data/portfolioData.ts").toString().trim();
-assert(gitStatus === "", "src/data/portfolioData.ts remains untouched and pristine");
+  // Smooth scroll handler coordinate (0, 0)
+  assert(
+    source.includes("window.scrollTo") &&
+      source.includes("top: 0") &&
+      source.includes("left: 0") &&
+      source.includes("behavior: \"smooth\""),
+    "Smooth scroll handler executes window.scrollTo with coordinate (0, 0) and smooth behavior"
+  );
 
-console.log(`\nTASK-065 Test Results: ${passed} passed, ${failed} failed.`);
-if (failed > 0) {
-  process.exit(1);
+  // 3. TASK-113: Hygiene & Editorial Integrity
+  console.log("\n--- TASK-113: Hygiene & Legacy Token Removal ---");
+  assert(!source.includes("bg-obsidian-950"), "Legacy bg-obsidian-950 color removed");
+  assert(!source.includes("text-chrome-400"), "Legacy text-chrome-400 color removed");
+  assert(!source.includes("text-chrome-500"), "Legacy text-chrome-500 color removed");
+  assert(!source.includes("text-solar-400"), "Legacy text-solar-400 color removed");
+  assert(!source.includes("border-white/[0.08]"), "Legacy border-white/[0.08] removed");
+  assert(!source.includes("border-white/[0.06]"), "Legacy border-white/[0.06] removed");
+
+  assert(
+    source.includes("PERSONAL_INFO.fullName"),
+    "Copyright retains PERSONAL_INFO.fullName dynamic reference"
+  );
+
+  console.log(`\n=== All ${passed} Footer Tests Passed Successfully! ===`);
 }
+
+runFooterTests();

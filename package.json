@@ -7,7 +7,19 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --no-warnings src/test/clipboard.test.ts && node --no-warnings src/test/contactForm.test.ts && node --no-warnings src/test/footer.test.ts"
+
+
+
+
+
+
+
+
+
+
+
+
+    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",

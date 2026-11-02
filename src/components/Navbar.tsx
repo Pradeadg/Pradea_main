@@ -1,15 +1,27 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Menu, X } from "lucide-react";
+import { SITE_CONFIG } from "@/config/siteConfig";
 
 export default function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const triggerMobileRef = useRef<HTMLButtonElement>(null);
+  const triggerTabletRef = useRef<HTMLButtonElement>(null);
+
+  // ─── Scroll listener for dock background transition and active section tracking ───
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["work", "about", "experience", "contact"];
+      // Below 50px offset: transparent; past 50px offset: backdrop-blur-md + rgba(28, 28, 28, 0.72) + #2d2d2d border
+      setIsScrolled(window.scrollY >= 50);
+
+      const sectionIds = SITE_CONFIG.navItems.map((item) =>
+        item.href.replace(/^#/, "")
+      );
       const scrollPos = window.scrollY + 200;
 
       if (window.scrollY < 120) {
@@ -17,7 +29,7 @@ export default function Navbar() {
         return;
       }
 
-      for (const section of sections) {
+      for (const section of sectionIds) {
         const el = document.getElementById(section);
         if (el) {
           const top = el.offsetTop;
@@ -35,133 +47,323 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // ─── Window resize listener: close drawer when crossing into desktop breakpoint ───
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 640) {
-        setMobileMenuOpen(false);
-      }
-    };
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMobileMenuOpen(false);
+      if (window.innerWidth >= 1024) {
+        setIsDrawerOpen(false);
       }
     };
 
     window.addEventListener("resize", handleResize);
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const navLinks = [
-    { name: "Work", href: "#work" },
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Contact", href: "#contact" },
-  ];
+  // ─── Focus trapping and Escape key dismissal for editorial drawer ───
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+
+    const focusableElements = drawer.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    );
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    firstElement?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsDrawerOpen(false);
+        triggerMobileRef.current?.focus();
+        triggerTabletRef.current?.focus();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        if (focusableElements.length === 0) {
+          e.preventDefault();
+          return;
+        }
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement?.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement?.focus();
+          }
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isDrawerOpen]);
+
+  // ─── Smooth scroll handler without layout jump ───
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      e.preventDefault();
+      setIsDrawerOpen(false);
+
+      if (href === "#" || href === "#top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.history.pushState(null, "", window.location.pathname);
+        return;
+      }
+
+      const targetId = href.replace(/^#/, "");
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        const navClearance = 80;
+        const targetPos = targetElement.getBoundingClientRect().top + window.scrollY;
+        const offsetPos = Math.max(0, targetPos - navClearance);
+
+        window.scrollTo({
+          top: offsetPos,
+          behavior: "smooth",
+        });
+        window.history.pushState(null, "", href);
+      }
+    },
+    []
+  );
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-6">
+    <header
+      className="fixed top-0 left-0 right-0 z-50 pointer-events-none p-4 sm:p-6"
+      style={{
+        paddingRight: "var(--scrollbar-width, 0px)",
+      }}
+    >
       {/* ─── DESKTOP / TABLET: Centered Floating Pill ─── */}
       <div className="hidden sm:flex pointer-events-auto mx-auto w-full max-w-3xl h-14 items-center justify-between px-6 bg-[#1c1c1c]/75 backdrop-blur-md border border-[#2d2d2d] rounded-full shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] transition-all duration-300">
         {/* Brand Mark: Clean 'Adam Teja' minimalist wordmark */}
         <a
           href="#"
-          className="font-sans font-medium text-sm tracking-tight text-[#dedede] hover:text-white transition-colors select-none"
-          aria-label="Adam Teja Home"
+          onClick={(e) => handleNavClick(e, "#")}
+          className="font-sans font-semibold text-sm tracking-wider text-[#dedede] hover:text-white transition-colors select-none"
+          aria-label={`${SITE_CONFIG.siteName} Home`}
         >
-          Adam Teja
+          {SITE_CONFIG.monogram}
         </a>
 
-        {/* Nav Links: Work, About, Experience, Contact */}
-        <nav className="flex items-center gap-7">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.href.substring(1);
+        {/* Jump Navigation Links */}
+        <nav className="flex items-center gap-6" aria-label="Desktop Navigation">
+          {SITE_CONFIG.navItems.map((item) => {
+            const sectionId = item.href.replace(/^#/, "");
+            const isActive = activeSection === sectionId;
             return (
               <a
-                key={link.name}
-                href={link.href}
+                key={item.name}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className={`text-xs uppercase tracking-[0.14em] font-medium transition-colors duration-200 ${
                   isActive
-                    ? "text-[#dedede]"
+                    ? "text-[#dedede] font-semibold"
                     : "text-[#8a8a8a] hover:text-[#dedede]"
                 }`}
+                aria-current={isActive ? "page" : undefined}
               >
-                {link.name}
+                {item.name}
               </a>
             );
           })}
         </nav>
 
-        {/* Status Badge: Live pulse dot + 'Available' indicator */}
+        {/* Availability Pill Badge */}
         <a
           href="#contact"
-          className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#141414]/80 border border-[#2d2d2d] text-xs font-mono text-[#c2c2c2] hover:border-[#393939] transition-colors"
-          title="Available for projects"
+          onClick={(e) => handleNavClick(e, "#contact")}
+          className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#141414]/90 border border-[#2d2d2d] hover:border-[#393939] transition-all group"
+          title={SITE_CONFIG.availability.badgeText}
+          aria-label={SITE_CONFIG.availability.badgeText}
         >
-          <span className="w-2 h-2 rounded-full bg-[#16ca52] animate-pulse" />
-          <span className="text-[11px] uppercase tracking-wider font-medium">Available</span>
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16ca52] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16ca52]" />
+          </span>
+          <span className="text-[11px] uppercase tracking-wider font-mono font-medium text-[#c2c2c2] group-hover:text-[#dedede] transition-colors whitespace-nowrap">
+            {SITE_CONFIG.availability.badgeText}
+          </span>
         </a>
       </div>
 
-      {/* ─── MOBILE: Responsive Compact Bar (<640px) ─── */}
-      <div className="sm:hidden pointer-events-auto relative w-full">
-        <div className="h-14 px-4 flex items-center justify-between bg-[#1c1c1c]/75 backdrop-blur-md border border-[#2d2d2d] rounded-full shadow-lg">
-          {/* Brand Mark */}
+      {/* ─── TABLET: Compact Editorial Navigation Bar (640px to 1023px) ─── */}
+      <div
+        className={`hidden sm:flex lg:hidden pointer-events-auto mx-auto w-full max-w-2xl h-14 items-center justify-between px-5 rounded-full transition-all duration-300 ${
+          isScrolled
+            ? "backdrop-blur-md bg-[rgba(28,28,28,0.72)] border border-[#2d2d2d] shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
+            : "backdrop-blur-md bg-[#1c1c1c]/80 border border-[#2d2d2d] shadow-md"
+        }`}
+        data-viewport="tablet"
+      >
+        {/* Monogram */}
+        <a
+          href="#"
+          onClick={(e) => handleNavClick(e, "#")}
+          className="font-sans font-semibold text-sm tracking-wider text-[#dedede] hover:text-white transition-colors select-none"
+          aria-label={`${SITE_CONFIG.siteName} Home`}
+        >
+          {SITE_CONFIG.monogram}
+        </a>
+
+        <div className="flex items-center gap-3">
+          {/* Availability Pill */}
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, "#contact")}
+            className="flex items-center gap-2 px-3 py-1 rounded-full bg-[#141414]/90 border border-[#2d2d2d] text-xs font-mono text-[#c2c2c2] hover:border-[#393939] transition-colors"
+            title={SITE_CONFIG.availability.badgeText}
+            aria-label={SITE_CONFIG.availability.badgeText}
+          >
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16ca52] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#16ca52]" />
+            </span>
+            <span className="text-[11px] uppercase tracking-wider font-medium text-[#dedede]">
+              {SITE_CONFIG.availability.badgeText}
+            </span>
+          </a>
+
+          {/* Accessible Drawer Trigger */}
+          <button
+            ref={triggerTabletRef}
+            type="button"
+            onClick={() => setIsDrawerOpen((prev) => !prev)}
+            className="min-w-[48px] min-h-[48px] w-12 h-12 flex items-center justify-center rounded-full text-[#c2c2c2] hover:text-white hover:bg-[#242424] transition-colors focus:outline-none focus:ring-1 focus:ring-[#ffdd1a]"
+            aria-label="Toggle navigation menu"
+            aria-expanded={isDrawerOpen}
+            aria-controls="navigation-drawer"
+          >
+            {isDrawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* ─── MOBILE: Responsive Compact Bar (< 640px) ─── */}
+      <div
+        className="flex sm:hidden pointer-events-auto relative w-full"
+        data-viewport="mobile"
+      >
+        <div className="w-full h-14 px-4 flex items-center justify-between bg-[#1c1c1c]/90 backdrop-blur-md border border-[#2d2d2d] rounded-full shadow-lg">
+          {/* Monogram */}
           <a
             href="#"
-            className="font-sans font-medium text-sm tracking-tight text-[#dedede] hover:text-white transition-colors"
-            aria-label="Adam Teja Home"
+            onClick={(e) => handleNavClick(e, "#")}
+            className="font-sans font-semibold text-sm tracking-wider text-[#dedede] hover:text-white transition-colors select-none"
+            aria-label={`${SITE_CONFIG.siteName} Home`}
           >
-            Adam Teja
+            {SITE_CONFIG.monogram}
           </a>
 
           <div className="flex items-center gap-2">
-            {/* Live pulse dot + Available indicator on mobile */}
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141414]/80 border border-[#2d2d2d] text-[10px] font-mono text-[#c2c2c2]">
+            {/* Availability status badge */}
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, "#contact")}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#141414]/90 border border-[#2d2d2d] text-[10px] font-mono text-[#c2c2c2]"
+              title={SITE_CONFIG.availability.badgeText}
+            >
               <span className="w-2 h-2 rounded-full bg-[#16ca52] animate-pulse" />
               <span className="uppercase tracking-wider">Available</span>
-            </div>
+            </a>
 
-            {/* Minimal drawer toggle with guaranteed 44x44px touch target */}
+            {/* Accessible Hamburger Trigger: Minimum 48px by 48px touch target */}
             <button
+              ref={triggerMobileRef}
               type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="w-11 h-11 flex items-center justify-center rounded-full text-[#c2c2c2] hover:text-white hover:bg-[#242424] transition-colors focus:outline-none"
+              onClick={() => setIsDrawerOpen((prev) => !prev)}
+              className="min-w-[48px] min-h-[48px] w-12 h-12 flex items-center justify-center rounded-full text-[#c2c2c2] hover:text-white hover:bg-[#242424] transition-colors focus:outline-none focus:ring-1 focus:ring-[#ffdd1a]"
               aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
+              aria-expanded={isDrawerOpen}
+              aria-controls="navigation-drawer"
             >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              {isDrawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
-
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="mt-2 p-3 bg-[#1c1c1c]/95 backdrop-blur-xl border border-[#2d2d2d] rounded-2xl shadow-2xl flex flex-col gap-1 animate-in fade-in slide-in-from-top-2 duration-200">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href.substring(1);
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`min-h-[44px] px-4 flex items-center text-xs uppercase tracking-[0.14em] font-medium rounded-xl transition-colors ${
-                    isActive
-                      ? "bg-[#242424] text-[#dedede]"
-                      : "text-[#8a8a8a] hover:text-[#dedede] hover:bg-[#242424]/60"
-                  }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
-          </div>
-        )}
       </div>
+
+      {/* ─── EDITORIAL NAVIGATION DRAWER (Mobile & Tablet) ─── */}
+      {isDrawerOpen && (
+        <>
+          {/* Backdrop Tap Target */}
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 pointer-events-auto transition-opacity"
+            onClick={() => setIsDrawerOpen(false)}
+            aria-hidden="true"
+            data-testid="drawer-backdrop"
+          />
+
+          {/* Drawer Container Panel */}
+          <div
+            ref={drawerRef}
+            id="navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site Navigation"
+            className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 z-50 pointer-events-auto p-4 bg-[#1c1c1c]/95 backdrop-blur-xl border border-[#2d2d2d] rounded-2xl shadow-2xl flex flex-col gap-2 transition-all duration-300 animate-in fade-in slide-in-from-top-3"
+            data-testid="navigation-drawer"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-[#2d2d2d] px-2">
+              <span className="text-xs uppercase tracking-[0.2em] font-mono text-[#8a8a8a]">
+                Navigation / Menu
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsDrawerOpen(false)}
+                className="min-w-[48px] min-h-[48px] w-12 h-12 flex items-center justify-center rounded-lg text-[#8a8a8a] hover:text-[#dedede] hover:bg-[#242424] transition-colors"
+                aria-label="Close navigation drawer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav className="flex flex-col gap-1 py-1" aria-label="Mobile and Tablet Links">
+              {SITE_CONFIG.navItems.map((item, index) => {
+                const sectionId = item.href.replace(/^#/, "");
+                const isActive = activeSection === sectionId;
+                const indexFormatted = String(index + 1).padStart(2, "0");
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`min-h-[48px] px-4 flex items-center justify-between text-xs uppercase tracking-[0.14em] font-medium rounded-xl transition-all ${
+                      isActive
+                        ? "bg-[#242424] text-[#dedede] font-semibold border-l-2 border-[#ffdd1a]"
+                        : "text-[#8a8a8a] hover:text-[#dedede] hover:bg-[#242424]/60"
+                    }`}
+                    aria-current={isActive ? "page" : undefined}
+                  >
+                    <span>{item.name}</span>
+                    <span className="font-mono text-[10px] text-[#707070]">
+                      {indexFormatted}
+                    </span>
+                  </a>
+                );
+              })}
+            </nav>
+
+            {/* Drawer Footer Status */}
+            <div className="pt-3 border-t border-[#2d2d2d] px-2 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#16ca52] animate-pulse" />
+                <span className="text-[11px] font-mono text-[#8a8a8a]">
+                  {SITE_CONFIG.availability.badgeText}
+                </span>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </header>
   );
 }
