@@ -7,8 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts && jiti src/test/skillsSection.test.ts && jiti src/test/contactForm.test.ts && jiti src/test/editorialTokens.test.ts && jiti src/test/navbarScrollDynamics.test.ts"
-    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts && jiti src/test/skillsSection.test.ts && jiti src/test/contactForm.test.ts && jiti src/test/editorialTokens.test.ts && jiti src/test/directionalBlobButton.test.ts"
+    "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts && jiti src/test/skillsSection.test.ts && jiti src/test/contactForm.test.ts && jiti src/test/editorialTokens.test.ts && jiti src/test/navbarScrollDynamics.test.ts && jiti src/test/directionalBlobButton.test.ts && jiti src/test/particlePhysics.test.ts && jiti src/test/scrollVelocity.test.ts"
   },
   "dependencies": {
     "clsx": "^2.1.1",
