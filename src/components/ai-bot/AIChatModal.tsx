@@ -278,7 +278,7 @@ export default function AIChatModal({
           <div className="flex items-center gap-1">
             <button
               type="button"
-              onClick={handleResetChat}
+              onClick={handleReset}
               title="Reset percakapan"
               aria-label="Reset percakapan"
               className="p-1.5 text-text-muted hover:text-text-primary rounded-lg hover:bg-surface-hover focus:outline-none focus:ring-1 focus:ring-accent-gold transition-colors"
