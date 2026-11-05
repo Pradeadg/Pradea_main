@@ -222,3 +222,253 @@ export const kineticRevealItem: Variants = {
     transition: KINETIC_TRANSITION,
   },
 };
+
+/**
+ * Kinetic Spring Physics Parameters (TASK-148 / TASK-150)
+ * stiffness: 0.05, damping: 0.85, repelRadius: 120px, convergence tolerance: 0.01px
+ */
+export const SPRING_PHYSICS = {
+  stiffness: 0.05,
+  damping: 0.85,
+  repelRadius: 120,
+  tolerance: 0.01,
+} as const;
+
+export const SPRING_STIFFNESS = 0.05;
+export const SPRING_DAMPING = 0.85;
+export const SPRING_REPEL_RADIUS = 120;
+export const SPRING_CONVERGENCE_TOLERANCE = 0.01;
+
+/**
+ * Velocity Clamping and Scroll Inertia Attenuation Constants
+ */
+export const MAX_VELOCITY_CAP = 50;
+export const INERTIA_DAMPING_FACTOR = 0.92;
+
+export const SCROLL_PHYSICS = {
+  inertiaDamping: INERTIA_DAMPING_FACTOR,
+  maxVelocityCap: MAX_VELOCITY_CAP,
+  velocityCutoff: 0.01,
+} as const;
+
+export interface SpringParticleState {
+  position: number;
+  velocity: number;
+}
+
+/**
+ * Calculates Hooke's law restorative displacement / force towards target equilibrium:
+ * F = -k * (current - target)
+ * Guarantees finite numbers via Number.isFinite check.
+ */
+export function calculateRestorativeDisplacement(
+  current: number,
+  target: number,
+  stiffness: number = SPRING_PHYSICS.stiffness
+): number {
+  if (!Number.isFinite(current) || !Number.isFinite(target) || !Number.isFinite(stiffness)) {
+    return 0;
+  }
+  return -stiffness * (current - target);
+}
+
+/**
+ * Hooke's law force alias: F = -k * displacement
+ */
+export function calculateHookeForce(
+  displacement: number,
+  stiffness: number = SPRING_PHYSICS.stiffness
+): number {
+  if (!Number.isFinite(displacement) || !Number.isFinite(stiffness)) {
+    return 0;
+  }
+  return -stiffness * displacement;
+}
+
+/**
+ * Executes a single discrete spring simulation integration step.
+ * Returns updated position and velocity.
+ */
+export function stepSpring(
+  state: SpringParticleState,
+  target: number,
+  stiffness: number = SPRING_PHYSICS.stiffness,
+  damping: number = SPRING_PHYSICS.damping
+): SpringParticleState {
+  if (!Number.isFinite(state.position) || !Number.isFinite(state.velocity)) {
+    return { position: target, velocity: 0 };
+  }
+  const force = -stiffness * (state.position - target);
+  const velocity = (state.velocity + force) * damping;
+  const position = state.position + velocity;
+  return { position, velocity };
+}
+
+/**
+ * Simulates spring damping convergence towards target equilibrium.
+ * Validates that position converges within the specified tolerance (default 0.01px).
+ */
+export function simulateSpringConvergence(
+  initialPosition: number,
+  targetPosition: number,
+  stiffness: number = SPRING_PHYSICS.stiffness,
+  damping: number = SPRING_PHYSICS.damping,
+  tolerance: number = SPRING_PHYSICS.tolerance,
+  maxIterations: number = 1000
+): {
+  converged: boolean;
+  iterations: number;
+  finalPosition: number;
+  finalVelocity: number;
+} {
+  let state: SpringParticleState = {
+    position: Number.isFinite(initialPosition) ? initialPosition : targetPosition,
+    velocity: 0,
+  };
+  let iterations = 0;
+
+  while (iterations < maxIterations) {
+    iterations++;
+    state = stepSpring(state, targetPosition, stiffness, damping);
+    const displacement = Math.abs(state.position - targetPosition);
+    const speed = Math.abs(state.velocity);
+    if (displacement <= tolerance && speed <= tolerance) {
+      return {
+        converged: true,
+        iterations,
+        finalPosition: state.position,
+        finalVelocity: state.velocity,
+      };
+    }
+  }
+
+  return {
+    converged: Math.abs(state.position - targetPosition) <= tolerance,
+    iterations,
+    finalPosition: state.position,
+    finalVelocity: state.velocity,
+  };
+}
+
+export interface RepulsionVector {
+  dx: number;
+  dy: number;
+  distance: number;
+  angle: number;
+  force: number;
+  vx: number;
+  vy: number;
+}
+
+/**
+ * Computes repulsion angle and force vector for points within repelRadius (default 120px).
+ * Points outside repelRadius have 0 force.
+ * Employs Number.isFinite guards to prevent NaN/Infinity.
+ */
+export function calculateRepulsionVector(
+  pointX: number,
+  pointY: number,
+  originX: number,
+  originY: number,
+  repelRadius: number = SPRING_PHYSICS.repelRadius
+): RepulsionVector {
+  if (
+    !Number.isFinite(pointX) ||
+    !Number.isFinite(pointY) ||
+    !Number.isFinite(originX) ||
+    !Number.isFinite(originY) ||
+    !Number.isFinite(repelRadius)
+  ) {
+    return { dx: 0, dy: 0, distance: 0, angle: 0, force: 0, vx: 0, vy: 0 };
+  }
+
+  const dx = pointX - originX;
+  const dy = pointY - originY;
+  const distance = Math.sqrt(dx * dx + dy * dy);
+
+  if (distance >= repelRadius || repelRadius <= 0) {
+    return {
+      dx,
+      dy,
+      distance,
+      angle: Math.atan2(dy, dx),
+      force: 0,
+      vx: 0,
+      vy: 0,
+    };
+  }
+
+  if (distance === 0) {
+    return {
+      dx: 0,
+      dy: 0,
+      distance: 0,
+      angle: 0,
+      force: 1,
+      vx: 1,
+      vy: 0,
+    };
+  }
+
+  const angle = Math.atan2(dy, dx);
+  const force = (repelRadius - distance) / repelRadius;
+  const vx = Math.cos(angle) * force;
+  const vy = Math.sin(angle) * force;
+
+  return {
+    dx,
+    dy,
+    distance,
+    angle,
+    force,
+    vx,
+    vy,
+  };
+}
+
+/**
+ * Attenuates inertia using exponential decay damping factor (default 0.92).
+ * Guarded with Number.isFinite.
+ */
+export function attenuateInertia(
+  velocity: number,
+  dampingFactor: number = INERTIA_DAMPING_FACTOR
+): number {
+  if (!Number.isFinite(velocity) || !Number.isFinite(dampingFactor)) {
+    return 0;
+  }
+  return velocity * dampingFactor;
+}
+
+/**
+ * Decays scroll velocity using inertia damping factor (default 0.92) with a threshold cutoff.
+ * Guarded with Number.isFinite.
+ */
+export function decayScrollVelocity(
+  velocity: number,
+  dampingFactor: number = INERTIA_DAMPING_FACTOR,
+  cutoff: number = 0.01
+): number {
+  if (!Number.isFinite(velocity) || !Number.isFinite(dampingFactor) || !Number.isFinite(cutoff)) {
+    return 0;
+  }
+  const decayed = velocity * dampingFactor;
+  return Math.abs(decayed) < cutoff ? 0 : decayed;
+}
+
+/**
+ * Clamps velocity to [-MAX_VELOCITY_CAP, MAX_VELOCITY_CAP].
+ * Guarded with Number.isFinite.
+ */
+export function clampVelocity(
+  velocity: number,
+  maxCap: number = MAX_VELOCITY_CAP
+): number {
+  if (!Number.isFinite(velocity)) {
+    return 0;
+  }
+  if (!Number.isFinite(maxCap) || maxCap < 0) {
+    return 0;
+  }
+  return Math.max(-maxCap, Math.min(maxCap, velocity));
+}
