@@ -62,10 +62,6 @@ export default function WorkCard({
               </div>
             ))}
           </div>
-          <div className={styles.mockupFoot}>
-            <span>Deep Dive Case Study</span>
-            <span>View Full Spec →</span>
-          </div>
         </div>
       )}
     </div>
@@ -95,9 +91,6 @@ export default function WorkCard({
           className={styles.mediaLink}
           aria-label={`View case study: ${item.title}`}
           onClick={() => onSelect(item)}
-          onPointerMove={move}
-          onPointerEnter={move}
-          onPointerLeave={(event) => move(event, false)}
         >
           {media}
         </button>

@@ -230,21 +230,6 @@
   text-transform: uppercase;
   color: var(--color-text-default-9);
 }
-.mockupFoot {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 14px;
-  border-top: 1px solid var(--color-wine-4);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-default-10);
-}
-.mockupFoot span:last-child {
-  color: var(--color-text-default-12);
-  font-weight: 600;
-}
 
 @media (hover: hover) and (pointer: fine) {
   .mediaLink:hover {

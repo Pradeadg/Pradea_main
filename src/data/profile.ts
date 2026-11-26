@@ -33,7 +33,8 @@ export const profile = {
   headline:
     "Crafting End-to-End Digital Products with Design Precision & Agentic AI.",
   intro:
-    "From early ideas to products ready to ship – human-centered UX and scalable systems, quietly accelerated with AI.",
+    `Product & UI/UX Designer with ${PROFILE_EXPERIENCE.yearsText} of experience turning complex problems into scalable digital products for SaaS, Fintech, and high-growth ecosystems.`,
+  availabilityText: "Available for new projects",
   aboutTitle: "Solving Complex Problems Where Human Needs Meet Business Growth",
   philosophy:
     "I bridge the sweet spot between human empathy, business metrics, and engineering precision. Every pixel, motion curve, and state transition should solve a user goal and accelerate product growth.",

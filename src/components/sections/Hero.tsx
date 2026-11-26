@@ -43,6 +43,10 @@ export default function Hero() {
         </div>
         <div className={styles.caption}>
           <span>{profile.shortName} @ Pradea</span>
+          <span className={styles.availabilityBadge}>
+            <span className={styles.availabilityDot} aria-hidden="true" />
+            <span>{profile.availabilityText}</span>
+          </span>
           <span>Bogor, Indonesia · GMT+7</span>
         </div>
       </div>

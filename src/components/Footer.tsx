@@ -77,10 +77,6 @@ export default function Footer() {
           <p className="hover:text-text-primary transition-colors">
             © {new Date().getFullYear()} {PERSONAL_INFO.fullName}. All rights reserved.
           </p>
-          <p className="flex items-center gap-1.5 justify-center hover:text-text-primary transition-colors">
-            <span>Crafted with Next.js, Kinetic Ghosting &amp; Dual-Tone Amber Aesthetics</span>
-          </p>
-
         </div>
 
       </div>

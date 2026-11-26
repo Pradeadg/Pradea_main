@@ -73,11 +73,33 @@
 .caption {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   font-size: 12px;
   color: var(--color-text-default-9);
   margin-top: 64px;
   padding-top: 24px;
   border-top: 1px solid var(--color-wine-3);
+}
+.availabilityBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-wine-4);
+  color: var(--color-text-default-11);
+  font-size: 12px;
+  line-height: 1;
+}
+.availabilityDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-green-7);
+  flex-shrink: 0;
 }
 @keyframes fadeUp {
   from {
