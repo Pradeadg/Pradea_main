@@ -1,0 +1,187 @@
+# Implementation Plan — Portfolio UI Refresh (v2: Maria full reference)
+
+> Simpan di: `.kiro/specs/portfolio-ui-refresh/tasks.md` (ganti v1)
+> **Satu group per iterasi.** Tiap task menunjuk requirement-nya. P0 wajib, P1 polish, P2 opsional.
+
+## Aturan eksekusi
+- Jangan ubah file di luar scope group yang sedang dikerjakan.
+- Jangan ubah copy/teks milik Adam. Konten hanya dipindah ke data file.
+- Nilai `[VERIFY]` / `[OPEN]` / `[REF-INFER]`: pakai default di spec dan tandai `// TODO(verify)`.
+- Setelah tiap group: build lolos + centang Definition of Done (bagian akhir).
+- **Jangan bangun komponen sebelum token dan primitive-nya ada** (Group 1–2 dulu).
+
+---
+
+## Group 0 — Cleanup & integritas konten (P0)
+
+- [x] 0.1 Hapus teks sisa tool di Philosophy ("I'll read the conflict in the file…")
+  - _Requirements: 1.4_
+- [x] 0.2 Buat `data/work.ts` (`WorkItem`, `verified`); pindahkan 4 card; constructer.ai → `verified:false`/hapus; 3 lainnya `verified:false` sampai dikonfirmasi
+  - Filter production hanya `verified:true`
+  - _Requirements: 1.1, 1.2, 1.3, 1.6_
+- [x] 0.3 Buat `data/profile.ts` sebagai sumber tunggal angka pengalaman; ganti semua kemunculannya
+  - Nilai kanonik menunggu input (`[OPEN]` O2)
+  - _Requirements: 1.5_
+
+## Group 1 — Token, font, base styles (P0)
+
+- [x] 1.1 Tambah `styles/tokens.css` dari design.md bagian 5 (termasuk 4 `@property`), import di root layout
+  - _Requirements: 2.1, 2.2_
+- [x] 1.2 Pasang Plus Jakarta Sans via `next/font` (300–700, `--font-sans`, fallback metrik)
+  - _Requirements: 2.3_
+- [x] 1.3 Buat `styles/base.css`: reset, html/body, selection, focus-visible, skip-link, sr-only, container (52/32/20), eyebrow, `.btn*`, `.tag`, reduced-motion
+  - _Requirements: 3.1–3.8, 6.1, 6.2, 6.3, 6.7_
+- [x] 1.4 Tambah alias token lama (design.md 5.1) + petakan token ke theme Tailwind
+  - Cek versi Tailwind dan `globals.css` dulu `[OPEN]` O7
+  - _Requirements: 2.4, 2.5, 2.6_
+- [ ] 1.5 Bungkus `<main>` dengan `.scroll-layer`; set irama section (210/105, 80 mobile) dan margin label 80px
+  - _Requirements: 4.1, 4.2, 4.3_
+- [x] 1.6 Visual regression cepat: pastikan section lama tetap terbaca setelah alias
+  - _Requirements: 2.4_
+
+## Group 2 — Primitive (P0)
+
+- [x] 2.1 `useReducedMotion` dan `ScrollReveal` (`slow`, `fromLeft/Right`, `d1…d4`, `data-fast-entry`, mobile offset)
+  - _Requirements: 5.1–5.7_
+- [x] 2.2 `SmartBtn` (+ blob pointer, `btn-icon`, `hover:none`)
+  - _Requirements: 6.4, 6.5, 6.6_
+- [x] 2.3 `LenisProvider` + anchor handler; lepas `scroll-smooth` (P1)
+  - _Requirements: 18.1, 18.2, 18.3_
+- [ ] 2.4 `useScrolled(8)` dan `useScrollSpy(ids)`
+  - _Requirements: 7.4, 7.11_
+
+## Group 3 — Navigasi (P0)
+
+- [x] 3.1 `Nav` desktop: pill melayang, `--nav-w` 860→720, state `scrolled` (blur, border, shadow)
+  - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.10_
+- [x] 3.2 Logo dua baris + roll hover; inisial saat `scrolled` (huruf `drop`)
+  - _Requirements: 7.5, 7.6_
+- [x] 3.3 Link menu dengan slot roll 44px, aktif `yellow-9`, CTA `SmartBtn` blob violet
+  - _Requirements: 7.7, 7.8, 7.9_
+- [x] 3.4 Entri **Services** di `data/site.ts` (`feature:'services'`)
+  - _Requirements: 7.11, 21.1_
+- [x] 3.5 Mode mobile: bottom pill, header 52px, caret, page label, menu `max-height 300px`, `inert`
+  - Jangan buat `mobileBar` terpisah
+  - _Requirements: 8.1–8.6_
+
+## Group 4 — Hero & marquee (P0)
+
+- [ ] 4.1 `WordReveal` + `Hero.module.css`: eyebrow dua warna, headline `clamp(52px,6.8vw,88px)`, sub 24px, `100dvh`, versi mobile
+  - Teks tetap milik Adam
+  - _Requirements: 9.1–9.7_
+- [x] 4.2 `Marquee`: track ×2, ticker 55s, mask, pause saat hover, `aria-hidden` + `sr-only`, reduced-motion
+  - _Requirements: 11.1–11.8_
+- [x] 4.3 `ParticleText` untuk 1 kata (default "Precision"), fallback, pause offscreen (P1)
+  - _Requirements: 10.1–10.6_
+
+## Group 5 — Work (P0)
+
+- [x] 5.1 `Work` jadi list vertikal (gap 64); hapus filter tab dan carousel; baca `getVisibleWork()`
+  - _Requirements: 12.1_
+- [x] 5.2 `WorkCard`: media 16/9 (mockup/img/video, varian ≤480px), tags, judul + suffix slot
+  - _Requirements: 12.2, 12.3, 12.5, 12.6, 12.7, 12.11_
+- [ ] 5.3 Hover: link `translateY(-4px) scale(1.015)`, media `scale(1.08)`, suffix naik; warna suffix 4n+1…4n
+  - _Requirements: 12.4, 12.8_
+- [x] 5.4 Versi mobile: suffix inline statis, tag ≤3, judul `clamp(16px,4.5vw,24px)`
+  - _Requirements: 12.9_
+- [ ] 5.5 Card tanpa `caseStudyHref` → non-link
+  - _Requirements: 12.10_
+- [x] 5.6 `WorkCursor` + `data-palette` mengikuti card (P1)
+  - _Requirements: 13.1–13.5_
+
+## Group 6 — Philosophy / PrinciplesStack (P0)
+
+- [x] 6.1 `data/principles.ts` dari 4 Core Pillar (teks tidak diubah)
+  - _Requirements: 14.1_
+- [x] 6.2 `PrinciplesStack`: sticky header + counter, card bertumpuk z 1→4, scale card tertimpa
+  - Cek tidak ada ancestor `overflow:hidden`
+  - _Requirements: 14.2, 14.3, 14.4, 14.8_
+- [x] 6.3 `LetterReveal` untuk judul card (P1)
+  - _Requirements: 14.5_
+- [ ] 6.4 Styling card (default `approachCard`); catat `[VERIFY]` di kode
+  - _Requirements: 14.6_
+- [x] 6.5 Pastikan blok Tier B Lifecycle utuh di bawahnya
+  - _Requirements: 14.7_
+
+## Group 7 — Services (P0, removable)
+
+- [x] 7.1 `data/services.ts`: 2 item (Product & UI/UX Design `violet`, Graphic & Brand Systems `yellow`); deskripsi disalin dari grup Skills Adam; `audience` kosong
+  - _Requirements: 15.11_
+- [x] 7.2 `Services` + `ServiceCard` + `Services.module.css`: grid, padding, shadow, warna per kartu, struktur label→judul→desc→tombol
+  - Sisipkan antara Philosophy dan Contact
+  - _Requirements: 15.1–15.6_
+- [x] 7.3 Tombol "Learn more" per palet (`SmartBtn sm`)
+  - _Requirements: 15.6_
+- [ ] 7.4 Border glow `::before` + `usePointerGlow`; mobile conic `glimmer` 12s (card 2 delay −6s)
+  - _Requirements: 15.7, 15.8_
+- [ ] 7.5 `TiltCard` (perspective 900px) desktop (P1)
+  - _Requirements: 15.9_
+- [x] 7.6 "Learn more" → scroll `#contact` + preselect opsi layanan (cek implementasi form dulu `[VERIFY]`)
+  - _Requirements: 15.12_
+- [x] 7.7 Gate dengan `FEATURES.services` (section, nav, footer)
+  - _Requirements: 21.1, 21.3_
+
+## Group 8 — Footer (P0)
+
+- [x] 8.1 `Footer`: nama besar 10.2vw + reveal per kata, tagline, links, divider, baris bawah
+  - _Requirements: 16.1, 16.2, 16.3_
+- [x] 8.2 Versi mobile: `19.3vw`, `mobileBreak`, link kolom, padding bawah `clamp(120px,20vh,180px)`
+  - _Requirements: 16.4_
+- [x] 8.3 Isi konten dari footer Adam; tambah link Services kondisional
+  - _Requirements: 16.5, 16.6_
+
+## Group 9 — Migrasi section lama (P1)
+
+- [ ] 9.1 **About**: split teks + foto 280px, foto bertumpuk 4/5, hover fan (mobile `data-fanned`)
+  - _Requirements: 17.1, 17.2_
+- [x] 9.2 **Skills**: pill berwarna 4 aksen, statis `flex-wrap`; persentase disembunyikan, data dipertahankan (`[OPEN]` O8)
+  - _Requirements: 17.3_
+- [x] 9.3 **Experience & Education**: card `surface-2` dengan ikon bulat, pembagi `wine-3`
+  - _Requirements: 17.4_
+- [x] 9.4 **Contact**: grid 2 kolom, field `surface-2`, `SmartBtn`; fungsi form/WhatsApp/copy email tidak berubah
+  - _Requirements: 17.5, 17.6_
+- [x] 9.5 Terapkan `ScrollReveal`, container, dan irama section ke semua section di atas
+  - _Requirements: 17.1_
+
+## Group 10 — Opsional (P2)
+
+- [ ] 10.1 Lifecycle Tier B dengan pola `ArchSection` (geometri SVG `[VERIFY]`)
+  - _Requirements: 19.1_
+- [ ] 10.2 `LoadingScreen` intro + `data-hero-exit`/`data-fast-entry`
+  - _Requirements: 19.2_
+- [ ] 10.3 Tint grain `noise-overlay` ke `150,125,105`
+  - _Requirements: 19.3_
+- [ ] 10.4 Skills versi physics drag (JS `[VERIFY]`)
+  - _Requirements: 17.3_
+- [ ] 10.5 `AboutBioScroll`
+  - _Requirements: 19.4_
+
+## Group 11 — QA & Definition of Done
+
+- [ ] 11.1 Uji 375 / 768 / 978 / 1440px dan query `hover:none` / `pointer:coarse`
+  - _Requirements: 20.1, 20.2_
+- [ ] 11.2 Reduced-motion: Lenis, marquee, particle, glimmer, reveal, stack
+  - _Requirements: 20.3_
+- [ ] 11.3 Keyboard-only + screen reader dasar (nav, menu, marquee, ParticleText)
+  - _Requirements: 20.4_
+- [ ] 11.4 Audit kontras teks `text-default-8/9`, `surface-9`
+  - _Requirements: 20.7_
+- [ ] 11.5 Lighthouse Accessibility ≥ 95, CLS ≈ 0
+  - _Requirements: 20.6_
+- [ ] 11.6 Tes hapus Services: `FEATURES.services=false`, build lolos, tanpa anchor mati
+  - _Requirements: 21.2, 21.3_
+- [x] 11.7 Cek akhir konten: tidak ada teks sisa tool, tidak ada `verified:false` di production, tidak ada teks/gambar Maria yang kebawa
+  - _Requirements: 1.2, 1.4_
+
+---
+
+## Template prompt (tempel ke agent, ganti `<G>`)
+
+```
+Baca requirements.md, design.md, tasks.md di .kiro/specs/portfolio-ui-refresh/.
+Kerjakan HANYA Group <G> di tasks.md. Referensi visual = design system Maria (design.md bagian 5-6).
+Stack: Next.js + Tailwind yang sudah ada. Komponen kompleks pakai CSS Modules (design.md 4.2).
+Jangan ubah copy milik Adam. Jangan sentuh file di luar scope group ini.
+Nilai [VERIFY]/[OPEN]/[REF-INFER] pakai default di spec dan tandai // TODO(verify).
+Output: kode + daftar file yang diubah + hasil cek task di group ini.
+```
