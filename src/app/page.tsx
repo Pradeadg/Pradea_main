@@ -1,55 +1,38 @@
-import React from "react";
-import Navbar from "@/components/Navbar";
-import HeroSection from "@/components/HeroSection";
-import MarqueeTicker from "@/components/MarqueeTicker";
-import AboutSection from "@/components/AboutSection";
-import CaseStudies from "@/components/CaseStudies";
-import SkillsSection from "@/components/SkillsSection";
-import ExperienceTimeline from "@/components/ExperienceTimeline";
-import EducationCertifications from "@/components/EducationCertifications";
-import DesignPhilosophy from "@/components/DesignPhilosophy";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
+import Nav from "@/components/nav/Nav";
+import Hero from "@/components/sections/Hero";
+import Marquee from "@/components/ui/Marquee";
+import About from "@/components/sections/About";
+import Work from "@/components/sections/Work";
+import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Experience";
+import Education from "@/components/sections/Education";
+import Philosophy from "@/components/sections/Philosophy";
+import Services from "@/components/sections/Services";
+import Contact from "@/components/sections/Contact";
+import Footer from "@/components/sections/Footer";
 import RetroAIBot from "@/components/RetroAIBot";
+import { FEATURES } from "@/data/site";
 
 export default function Home() {
   return (
-<main className="relative min-h-screen bg-surface-canvas text-text-primary flex flex-col">
-      {/* Sticky Navigation Bar */}
-      <Navbar />
-
-      {/* Hero with Ghosting & Double Exposure Visual Portrait */}
-      <HeroSection />
-
-      {/* UI/UX & AI Master Toolkit Marquee */}
-      <MarqueeTicker />
-
-      {/* Bio, Identity & Persona Showcase (About Me) */}
-      <AboutSection />
-
-      {/* Featured Case Studies & Work Deep Dives */}
-      <CaseStudies />
-
-      {/* Core Skills & Master Tooling Stack */}
-      <SkillsSection />
-
-      {/* 6+ Years Experience Timeline & Bento Grid */}
-      <ExperienceTimeline />
-
-      {/* Education, Bootcamps & Verified Credentials */}
-      <EducationCertifications />
-
-      {/* Design Philosophy & 4-Stage UX Lifecycle */}
-      <DesignPhilosophy />
-
-      {/* Interactive Contact Hub & Booking */}
-      <ContactSection />
-
-      {/* Site Footer */}
-      <Footer />
-
-      {/* 70s Retro TV AI Robot Assistant Mascot */}
+    <>
+      <Nav />
+      <div className="scroll-layer">
+        <main id="main-content">
+          <Hero />
+          <Marquee />
+          <About />
+          <Work />
+          <Skills />
+          <Experience />
+          <Education />
+          <Philosophy />
+          {FEATURES.services && <Services />}
+          <Contact />
+        </main>
+        <Footer />
+      </div>
       <RetroAIBot />
-    </main>
+    </>
   );
 }

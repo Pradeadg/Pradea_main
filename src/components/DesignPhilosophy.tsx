@@ -111,7 +111,7 @@ export default function DesignPhilosophy() {
           </div>
         </div>
 
-I'll read the conflict in the file so the merged lines match the current side exactly.        {/* ─── TIER B: 4-Stage End-to-End Product Design Lifecycle Framework ─── */}
+        {/* ─── TIER B: 4-Stage End-to-End Product Design Lifecycle Framework ─── */}
         <div className="p-6 sm:p-8 lg:p-10 rounded-2xl bg-[#1c1c1c] border border-[#2d2d2d] shadow-2xl">
           {/* Bento Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-[#2d2d2d] gap-4">

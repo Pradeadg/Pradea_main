@@ -1,0 +1,231 @@
+.layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 80px;
+  align-items: start;
+}
+.stickyHeader {
+  position: sticky;
+  top: 128px;
+}
+.stickyHeader .eyebrow {
+  margin-bottom: 40px;
+}
+.stickyHeader h2 {
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.counter {
+  display: flex;
+  align-items: baseline;
+  font-size: 100px;
+  line-height: 1;
+  letter-spacing: -0.08em;
+  margin-top: 64px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.counterDigit {
+  animation: digit 0.3s both;
+}
+.countTotal {
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--color-text-default-9);
+  margin-left: 24px;
+}
+.headerNote {
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--color-text-default-10);
+}
+.cards {
+  padding-bottom: 40px;
+}
+.card {
+  position: sticky;
+  top: 128px;
+  padding-bottom: 40px;
+}
+.card:not(:last-child) {
+  margin-bottom: 100px;
+}
+.cardInner {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-wine-4);
+  border-radius: var(--radius-md);
+  padding: 40px;
+  min-height: 460px;
+  position: relative;
+  overflow: hidden;
+  transform: scale(var(--stack-scale, 1));
+  transform-origin: center top;
+}
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 56px;
+  font-size: 14px;
+  color: var(--pillar-color);
+}
+.cardTop .eyebrow {
+  margin: 0;
+  color: var(--pillar-color);
+}
+.card h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  max-width: 15ch;
+  position: relative;
+  z-index: 1;
+}
+.card p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--color-text-default-10);
+  margin-top: 24px;
+  max-width: 34ch;
+  position: relative;
+  z-index: 1;
+}
+.symbol {
+  position: absolute;
+  right: -35px;
+  top: -10px;
+  width: 190px;
+  height: 190px;
+  opacity: 0.16;
+  transform: rotate(-25deg);
+}
+.symbol i {
+  position: absolute;
+  border: 1px solid var(--pillar-color);
+  border-radius: 50%;
+  inset: 0;
+}
+.symbol i:nth-child(2) {
+  inset: 20px;
+}
+.symbol i:nth-child(3) {
+  inset: 40px;
+}
+.symbol i:nth-child(4) {
+  inset: 60px;
+}
+.symbol1 i {
+  border-radius: 12px;
+}
+.symbol2 i {
+  border-radius: 50% 0;
+}
+.symbol3 i {
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+.lifecycle {
+  padding-top: 120px;
+}
+.lifecycleGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+.lifecycleGrid article {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-wine-5);
+}
+.phase {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-violet-9);
+}
+.lifecycleGrid h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 32px 0 16px;
+}
+.lifecycleGrid p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-text-default-10);
+}
+@keyframes digit {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 978px) {
+  .layout {
+    gap: 40px;
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+  .cardInner {
+    padding: 32px;
+  }
+  .lifecycleGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 32px;
+  }
+}
+@media (max-width: 768px) {
+  .layout {
+    display: block;
+  }
+  .stickyHeader {
+    position: relative;
+    top: auto;
+    margin-bottom: 48px;
+  }
+  .counter {
+    font-size: 64px;
+    margin-top: 32px;
+  }
+  .card {
+    top: 24px;
+  }
+  .cardInner {
+    min-height: 400px;
+    padding: 32px;
+  }
+  .cardTop {
+    margin-bottom: 48px;
+  }
+  .card p {
+    font-size: 16px;
+  }
+  .lifecycle {
+    padding-top: 80px;
+  }
+  .lifecycleGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .lifecycleGrid h3 {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stickyHeader,
+  .card {
+    position: relative;
+    top: auto;
+  }
+  .card {
+    margin-bottom: 24px !important;
+    padding: 0;
+  }
+  .cardInner {
+    transform: none;
+  }
+}

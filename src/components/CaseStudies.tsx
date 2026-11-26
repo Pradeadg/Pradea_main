@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CASE_STUDIES, CaseStudy } from "@/data/portfolioData";
+import { getVisibleWork, WorkItem as CaseStudy } from "@/data/work";
 import ProjectModal from "./ProjectModal";
 import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { useCursorGlow } from "@/hooks/useCursorGlow";
@@ -172,10 +172,12 @@ export default function CaseStudies() {
     "Design System",
   ];
 
+  const visibleProjects = getVisibleWork();
+
   const filteredProjects =
     selectedCategory === "All"
-      ? CASE_STUDIES
-      : CASE_STUDIES.filter((p) => p.category === selectedCategory);
+      ? visibleProjects
+      : visibleProjects.filter((p) => p.category === selectedCategory);
 
   return (
     <section id="work" className="py-24 sm:py-32 bg-[#141414] text-[#c2c2c2] relative">

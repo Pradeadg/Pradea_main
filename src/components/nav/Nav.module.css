@@ -1,0 +1,213 @@
+.nav {
+  --nav-w: 860px;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--nav-w), calc(100% - 40px));
+  min-width: 600px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  padding: 0 12px 0 16px;
+  z-index: var(--z-nav);
+  transition:
+    background 0.5s var(--ease-out-expo),
+    border-color 0.5s,
+    backdrop-filter 0.5s,
+    width 0.5s var(--ease-in-out),
+    padding 0.5s;
+}
+.header {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+.scrolled {
+  --nav-w: 720px;
+  background: var(--color-nav-scrolled-bg);
+  backdrop-filter: blur(20px);
+  border-color: var(--color-surface-3);
+  padding-right: 8px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.nameClip {
+  height: 20px;
+  overflow: hidden;
+  display: block;
+}
+.nameSlot {
+  display: block;
+  transition: transform 0.3s var(--ease-in-out-strong);
+}
+.logo:hover .nameSlot {
+  transform: translateY(-20px);
+}
+.nameRow {
+  height: 20px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.nameWord {
+  display: inline-block;
+  white-space: pre;
+}
+.nameWord [data-letter]::before {
+  content: attr(data-letter);
+}
+.drop {
+  display: inline-block;
+  max-width: 20px;
+  opacity: 1;
+  transition:
+    max-width 0.4s var(--ease-in-out-strong),
+    opacity 0.3s;
+  transition-delay: calc(var(--i) * 17ms);
+}
+.scrolled .drop {
+  max-width: 0;
+  opacity: 0;
+}
+.links {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 6px;
+  list-style: none;
+}
+.links a {
+  display: block;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 500;
+}
+.slot {
+  display: block;
+  transition: transform 0.3s var(--ease-in-out-strong);
+}
+.slot > span {
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+.links a:hover .slot {
+  transform: translateY(-44px);
+}
+.links a:hover {
+  color: var(--color-text-default-10);
+}
+.links a[aria-current],
+.mobileMenu a[aria-current] {
+  color: var(--color-yellow-9);
+}
+.contact {
+  --btn-blob-color: var(--color-violet-9);
+}
+.caret,
+.pageLabel,
+.mobileMenu {
+  display: none;
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .nav {
+    top: 16px;
+  }
+}
+@media (max-width: 768px) and (orientation: portrait), (max-width: 599px) {
+  .nav {
+    top: auto;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    width: min(400px, calc(100% - 40px));
+    min-width: 0;
+    border-radius: var(--radius-xl);
+    border-color: var(--color-surface-3);
+    background: var(--color-nav-mobile-bg);
+    backdrop-filter: blur(20px);
+    padding: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    overflow: hidden;
+  }
+  .header {
+    height: 52px;
+    padding: 0 8px 0 20px;
+    gap: 16px;
+  }
+  .logo {
+    font-size: 14px;
+    flex: 1;
+  }
+  .links,
+  .actions {
+    display: none;
+  }
+  .caret {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+  }
+  .caret svg {
+    transition: transform 0.2s;
+  }
+  .open .caret svg {
+    transform: rotate(180deg);
+  }
+  .pageLabel {
+    display: block;
+    color: var(--color-text-default-10);
+    font-size: 14px;
+    animation: labelIn 0.2s;
+  }
+  .open .pageLabel {
+    visibility: hidden;
+  }
+  .mobileMenu {
+    display: block;
+    max-height: 0;
+    transition: max-height 0.2s;
+    overflow: hidden;
+  }
+  .open .mobileMenu {
+    max-height: 300px;
+  }
+  .mobileMenu ul {
+    list-style: none;
+    padding: 12px 0 8px;
+  }
+  .mobileMenu a {
+    padding: 16px 28px;
+    display: block;
+    text-align: right;
+    font-size: 18px;
+  }
+  .mobileMenu a:focus-visible {
+    outline-offset: -5px;
+  }
+}
+@keyframes labelIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

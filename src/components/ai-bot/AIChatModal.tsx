@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Send, X, MessageCircle, ArrowUpRight, RotateCcw } from "lucide-react";
 import { getAIResponse, ChatMessage } from "./knowledgeBase";
+import { PROFILE_EXPERIENCE } from "@/data/profile";
 
 /* ==========================================================================
    AI CHATBOT MODAL INTERFACE
@@ -22,7 +23,7 @@ export const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "welcome-msg",
     sender: "bot",
-    text: "Hello! 👋 I am **Adam's Editorial AI Assistant**.\n\nI can answer questions regarding his **6+ years** of product design experience, featured case studies like **Ngelola**, design tokens, and direct contact options.\n\nWhat would you like to explore?",
+    text: `Hello! 👋 I am **Adam's Editorial AI Assistant**.\n\nI can answer questions regarding his **${PROFILE_EXPERIENCE.yearsText}** of product design experience, featured case studies like **Ngelola**, design tokens, and direct contact options.\n\nWhat would you like to explore?`,
     timestamp: "Now",
   },
 ];
@@ -204,7 +205,7 @@ export default function AIChatModal({
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent-gold underline underline-offset-2 hover:text-[#dedede] transition-colors"
+                  className="text-accent-gold underline underline-offset-2 hover:text-text-primary transition-colors"
                 >
                   {label}
                 </a>
@@ -325,7 +326,7 @@ export default function AIChatModal({
                       href="https://wa.me/6285819699796"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-accent-green hover:bg-[#13b348] text-surface-canvas font-medium text-xs shadow-md transition-colors"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-accent-green hover:bg-green-8 text-surface-canvas font-medium text-xs shadow-md transition-colors"
                     >
                       <MessageCircle className="w-3.5 h-3.5 fill-current" />
                       <span>Lanjut Chat di WhatsApp</span>

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { EXPERIENCES } from "@/data/portfolioData";
+import { PROFILE_EXPERIENCE } from "@/data/profile";
 import { tokenizeAchievementText } from "@/utils/textFormatting";
 import { 
   Briefcase, 
@@ -27,7 +28,7 @@ export default function ExperienceTimeline() {
             </div>
             {/* Copyright (c) Rendy Ariawindana - 081805040354 - rendy.ariawindana@gmail.com */}
             <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#dedede] tracking-tight">
-              6+ Years of Proven Impact
+              {PROFILE_EXPERIENCE.yearsLabel} of Proven Impact
             </h2>
             <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed">
               From physical print precision to scaling enterprise SaaS design systems and leading product launches.
@@ -36,7 +37,7 @@ export default function ExperienceTimeline() {
 
           <div className="flex items-center gap-2 text-xs font-mono text-[#8a8a8a] self-start md:self-auto">
             <Clock className="w-3.5 h-3.5 text-[#8a8a8a]" />
-            <span>2018 — Present Timeline</span>
+            <span>{PROFILE_EXPERIENCE.careerPeriod} Timeline</span>
           </div>
         </div>
 

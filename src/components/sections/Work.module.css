@@ -1,0 +1,333 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.card {
+  --work-accent: var(--color-yellow-9);
+}
+.mediaLink {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  transition: transform 0.3s ease-in-out;
+}
+.media {
+  aspect-ratio: 16/9;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-wine-4);
+  overflow: hidden;
+  position: relative;
+}
+.media img,
+.media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.body {
+  padding: 24px 0 32px;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.body h3 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+.suffix {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  color: var(--work-accent);
+}
+.suffix > span {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.3s var(--ease-in-out-strong);
+}
+.staticSuffix > span {
+  transform: none;
+}
+.card:has(.mediaLink:hover) .suffix > span,
+.card:focus-within .suffix > span {
+  transform: none;
+}
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+  background: var(--work-accent);
+  color: var(--color-surface);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.empty {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  min-height: 420px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.emptyArt {
+  position: relative;
+  height: 100%;
+  min-height: 400px;
+  overflow: hidden;
+}
+.arc {
+  position: absolute;
+  border: 1px solid var(--color-wine-6);
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.arc:nth-child(2) {
+  width: 230px;
+  height: 230px;
+  border-color: var(--color-violet-9);
+  transform: translate(-50%, -50%) rotate(-35deg);
+  border-radius: 50% 12% 50% 12%;
+}
+.arc:nth-child(3) {
+  width: 145px;
+  height: 145px;
+  border-color: var(--color-yellow-9);
+  border-radius: 12% 50% 12% 50%;
+  transform: translate(-50%, -50%) rotate(35deg);
+}
+.cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--color-green-9);
+}
+.emptyCopy {
+  padding: 64px 48px 64px 0;
+}
+.emptyCopy .eyebrow {
+  margin-bottom: 32px;
+}
+.emptyCopy h3 {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+}
+.emptyCopy p {
+  margin: 24px 0 32px;
+  color: var(--color-text-default-10);
+}
+
+/* Rich HTML case study preview mockup inside 16:9 media frame */
+.mockup {
+  padding: clamp(24px, 4.5%, 48px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  background: radial-gradient(
+    ellipse 80% 70% at 15% 15%,
+    color-mix(in srgb, var(--work-accent) 12%, transparent),
+    var(--color-surface-2) 65%
+  );
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.mockupTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-default-9);
+}
+.mockupIndex {
+  color: var(--work-accent);
+  font-weight: 600;
+}
+.mockupCenter {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 56ch;
+}
+.mockupClient {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  border: 1px solid var(--color-wine-4);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-default-10);
+}
+.mockupHeadline {
+  font-size: clamp(18px, 2.3vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  color: var(--color-text-default-12);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mockupMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.mockupMetric {
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  border: 1px solid var(--color-wine-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mockupMetricVal {
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--work-accent);
+}
+.mockupMetricLbl {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-default-9);
+}
+.mockupFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-wine-4);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-default-10);
+}
+.mockupFoot span:last-child {
+  color: var(--color-text-default-12);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mediaLink:hover {
+    transform: translateY(-4px) scale(1.015);
+  }
+  .mediaLink:hover img,
+  .mediaLink:hover video,
+  .mediaLink:hover .mockup {
+    transform: scale(1.03);
+  }
+}
+@media (hover: none) {
+  .cursor {
+    display: none;
+  }
+}
+@media (max-width: 768px) {
+  .body {
+    padding: 24px 0;
+  }
+  .body h3 {
+    font-size: clamp(16px, 4.5vw, 24px);
+  }
+  .suffix {
+    display: inline;
+  }
+  .suffix > span {
+    display: inline;
+    transform: none;
+    transition: none;
+  }
+  .tags > span:nth-child(n + 4) {
+    display: none;
+  }
+  .mockupMeta,
+  .mockupMetrics {
+    display: none;
+  }
+  .mockupHeadline {
+    font-size: 16px;
+    -webkit-line-clamp: 4;
+  }
+  .empty {
+    grid-template-columns: 1fr;
+  }
+  .emptyArt {
+    min-height: 280px;
+  }
+  .arc {
+    width: 230px;
+    height: 230px;
+  }
+  .arc:nth-child(2) {
+    width: 170px;
+    height: 170px;
+  }
+  .arc:nth-child(3) {
+    width: 105px;
+    height: 105px;
+  }
+  .emptyCopy {
+    padding: 12px 32px 40px;
+  }
+}
+@media (max-width: 480px) {
+  .media {
+    aspect-ratio: 372/360;
+  }
+}
+.cursor {
+  will-change: transform;
+  background: var(--color-yellow-9);
+  color: var(--color-yellow-4);
+}
+.cursor[data-palette="violet"] {
+  background: var(--color-violet-10);
+  color: var(--color-violet-6);
+}
+.cursor[data-palette="green"] {
+  background: var(--color-green-10);
+  color: var(--color-green-6);
+}
+.cursor[data-palette="blue"] {
+  background: var(--color-blue-10);
+  color: var(--color-blue-6);
+}

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { SKILL_CATEGORIES, TOOL_STACK } from "@/data/portfolioData";
+import { PROFILE_EXPERIENCE } from "@/data/profile";
 import { useCursorGlow } from "@/hooks/useCursorGlow";
 import {
   CheckCircle2,
@@ -147,7 +148,7 @@ export default function SkillsSection() {
               Scalable Impact
             </h2>
             <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed">
-              Over 6 years of honed discipline in end-to-end product thinking, heuristic research, design systems, and visual creative direction.
+              Over {PROFILE_EXPERIENCE.yearsNumeric} years of honed discipline in end-to-end product thinking, heuristic research, design systems, and visual creative direction.
             </p>
           </div>
 
@@ -231,7 +232,7 @@ export default function SkillsSection() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#16ca52]" />
                   <span>80+ Real Projects Validated</span>
                 </span>
-                <span className="text-[#dedede] font-medium">6+ Years Active</span>
+                <span className="text-[#dedede] font-medium">{PROFILE_EXPERIENCE.yearsLabel} Active</span>
               </div>
             </div>
           ))}

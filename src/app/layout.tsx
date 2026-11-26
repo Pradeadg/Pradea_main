@@ -1,17 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { PROFILE_EXPERIENCE } from "@/data/profile";
+import LenisProvider from "@/components/motion/LenisProvider";
+import "lenis/dist/lenis.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  // next/font/google exposes "cyrillic-ext" (U+0460-052F) for Plus Jakarta Sans rather than "cyrillic"
+  subsets: ["latin", "latin-ext", "vietnamese", "cyrillic-ext"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
   display: "swap",
+  fallback: ["Plus Jakarta Sans Fallback", "Arial"],
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://adamteja.design"),
-  title: "Adam Teja (Pradea) — Product & UI/UX Designer Expert",
-  description: "Senior Product & UI/UX Designer with 6+ years of expertise crafting high-conversion digital experiences, scalable design systems, and SaaS/Fintech interfaces.",
+  title: "Adam Teja (Pradea) — Product & UI/UX Designer",
+  description: `Senior Product & UI/UX Designer with ${PROFILE_EXPERIENCE.yearsText} of expertise crafting high-conversion digital experiences, scalable design systems, and Agentic AI workflows.`,
   keywords: [
     "Adam Teja",
     "Pradea",
@@ -21,12 +30,13 @@ export const metadata: Metadata = {
     "Design System Specialist",
     "SaaS UI UX",
     "Fintech UI Design",
-    "Figma Expert Bogor"
+    "Figma Expert Bogor",
   ],
   authors: [{ name: "Adam Teja", url: "https://behance.net/pradea" }],
+  icons: { icon: "/icon.svg" },
   openGraph: {
-    title: "Adam Teja (Pradea) — Product & UI/UX Designer Expert",
-    description: "Senior Product & UI/UX Designer with 6+ years of expertise crafting high-conversion digital experiences and scalable design systems.",
+    title: "Adam Teja (Pradea) — Product & UI/UX Designer",
+    description: `Senior Product & UI/UX Designer with ${PROFILE_EXPERIENCE.yearsText} of expertise crafting high-conversion digital experiences and scalable design systems.`,
     type: "website",
     locale: "en_US",
     images: [
@@ -35,15 +45,22 @@ export const metadata: Metadata = {
         width: 1200,
         height: 800,
         alt: "Adam Teja (Pradea) - Product & UI/UX Designer",
-      }
+      },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Adam Teja (Pradea) — Product & UI/UX Designer Expert",
-    description: "6+ Years of Experience in SaaS, Fintech & Design Systems.",
+    title: "Adam Teja (Pradea) — Product & UI/UX Designer",
+    description: `${PROFILE_EXPERIENCE.yearsLabel} of Experience in SaaS, Fintech & Design Systems.`,
     images: ["/images/predea.png"],
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#141414",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -52,15 +69,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} dark scroll-smooth bg-surface-canvas text-text-primary selection:bg-accent-gold/20 selection:text-text-primary antialiased`}
-    >
-      <body
-        className={`${plusJakartaSans.variable} bg-surface-canvas text-text-primary selection:bg-accent-gold/20 selection:text-text-primary antialiased min-h-screen relative overflow-x-hidden`}
-      >
+    <html lang="en" className={`${plusJakartaSans.variable} dark`}>
+      <body className={plusJakartaSans.variable}>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <div className="noise-overlay" aria-hidden="true" />
-        {children}
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );

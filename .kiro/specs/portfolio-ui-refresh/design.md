@@ -1,0 +1,330 @@
+# Design Document — Portfolio UI Refresh (v2: Maria full reference)
+
+> Simpan di: `.kiro/specs/portfolio-ui-refresh/design.md` (ganti v1)
+> Tag sumber sama dengan `requirements.md`: `[REF-CSS]` `[REF-HTML]` `[REF-INFER]` `[OWN]` `[DECISION]` `[DEFAULT]` `[OPEN]` `[VERIFY]`.
+
+## 1. Overview
+
+Portfolio Adam (Next.js + Tailwind, dark, single page) dipasang **design system Maria** secara penuh. Strategi: (1) tulis ulang fondasi token dan base style, (2) bangun primitive reusable, (3) pasang section satu per satu, (4) migrasikan section lama ke sistem yang sama. Token lama dijadikan alias supaya halaman tidak rusak di tengah jalan.
+
+## 2. Fakta yang diketahui
+
+### 2.1 Website Adam `[OWN]`
+- Next.js + Tailwind; `<html class="dark scroll-smooth …">`; section id: `hero, about, work, skills, experience, education, philosophy, contact`, lalu `<footer>`.
+- Token class lama: `surface-canvas`, `surface-card`, `surface-hover`, `border-subtle`, `text-text-primary`, `accent-gold`, `font-display/mono/sans`. Background section `#141414`, teks `#c2c2c2`, border `#2d2d2d`.
+- Ada `div.noise-overlay`, header `fixed … pointer-events-none`, `data-scrollbar-compensation`, `data-viewport`, `data-proficiency`.
+- Work: 4 card mockup HTML + filter + carousel. Skills: dua grup disiplin dengan persentase. Contact: WhatsApp, email, form yang di-serialize ke WhatsApp.
+
+### 2.2 CSS Maria yang tersedia `[REF-CSS]`
+Token global, base, Nav, SmartBtn, ScrollReveal, Footer, AnimatedText, Home (`page` hero/proof/work/services), WorkCursor, serta modul halaman lain (About, Contact, Services, Case study, ArchSection, AboutBioScroll, Faq, Cookie, Lightbox, LoadingScreen).
+
+### 2.3 Belum ada `[VERIFY]`
+`HeroTitle`, `ParticleText`, `HeroCanvas`, `PrinciplesStack` (CSS), dan **semua JavaScript** Maria. Perilaku JS di bawah ditandai `[REF-INFER]`.
+
+### 2.4 Belum ada dari Adam `[OPEN]`
+`tailwind.config` / `globals.css`, versi Tailwind, library motion terpasang, struktur folder.
+
+## 3. Mapping Maria → Adam
+
+| Pola Maria | Dipasang di Adam | Catatan |
+|---|---|---|
+| Floating pill nav + bottom pill mobile | Header | Page label = section aktif |
+| Hero (eyebrow dua warna, word reveal) | `#hero` | Teks Adam |
+| Proof bar marquee | Strip skill di `#hero` | Konten Adam |
+| Work list vertikal + suffix + WorkCursor | `#work` | Filter & carousel dihapus |
+| PrinciplesStack | `#philosophy` (4 Core Pillar) | Tier B tetap |
+| Services 2 card pastel | `#services` baru | Removable |
+| Footer nama besar | Footer | Konten Adam |
+| About foto bertumpuk | `#about` | P1 |
+| Skill pills | `#skills` | P1, `[OPEN]` O8 |
+| Card `surface-2` | `#experience`, `#education` | P1 |
+| Contact 2 kolom | `#contact` | P1, fungsi tetap |
+| ArchSection | Tier B Lifecycle | P2 |
+| Awwwards ribbon, Cookie, FAQ, Lightbox | — | Dilewati |
+
+## 4. Arsitektur
+
+### 4.1 Struktur folder (usulan `[VERIFY]`)
+```
+src/
+  styles/
+    tokens.css            # :root token Maria (bagian 5)
+    base.css              # reset, selection, focus, skip-link, sr-only, container, eyebrow, btn, tag
+  app/
+    layout.tsx            # font, LenisProvider, scroll-layer
+    page.tsx
+  components/
+    motion/  ScrollReveal.tsx  WordReveal.tsx  LetterReveal.tsx  LenisProvider.tsx
+             useReducedMotion.ts  useScrollSpy.ts  useScrolled.ts  usePointerGlow.ts
+    ui/      SmartBtn.tsx  Marquee.tsx  TiltCard.tsx
+    nav/     Nav.tsx  Nav.module.css
+    sections/
+      Hero.tsx  Hero.module.css  ParticleText.tsx
+      Work.tsx  WorkCard.tsx  WorkCursor.tsx  Work.module.css
+      Philosophy.tsx  PrinciplesStack.tsx
+      Services.tsx  ServiceCard.tsx  Services.module.css     # removable
+      About.tsx  Skills.tsx  Experience.tsx  Education.tsx  Contact.tsx
+      Footer.tsx  Footer.module.css
+  data/    site.ts  profile.ts  work.ts  principles.ts  services.ts  skills.ts
+```
+
+### 4.2 Strategi styling `[DEFAULT]`
+Maria memakai **CSS Modules + token CSS variable**. Banyak aturan bergantung pada `:has()`, pseudo-element, `@property`, dan media query pointer, yang canggung di utility class. Maka:
+- Token: CSS variable di `tokens.css`, dipetakan ke theme Tailwind supaya section lama tetap bisa pakai utility.
+- Komponen kompleks (Nav, SmartBtn, WorkCard, ServiceCard, Marquee, Footer, Hero): **CSS Modules**, struktur selector mengikuti Maria.
+- Section sederhana hasil migrasi: boleh Tailwind memakai token.
+
+### 4.3 Server vs client
+Client: `Nav`, `ScrollReveal`, `SmartBtn`, `LenisProvider`, `WorkCursor`, `ParticleText`, `PrinciplesStack`, `TiltCard`. Sisanya server component.
+
+### 4.4 Susunan halaman
+`Nav → .scroll-layer > main#main-content > Hero → ProofBar → About → Work → Skills → Experience → Education → Philosophy → Services → Contact → Footer`. Urutan section lama tidak berubah; hanya Services disisipkan.
+
+## 5. Token (`styles/tokens.css`)  `[REF-CSS]`
+
+```css
+@property --nav-w { syntax: "<length>"; inherits: false; initial-value: 860px }
+@property --bx { syntax: "<percentage>"; inherits: true; initial-value: 50% }
+@property --by { syntax: "<percentage>"; inherits: true; initial-value: 50% }
+@property --border-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg }
+
+:root {
+  /* neutral "wine" */
+  --color-wine-1:#141414; --color-wine-2:#1c1c1c; --color-wine-3:#242424; --color-wine-4:#2d2d2d;
+  --color-wine-5:#393939; --color-wine-6:#484848; --color-wine-7:#5a5a5a; --color-wine-8:#707070;
+  --color-wine-9:#8a8a8a; --color-wine-10:#a6a6a6; --color-wine-11:#c2c2c2; --color-wine-12:#dedede;
+  /* surface-N & text-default-N = alias wine-N (N = 1..12) */
+  --color-surface: var(--color-wine-1);
+  --color-surface-1: var(--color-wine-1);  /* ... sampai --color-surface-12: var(--color-wine-12) */
+  --color-text-default-1: var(--color-wine-1); /* ... sampai --color-text-default-12: var(--color-wine-12) */
+  /* accent-N = wine terbalik: accent-1 = wine-12 ... accent-12 = wine-1 */
+
+  /* aksen */
+  --color-yellow-1:#181501; --color-yellow-2:#322a01; --color-yellow-3:#524500; --color-yellow-4:#7a6800;
+  --color-yellow-5:#a88f00; --color-yellow-6:#dbba00; --color-yellow-7:#ffdd1a; --color-yellow-8:#ffe657;
+  --color-yellow-9:#ffef93; --color-yellow-10:#fff3ad; --color-yellow-11:#fff7c7; --color-yellow-12:#fefae1;
+
+  --color-blue-1:#00101a; --color-blue-2:#001f33; --color-blue-3:#003252; --color-blue-4:#004b7a;
+  --color-blue-5:#0068a8; --color-blue-6:#0087db; --color-blue-7:#1aa7ff; --color-blue-8:#57bfff;
+  --color-blue-9:#aee0ff; --color-blue-10:#c2e8ff; --color-blue-11:#d6efff; --color-blue-12:#ebf7ff;
+
+  --color-green-1:#05100a; --color-green-2:#082110; --color-green-3:#0c361a; --color-green-4:#105125;
+  --color-green-5:#137132; --color-green-6:#159d43; --color-green-7:#16ca52; --color-green-8:#4af382;
+  --color-green-9:#9bfcb7; --color-green-10:#bcfbd1; --color-green-11:#d6fae2; --color-green-12:#effbf3;
+
+  --color-violet-1:#0b0812; --color-violet-2:#110b1e; --color-violet-3:#190f2e; --color-violet-4:#221443;
+  --color-violet-5:#2b1561; --color-violet-6:#37148a; --color-violet-7:#4710c6; --color-violet-8:#9060fb;
+  --color-violet-9:#c2a8ff; --color-violet-10:#d4c2ff; --color-violet-11:#e2d6ff; --color-violet-12:#f1ebff;
+
+  /* turunan */
+  --color-nav-scrolled-bg: color-mix(in srgb, var(--color-wine-2) 70%, transparent);
+  --color-nav-mobile-bg:  color-mix(in srgb, var(--color-surface) 85%, transparent);
+  --color-card-glow: var(--color-yellow-9);
+  --color-canvas-grain-rgb: 150, 125, 105;
+  --shadow-card-light: #15120f29 1px 10px 48px 4px;
+  --shadow-work-card:  #0000002e 1px 5px 40px 0px;
+  --mask-gradient-border: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+
+  /* tipografi */
+  --font-display: var(--font-sans), sans-serif;  --font-body: var(--font-sans), sans-serif;
+  --weight-light:300; --weight-regular:400; --weight-medium:500; --weight-semibold:600; --weight-bold:700;
+  --tracking-tighter:-.05em; --tracking-tight:-.03em; --tracking-snug:-.02em; --tracking-normal:0;
+  --tracking-wide:.01em; --tracking-wider:.06em; --tracking-widest:.14em;
+  --text-2xs:12px; --text-xs:12px; --text-sm:14px; --text-base:16px; --text-lg:18px; --text-xl:20px; --text-2xl:24px;
+  --text-3xl: clamp(28px, calc(1.326vw + 23.03px), 40px);
+  --text-4xl: clamp(40px, calc(2.21vw + 31.71px), 60px);
+  --text-5xl: clamp(56px, calc(3.536vw + 42.74px), 88px);
+  --leading-display:.9; --leading-none:1; --leading-tight:1.1; --leading-snug:1.25;
+  --leading-normal:1.5; --leading-relaxed:1.65; --leading-loose:1.78;
+
+  /* spacing, radius, layout */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px; --space-6:24px; --space-7:28px;
+  --space-8:32px; --space-9:36px; --space-10:40px; --space-12:48px; --space-14:56px; --space-16:64px;
+  --space-20:80px; --space-24:96px; --space-28:112px; --space-40:160px; --space-section:105px;
+  --radius-xs:4px; --radius-sm:8px; --radius-md:12px; --radius-lg:20px; --radius-xl:28px; --radius-2xl:40px; --radius-full:9999px;
+  --container-max:1280px; --container-pad:52px; --nav-height:60px;
+
+  /* z-index */
+  --z-base:0; --z-raised:1; --z-sticky:10; --z-ribbon:990; --z-overlay:1000; --z-cursor:9000;
+  --z-modal:10000; --z-lightbox:10055; --z-nav:10050; --z-curtain:10060; --z-max:99999; --z-loading:100000;
+
+  /* measure */
+  --measure-xs:20ch; --measure-sm:34ch; --measure-body:44ch; --measure-lg:52ch; --measure-xl:64ch;
+
+  /* motion */
+  --ease-out-expo: cubic-bezier(.16,1,.3,1);
+  --ease-in-out: cubic-bezier(.4,0,.2,1);
+  --ease-in-out-strong: cubic-bezier(.76,0,.24,1);
+  --ease-spring: cubic-bezier(.34,1.56,.64,1);
+  --duration-fast:.15s; --duration-base:.2s; --duration-medium:.3s; --duration-slow:.5s; --duration-slower:.7s;
+
+  --background: var(--color-surface);  --foreground: var(--color-text-default-12);
+}
+```
+
+### 5.1 Alias token lama Adam `[DEFAULT]`
+| Token lama | Alias ke |
+|---|---|
+| `surface-canvas` | `--color-surface` |
+| `surface-card` | `--color-surface-2` |
+| `surface-hover` | `--color-surface-3` |
+| `border-subtle` | `--color-wine-4` |
+| `text-text-primary` | `--color-text-default-12` |
+| `accent-gold` | `--color-yellow-9` |
+
+### 5.2 Font `[REF-CSS]`
+`next/font/google` `Plus_Jakarta_Sans`, weight `300–700`, `variable: '--font-sans'`, `display: 'swap'`, subsets `latin`, `latin-ext`, `vietnamese`, `cyrillic`. Fallback `local(Arial)` dengan `ascent-override 98.88%`, `descent-override 21.15%`, `line-gap-override 0%`, `size-adjust 104.98%`.
+
+## 6. Desain komponen
+
+### 6.1 Base (`base.css`) `[REF-CSS]`
+`*{box-sizing:border-box;margin:0;padding:0}`; `html{background:var(--background);overflow-x:hidden;max-width:100vw;height:100%}`; `body{min-height:100%;display:flex;flex-direction:column;overflow-x:clip;font-family:var(--font-body);color:var(--foreground);-webkit-font-smoothing:antialiased}`; `a,button{color:inherit;text-decoration:none;cursor:pointer}`; `img,video{max-width:100%;display:block}`; `.scroll-layer{position:relative;z-index:1;background:var(--color-surface)}`. Sisanya sesuai Requirement 3.
+
+### 6.2 ScrollReveal `[REF-CSS]` `[REF-INFER]`
+Komponen client dengan `IntersectionObserver` (`once`, threshold ±0.15 `[DEFAULT]`). Class: `reveal` (`opacity:0; transform:translateY(56px); transition: opacity .9s, transform .9s var(--ease-out-expo)`), `visible`, `slow` (1.2s), `fromLeft/fromRight` (±40px), `d1…d4`. Aturan `≤768px`, `data-fast-entry`, dan reduced-motion mengikuti Requirement 5.
+
+### 6.3 SmartBtn `[REF-CSS]` `[REF-INFER]`
+Struktur `root > content + blob`. Pointer enter: hitung titik masuk relatif root, set `left/top` blob, ukuran blob = `2 × jarak terjauh ke sudut`, `scale(1)`; pointer leave: `scale(0)` dari titik keluar `[REF-INFER]`. `.btn-icon` lebar `0 → 1em` (spring). Variasi warna lewat `--btn-blob-color` (nav: `violet-9`; kartu service: lihat 6.8).
+
+### 6.4 Nav `[REF-CSS]` `[REF-HTML]`
+- Elemen `<nav data-site-nav>`; state `scrolled` dan `menuOpen` lewat class. `useScrolled(8)` `[DEFAULT]`.
+- Struktur: `navHeader > logo > a.name > nameClip > nameSlot > nameRow×2` ; `pageLabel`; `caret` ; `menu > ul.links > li > a > span.slot > span×2` ; `actions > SmartBtn` ; `mobileMenu > ul`.
+- Nama: tiap huruf `span.ch`; huruf selain huruf pertama tiap kata punya `drop`, dengan `transition-delay` bertahap ±17ms per huruf `[REF-HTML]`. Saat `scrolled`, `.drop` runtuh ke inisial.
+- Transisi nav: `background, border-color, backdrop-filter, box-shadow` `0.5s ease-out-expo`; `width, padding` `0.5s ease-in-out`; `opacity .2s`.
+- Scroll-spy: `useScrollSpy(['work','about','services','contact'])` → set `aria-current="true"` dan isi page label `[REF-INFER]`.
+- Page label (mobile): kelas `Entering/Exiting` memicu animasi `pageLabelIn/Out` (`8px`).
+- `html[data-hero-exit]` menyembunyikan nav dan `.scroll-layer` `[REF-CSS]`; dipakai hanya jika curtain/loader dibuat (P2).
+
+### 6.5 Hero `[REF-CSS]` `[REF-HTML]`
+- Struktur: `section.hero > .container > ScrollReveal > p.heroTag(eyebrow: span.heroTagPartner + "·" + span.heroTagConsulting) ; h1.heroHed > baris(span display:block) > kata(wordClip>wordInner) ; p.heroSub > kata`.
+- `AnimatedText` (`wordClip`: `inline-block; overflow:hidden; vertical-align:bottom; margin-bottom:-.14em; padding-bottom:.14em`; `wordInner: inline-block`). `WordReveal` memecah string per kata; `wordInner` `translateY(100%) → none`, stagger ±40ms `[DEFAULT]`.
+- Satu kata di baris 1 diganti `ParticleText`.
+- Mapping eyebrow Adam: bagian 1 "PRODUCT & UI/UX DESIGNER" (violet-9) · bagian 2 "AGENTIC AI WORKFLOW ORCHESTRATOR" (yellow-9) `[OWN]` `[DEFAULT]`.
+
+### 6.6 ParticleText `[REF-HTML]` `[VERIFY]`
+Sampling piksel teks (offscreen canvas) → partikel (≤ ~2000 `[DEFAULT]`); pointer repel radius ±80px `[DEFAULT]`; spring kembali; `IntersectionObserver` untuk pause; fallback teks. Canvas di wrapper `position:absolute; top/left:-32px`, ukuran = kata + 64px.
+
+### 6.7 Marquee `[REF-CSS]`
+`proofBar` (mask) > `proofTrack` (max-content, `ticker 55s linear infinite`) > `proofItem`×(N×2). Mask desktop: `linear-gradient(90deg, #0000 0 100px, #000 200px calc(100% - 200px), #0000 calc(100% - 100px) 100%)`; mobile: `#0000 0 20px, #000 calc(20px + 10%) calc(90% - 20px), #0000 calc(100% - 20px)`. Duplikat dan `sr-only` list sesuai Requirement 11.
+
+### 6.8 Services `[REF-CSS]` `[REF-HTML]`
+```css
+.serviceCard { border-radius: var(--radius-lg); padding: var(--space-10); box-shadow: var(--shadow-work-card); isolation: isolate; position: relative; display:flex; flex-direction:column; height:100% }
+.serviceCard::before {            /* border glow */
+  content:""; position:absolute; inset:0; padding:1px; border-radius:inherit; z-index:0; pointer-events:none; opacity:0;
+  background: radial-gradient(ellipse 100% 100% at var(--bx,50%) var(--by,50%),
+    color-mix(in srgb, var(--color-card-glow) 90%, transparent) 0%,
+    color-mix(in srgb, var(--color-card-glow) 55%, transparent) 35%,
+    color-mix(in srgb, var(--color-card-glow) 8%, transparent) 60%, transparent 75%);
+  -webkit-mask: var(--mask-gradient-border); -webkit-mask-composite: xor;
+  mask: var(--mask-gradient-border); mask-composite: exclude;
+  transition: opacity var(--duration-medium) var(--ease-out-expo);
+}
+@media (pointer:fine){ .serviceCard:hover::before{ opacity:.55 } }
+@media (max-width:768px){
+  .serviceCard::before{ opacity:1; padding:1.5px; transition:none;
+    background: conic-gradient(from var(--border-angle) at 50% 50%, transparent 0deg,
+      color-mix(in srgb, var(--color-card-glow) 30%, transparent) 60deg,
+      color-mix(in srgb, var(--color-card-glow) 20%, transparent) 120deg,
+      color-mix(in srgb, var(--color-wine-7) 12%, transparent) 180deg, transparent 240deg, transparent 360deg) }
+  .card:nth-child(1) .serviceCard::before{ animation: glimmer 12s linear infinite }
+  .card:nth-child(2) .serviceCard::before{ animation: glimmer 12s linear -6s infinite }
+}
+@keyframes glimmer { to { --border-angle: 360deg } }
+```
+- Warna per kartu: card 1 bg `violet-9`, title `violet-1`, label `violet-4`, kanan `violet-1`, tombol bg `violet-11` teks `violet-2` blob `violet-10`; card 2 bg `yellow-9`, title `yellow-1`, label `yellow-4`, kanan `yellow-1`, tombol bg `yellow-6` teks `yellow-2` blob `yellow-7`.
+- `usePointerGlow(ref)`: pada `pointermove` set `--bx/--by` (persen posisi pointer di card) `[REF-INFER]`.
+- `TiltCard`: `transform: perspective(900px) rotateX(a) rotateY(b)` (maks ±6° `[DEFAULT]`), reset saat leave; inline `box-shadow` seperti HTML; nonaktif `(hover:none)` dan reduced-motion `[REF-HTML]`.
+- Overlay glow tambahan di HTML (`opacity 0→1`, `.35s`) **tidak wajib**: ::before sudah menutup kebutuhan; implementasikan hanya jika terlihat kurang `[DEFAULT]`.
+- Tata letak: `servicesGrid` (`gap 32`, `repeat(auto-fit, minmax(min(390px,100%),1fr))`); `serviceRow` (kolom, gap 16, padding-bottom 40, z 1); `serviceCardRight` (kolom, gap 24, z 1); `serviceReadMore` (`padding-top:112px; margin-top:auto`).
+- Data: lihat bagian 7; konten dari section Skills Adam.
+
+### 6.9 Work `[REF-CSS]` `[OWN]`
+- Struktur: `workGrid` (kolom, gap 64) > `ScrollReveal slow` > `workCard` > `a.workImgLink aria-label` > `div.workImg` (media) ; `workBody` > `workTags` + `h3.workTitle` (`judul` + `span.workTitleSuffix > span.workTitleSlot`).
+- Suffix reveal: `.workCard:has(.workImgLink:hover) .workTitleSlot { transform: translateY(0) }`; fallback state React untuk browser tanpa `:has()` `[DEFAULT]`.
+- Warna slot: `nth-child(4n+1) yellow-9`, `4n+2 violet-9`, `4n+3 green-9`, `4n blue-9`.
+- Media: `video` (mobile/desktop) atau `img` (`object-fit: cover`, absolute fill) atau mockup HTML Adam dibungkus `workImg` (rasio 16/9).
+- WorkCursor: satu pill global; `pointermove` → `transform: translate(x,y)` dengan lerp `[REF-INFER]`; `data-palette` mengikuti `index % 4` card yang di-hover; hanya `(hover: hover)`.
+- Catatan: di CSS Maria, aturan `.workTags .tag:nth-child(n+4){display:none}` memakai nama modul `page-module__…__tag` yang berbeda dari kelas `.tag` global, jadi mungkin tidak aktif. Implementasikan sebagai niat desain (≤3 tag di mobile), bukan bug-for-bug `[DEFAULT]`.
+
+### 6.10 PrinciplesStack `[REF-HTML]` `[VERIFY]`
+- Struktur: `section > .container > labelWrapper(--card-count:4) > stickyHeader(label + numWrapper(num "0" + num dinamis))` ; daftar `card`×4 (`z-index` 1→4, inline `opacity`, `transform: scale()`), isi `h3.title` (per huruf) + `p.body`.
+- Progres scroll menentukan card aktif dan skala card sebelumnya; counter berganti dengan transisi opacity/translate.
+- Gaya card `[VERIFY]`; `[DEFAULT]`: `surface-2`, `radius-md`, padding `40px`, judul `text-12`, body `text-default-10` (meminjam `approachCard`).
+
+### 6.11 Footer `[REF-CSS]`
+`footer(padding 48 0 120) > container > bigNameWrapper > bigName(10.2vw) > kata(wordClip>wordInner)` ; `top(kolom gap 48)` > `brand(tagline)` + `links` ; `hr.divider` ; `bottom(copy + legalLinks)`. Mobile: `mobileBreak` aktif, nama `19.3vw`.
+
+### 6.12 Migrasi section lama `[REF-CSS]` `[DEFAULT]`
+| Section | Pola Maria | Nilai kunci |
+|---|---|---|
+| About | `introSplit` + `photoStack` | foto 280px; `4/5`; hover `rotate(4deg) scale(1.03)`, belakang `-5deg/-10deg` |
+| Skills | `skillPill` | `radius-full`, bg `surface-2`, teks `font-lg` medium; warna `yellow/blue/green/violet-9`; statis `flex-wrap gap 12` |
+| Experience / Education | `approachCard` | `surface-2`, `radius-md`, padding 40, gap 80; ikon bulat 32 `surface-3`; judul 16; isi lh `1.78` |
+| Contact | `grid 1fr 1fr gap 80` | body 18px lh `1.65`; 1 kolom `≤768px` |
+
+Physics pill (drag) pada Skills = P2; implementasinya `[VERIFY]` (tidak ada JS-nya).
+
+## 7. Data model
+```ts
+// data/site.ts
+export const FEATURES = { services: true }
+export const NAV = [
+  { id: 'work', label: 'Work' }, { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services', feature: 'services' }, { id: 'contact', label: 'Contact' },
+]
+// data/work.ts
+export interface WorkItem {
+  slug: string; title: string; outcome: string; tags: string[]
+  category?: string; verified: boolean
+  media: { kind: 'mockup' | 'image' | 'video'; ref: string; mobileRef?: string }
+  caseStudyHref?: string
+}
+// data/principles.ts
+export interface Principle { id: 1|2|3|4; title: string; body: string }
+// data/services.ts
+export interface ServiceItem {
+  id: string; name: string; description: string; audience?: string
+  contactOption: string; palette: 'violet' | 'yellow'
+}
+```
+
+## 8. Motion ringkas `[REF-CSS]`
+| Elemen | Durasi | Easing |
+|---|---|---|
+| ScrollReveal | .9s / 1.2s | out-expo |
+| Nav (bg/border/blur) | .5s | out-expo |
+| Nav (width/padding) | .5s | in-out |
+| Nav logo/link roll | .3s | in-out-strong |
+| SmartBtn blob | .5s | out-expo |
+| btn-icon | .3s | spring |
+| Work link hover | .3s | in-out |
+| Work media zoom | .5s | out-expo |
+| Work suffix | .3s | in-out-strong |
+| Service glow | .3s | out-expo |
+| Marquee | 55s | linear |
+| Hero eyebrow | .5s (+.15s) | out-expo |
+
+## 9. Aksesibilitas
+Skip link ke `#main-content`; `aria-current` pada link aktif; `aria-hidden` pada dekorasi (blob, pill, marquee track); `inert` + `aria-hidden` pada menu mobile tertutup; focus ring `text-12`. Kontras: Maria punya 11 isu kontras (CSS Overview), antara lain teks `wine` pudar di atas `wine-1`; periksa ulang teks `text-default-8/9` dan `surface-9` sebelum dipakai.
+
+## 10. Performa
+`will-change` hanya pada elemen yang beranimasi; animasi hanya `transform/opacity` (kecuali nav); canvas dijeda offscreen; split per huruf hanya untuk judul pendek; `backdrop-filter` hanya di nav.
+
+## 11. Panduan penghapusan Services `[DECISION]`
+1. `FEATURES.services = false` (menyembunyikan section, nav, footer), atau permanen:
+2. Hapus `Services.tsx`, `ServiceCard.tsx`, `Services.module.css`.
+3. Hapus `data/services.ts`.
+4. Hapus entri `services` di `NAV` dan nav footer.
+5. Hapus `<Services />` dari `page.tsx`.
+6. Build, lalu cek tidak ada anchor `#services` tersisa.
+
+## 12. Risiko
+| Risiko | Mitigasi |
+|---|---|
+| Token baru menimpa section lama | Alias token lama (5.1) + migrasi bertahap |
+| JS Maria tidak ada | Semua perilaku `[REF-INFER]` diberi default dan TODO |
+| Sticky stack rusak bila ancestor `overflow` | Jangan beri `overflow:hidden` pada wrapper stack; ingat `html/body` Maria memakai `overflow-x: clip` |
+| Lenis vs `scroll-smooth` | Lepas `scroll-smooth` |
+| Konten tidak terverifikasi tampil | Flag `verified` + filter production |
+| `:has()` belum didukung | Fallback state |

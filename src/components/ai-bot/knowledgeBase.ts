@@ -7,6 +7,7 @@ import {
   EDUCATION_LIST,
   DESIGN_PRINCIPLES,
 } from "@/data/portfolioData";
+import { PROFILE_EXPERIENCE } from "@/data/profile";
 
 /* ==========================================================================
    AI KNOWLEDGE BASE & EDITORIAL RESPONSE ENGINE
@@ -70,7 +71,7 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     q.includes("how can i contact")
   ) {
     return {
-      text: `You can reach Adam Teja directly through:\n\n• **WhatsApp:** [${PERSONAL_INFO.contacts.whatsapp}](https://wa.me/6285819699796)\n• **Email:** pradea.dg@gmail.com / rendy.ariawindana@gmail.com\n• **Phone:** 081805040354 / +62 858-1969-9796\n• **LinkedIn:** [Pradea DG](${PERSONAL_INFO.contacts.linkedinUrl})\n• **Behance:** [Pradea](${PERSONAL_INFO.contacts.behanceUrl})\n\nAdam is currently open for Senior / Lead UI/UX Product Designer opportunities, Design System consulting, and enterprise product engagements.`,
+      text: `You can reach Adam Teja directly through:\n\n• **WhatsApp:** [${PERSONAL_INFO.contacts.whatsapp}](https://wa.me/6285819699796)\n• **Email:** ${PERSONAL_INFO.contacts.email}\n• **LinkedIn:** [Pradea DG](${PERSONAL_INFO.contacts.linkedinUrl})\n• **Behance:** [Pradea](${PERSONAL_INFO.contacts.behanceUrl})\n\nAdam is currently open for Senior / Lead UI/UX Product Designer opportunities, Design System consulting, and enterprise product engagements.`,
       whatsappButton: true,
     };
   }
@@ -114,7 +115,7 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     ).join("\n\n");
 
     return {
-      text: `Adam Teja brings **6+ years** of professional experience in Product Design, UI/UX, and Design Systems:\n\n${expList}`,
+      text: `Adam Teja brings **${PROFILE_EXPERIENCE.yearsText}** of professional experience in Product Design, UI/UX, and Design Systems:\n\n${expList}`,
     };
   }
 
@@ -217,7 +218,7 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     q.includes("selamat")
   ) {
     return {
-      text: `Hello! 👋 I am the AI Assistant for **Adam Teja (Pradea)**'s portfolio.\n\nI can answer questions regarding:\n1. 👤 Adam's background, bio, and role\n2. 💼 Case studies (Ngelola, Shin Tech, Fintech Nexus, etc.)\n3. 🛠️ UI/UX skills, tokens, and design systems\n4. 📈 6+ years career trajectory and achievements\n5. 📱 Direct contact info and WhatsApp collaboration\n\nWhat would you like to know?`,
+      text: `Hello! 👋 I am the AI Assistant for **Adam Teja (Pradea)**'s portfolio.\n\nI can answer questions regarding:\n1. 👤 Adam's background, bio, and role\n2. 💼 Case studies (Ngelola, Shin Tech, Fintech Nexus, etc.)\n3. 🛠️ UI/UX skills, tokens, and design systems\n4. 📈 ${PROFILE_EXPERIENCE.yearsText} career trajectory and achievements\n5. 📱 Direct contact info and WhatsApp collaboration\n\nWhat would you like to know?`,
     };
   }
 

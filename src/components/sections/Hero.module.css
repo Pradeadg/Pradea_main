@@ -1,0 +1,150 @@
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  padding: clamp(88px, 21vw, 300px) 0 clamp(64px, 10vw, 120px);
+}
+.container {
+  padding-left: 26px;
+  padding-right: 26px;
+}
+.tag {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+  animation: fadeUp 0.5s 0.15s both;
+}
+.tag span:first-child {
+  color: var(--color-violet-9);
+}
+.tag span:last-child {
+  color: var(--color-yellow-9);
+}
+.dot {
+  color: var(--color-text-default-8);
+}
+.headline {
+  font-size: clamp(52px, 6.8vw, 88px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin-bottom: 40px;
+}
+.line {
+  display: block;
+}
+.bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 64px;
+}
+.sub {
+  font-size: 24px;
+  line-height: 1.65;
+  max-width: 44ch;
+  font-weight: 400;
+  color: var(--color-text-default-10);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-shrink: 0;
+  padding-bottom: 8px;
+}
+.textLink {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--color-wine-6);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.textLink:hover {
+  color: var(--color-yellow-9);
+}
+.caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--color-text-default-9);
+  margin-top: 64px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-wine-3);
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 978px) {
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .hero {
+    padding-top: 160px;
+  }
+}
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    padding: 80px 0;
+  }
+  .container {
+    padding: 0 20px;
+  }
+  .headline {
+    font-size: 13vw;
+    line-height: 1;
+    min-height: 7em;
+    margin-bottom: 40px;
+  }
+  .line {
+    display: inline;
+  }
+  .line::after {
+    content: " ";
+  }
+  .tag {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    max-width: 420px;
+  }
+  .tag .dot {
+    display: none;
+  }
+  .tag span {
+    display: block;
+    width: 100%;
+  }
+  .sub {
+    font-size: clamp(18px, 6vw, 24px);
+  }
+  .bottom {
+    gap: 32px;
+  }
+  .actions {
+    gap: 24px;
+  }
+  .caption {
+    margin-top: 48px;
+    font-size: 11px;
+    gap: 20px;
+  }
+}

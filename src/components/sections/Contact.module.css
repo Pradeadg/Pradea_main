@@ -1,0 +1,205 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.grid h2 {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.grid h2 > span {
+  color: var(--color-violet-9);
+}
+.intro {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--color-text-default-10);
+  max-width: 44ch;
+  margin-top: 32px;
+}
+.contactList {
+  margin-top: 48px;
+}
+.contactList > a,
+.emailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 100px;
+  border-bottom: 1px solid var(--color-wine-4);
+}
+.contactList small {
+  display: block;
+  font-size: 12px;
+  color: var(--color-text-default-9);
+  margin-bottom: 8px;
+}
+.contactList strong {
+  font-size: clamp(16px, 2vw, 24px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.contactList a:hover strong {
+  color: var(--color-yellow-9);
+}
+.emailRow button {
+  border: 1px solid var(--color-wine-6);
+  padding: 0 14px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  font-size: 12px;
+}
+.copyFeedback {
+  min-height: 28px;
+  font-size: 12px;
+  color: var(--color-green-9);
+  padding-top: 8px;
+}
+.socialLinks {
+  display: flex;
+  gap: 32px;
+  margin-top: 24px;
+}
+.socialLinks a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  min-height: 44px;
+}
+.socialLinks svg {
+  width: 16px;
+  height: 16px;
+}
+.location {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--color-text-default-9);
+  margin-top: 32px;
+}
+.form h3 {
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.formIntro {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-text-default-10);
+  margin: 16px 0 36px;
+}
+.field {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.field label {
+  font-size: 14px;
+  color: var(--color-text-default-11);
+}
+.field label > span {
+  color: var(--color-violet-9);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-wine-6);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  font-family: inherit;
+  color: var(--color-text-default-12);
+  font-size: 16px;
+  min-height: 56px;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--color-text-default-9);
+}
+.field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.field select {
+  padding-right: 40px;
+  cursor: pointer;
+}
+.field [aria-invalid="true"] {
+  border-color: var(--color-yellow-9);
+}
+.error {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-error);
+}
+.errorSummary {
+  border: 1px solid var(--color-yellow-9);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--color-yellow-9);
+}
+.errorSummary ul {
+  padding-left: 18px;
+  margin-top: 12px;
+}
+.errorSummary li {
+  margin-top: 8px;
+}
+.errorSummary a {
+  text-decoration: underline;
+}
+.submit {
+  width: 100%;
+  font-size: 14px;
+  padding-left: 18px;
+  padding-right: 18px;
+}
+.submit:focus-visible {
+  outline-color: var(--color-focus);
+}
+.sent {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-green-9);
+  margin-top: 20px;
+}
+.sent a {
+  text-decoration: underline;
+}
+@media (max-width: 978px) {
+  .grid {
+    gap: 48px;
+  }
+  .contactList strong {
+    font-size: 18px;
+  }
+}
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: clamp(48px, 12vw, 64px);
+  }
+  .grid h2 {
+    font-size: 40px;
+  }
+  .submit {
+    font-size: 12px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    padding: 16px 14px;
+  }
+  .contactList strong {
+    font-size: 20px;
+  }
+}
