@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type CSSProperties, type PointerEvent } from "react";
 import type { WorkItem } from "@/data/work";
 import styles from "./Work.module.css";
@@ -7,11 +8,9 @@ import styles from "./Work.module.css";
 export default function WorkCard({
   item,
   index,
-  onSelect,
 }: {
   item: WorkItem;
   index: number;
-  onSelect?: (item: WorkItem) => void;
 }) {
   const palette = ["yellow", "violet", "green", "blue"][index % 4];
   const move = (e: PointerEvent, visible = true) => {
@@ -67,33 +66,24 @@ export default function WorkCard({
     </div>
   );
 
-  const isInteractive = Boolean(item.caseStudyHref || onSelect);
+  const href = item.caseStudyHref;
 
   return (
     <article
       className={styles.card}
       style={{ "--work-accent": `var(--color-${palette}-9)` } as CSSProperties}
     >
-      {item.caseStudyHref ? (
-        <a
+      {href ? (
+        <Link
           className={styles.mediaLink}
-          href={item.caseStudyHref}
+          href={href}
           aria-label={`View case study: ${item.title}`}
           onPointerMove={move}
           onPointerEnter={move}
           onPointerLeave={(event) => move(event, false)}
         >
           {media}
-        </a>
-      ) : onSelect ? (
-        <button
-          type="button"
-          className={styles.mediaLink}
-          aria-label={`View case study: ${item.title}`}
-          onClick={() => onSelect(item)}
-        >
-          {media}
-        </button>
+        </Link>
       ) : (
         media
       )}
@@ -108,7 +98,7 @@ export default function WorkCard({
         <h3>
           {item.title}{" "}
           <span
-            className={`${styles.suffix} ${!isInteractive ? styles.staticSuffix : ""}`}
+            className={`${styles.suffix} ${!href ? styles.staticSuffix : ""}`}
           >
             <span>{item.outcome}</span>
           </span>

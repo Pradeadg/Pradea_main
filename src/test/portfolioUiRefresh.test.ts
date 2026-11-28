@@ -1,9 +1,10 @@
 /**
  * Portfolio UI Refresh Audit Verification Suite
- * Validates Req 4, Req 9.4, Req 19.1-19.4, Req 21 Services feature gate.
+ * Validates Req 4, Req 9, Req 12/13 (Option A /work/[slug]), Req 19.1-19.4, Req 21 Services feature gate.
  */
 import fs from "node:fs";
 import path from "node:path";
+import { getVisibleWork } from "../data/work.ts";
 
 let passed = 0;
 let failed = 0;
@@ -28,9 +29,14 @@ assert(baseCss.includes("html[data-hero-exit]"), "Req 19.2: base.css defines htm
 assert(baseCss.includes("body[data-fast-entry] .reveal"), "Req 19.2: base.css defines body[data-fast-entry] reveal");
 
 const heroTsx = read("src/components/sections/Hero.tsx");
+const heroCss = read("src/components/sections/Hero.module.css");
 assert(
   heroTsx.includes("<WordReveal text={profile.intro} />"),
   "Req 9.4: Hero subtitle uses WordReveal animation wrapper"
+);
+assert(
+  heroCss.includes("padding: clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px);"),
+  "Req 9.1: Hero uses updated above-the-fold desktop padding"
 );
 
 const globalsCss = read("src/app/globals.css");
@@ -57,8 +63,42 @@ const bioTsx = read("src/components/sections/AboutBioScroll.tsx");
 const bioCss = read("src/components/sections/AboutBioScroll.module.css");
 const aboutTsx = read("src/components/sections/About.tsx");
 assert(bioCss.includes("height: 400vh;") && bioCss.includes("height: 600vh;"), "Req 19.4: AboutBioScroll uses 400vh desktop / 600vh mobile");
-assert(bioTsx.includes("TODO(verify)") && bioTsx.includes("useReducedMotion"), "Req 19.4: AboutBioScroll marks scroll math and respects reduced-motion");
+assert(
+  bioCss.includes("max-width: 75%;") && bioCss.includes("margin: 0;") && bioCss.includes("text-align: left;"),
+  "Req 19.4: AboutBioScroll aligns left-to-right at 75% width without centering"
+);
+assert(
+  bioCss.includes("color: var(--color-wine-2);") && bioCss.includes("color: var(--color-text-default-12);"),
+  "Req 19.4: AboutBioScroll uses --color-wine-2 idle (#1c1c1c) to --color-text-default-12 active (#dedede)"
+);
+assert(
+  bioTsx.includes("TODO(verify)") && bioTsx.includes("useReducedMotion") && bioTsx.includes("translate3d(0, ${translateY}px, 0)"),
+  "Req 19.4: AboutBioScroll translates .bioInner on scroll and respects reduced-motion"
+);
 assert(aboutTsx.includes("<AboutBioScroll"), "Req 19.4: About renders AboutBioScroll");
+
+// Req 12 & 13 Option A: /work/[slug] route & WorkCursor without ProjectModal on Work
+const visibleWork = getVisibleWork();
+assert(visibleWork.length === 4, "Req 12: getVisibleWork returns all 4 verified case studies");
+assert(
+  visibleWork.every((item) => item.caseStudyHref === `/work/${item.slug}`),
+  "Req 12.10: All verified Work items point to /work/<slug>"
+);
+
+const workTsx = read("src/components/sections/Work.tsx");
+const workCardTsx = read("src/components/sections/WorkCard.tsx");
+const workPageTsx = read("src/app/work/[slug]/page.tsx");
+const workDetailTsx = read("src/components/sections/WorkDetail.tsx");
+assert(!workTsx.includes("ProjectModal"), "Req 12.10: Work section removes ProjectModal pop-up");
+assert(
+  workCardTsx.includes("work-cursor") && workCardTsx.includes("href={href}"),
+  "Req 13.5: WorkCard links via caseStudyHref and dispatches work-cursor"
+);
+assert(
+  workPageTsx.includes("generateStaticParams") && workPageTsx.includes("<WorkDetail"),
+  "Req 12.10: /work/[slug] route exports generateStaticParams and renders WorkDetail"
+);
+assert(workDetailTsx.includes('href="/#work"'), "Req 12.10: WorkDetail provides Back to Selected Work link");
 
 const siteTs = read("src/data/site.ts");
 const pageTsx = read("src/app/page.tsx");

@@ -2,7 +2,7 @@
   min-height: 100dvh;
   display: flex;
   align-items: center;
-  padding: clamp(88px, 21vw, 300px) 0 clamp(64px, 10vw, 120px);
+  padding: clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px);
 }
 .container {
   padding-left: 26px;
@@ -16,7 +16,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 36px;
+  margin-bottom: clamp(20px, 3vh, 36px);
   animation: fadeUp 0.5s 0.15s both;
 }
 .tag span:first-child {
@@ -33,7 +33,7 @@
   font-weight: 500;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  margin-bottom: 40px;
+  margin-bottom: clamp(24px, 4vh, 40px);
 }
 .line {
   display: block;
@@ -78,7 +78,7 @@
   gap: 12px;
   font-size: 12px;
   color: var(--color-text-default-9);
-  margin-top: 64px;
+  margin-top: clamp(28px, 4vh, 64px);
   padding-top: 24px;
   border-top: 1px solid var(--color-wine-3);
 }

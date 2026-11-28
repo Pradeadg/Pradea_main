@@ -1,17 +1,12 @@
-"use client";
-
-import { useState } from "react";
-import { getVisibleWork, type WorkItem } from "@/data/work";
+import { getVisibleWork } from "@/data/work";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
-import ProjectModal from "../ProjectModal";
 import WorkCard from "./WorkCard";
 import WorkCursor from "./WorkCursor";
 import styles from "./Work.module.css";
 
 export default function Work() {
   const work = getVisibleWork();
-  const [activeProject, setActiveProject] = useState<WorkItem | null>(null);
 
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
@@ -34,11 +29,7 @@ export default function Work() {
           <div className={styles.list}>
             {work.map((item, index) => (
               <ScrollReveal slow key={item.slug}>
-                <WorkCard
-                  item={item}
-                  index={index}
-                  onSelect={setActiveProject}
-                />
+                <WorkCard item={item} index={index} />
               </ScrollReveal>
             ))}
           </div>
@@ -68,11 +59,6 @@ export default function Work() {
         )}
       </div>
       <WorkCursor />
-      <ProjectModal
-        project={activeProject}
-        isOpen={Boolean(activeProject)}
-        onClose={() => setActiveProject(null)}
-      />
     </section>
   );
 }

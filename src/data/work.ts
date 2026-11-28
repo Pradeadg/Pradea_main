@@ -79,6 +79,7 @@ export const WORK_ITEMS: WorkItem[] = [
       kind: "mockup",
       ref: "ngelola-document-platform",
     },
+    caseStudyHref: "/work/ngelola-document-platform",
     features: [
       {
         title: "Intelligent Folder Clusters",
@@ -141,6 +142,7 @@ export const WORK_ITEMS: WorkItem[] = [
       kind: "mockup",
       ref: "shin-touchless-ecosystem",
     },
+    caseStudyHref: "/work/shin-touchless-ecosystem",
     features: [
       {
         title: "Dynamic Visual Hierarchy",
@@ -203,6 +205,7 @@ export const WORK_ITEMS: WorkItem[] = [
       kind: "mockup",
       ref: "fintech-nexus-app",
     },
+    caseStudyHref: "/work/fintech-nexus-app",
     features: [
       {
         title: "Visual Asset Breakdown",
@@ -265,6 +268,7 @@ export const WORK_ITEMS: WorkItem[] = [
       kind: "mockup",
       ref: "creator-asset-marketplace",
     },
+    caseStudyHref: "/work/creator-asset-marketplace",
     features: [
       {
         title: "Atomic Modular Grid",

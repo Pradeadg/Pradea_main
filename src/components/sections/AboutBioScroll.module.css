@@ -2,7 +2,7 @@
 .bioScroll {
   height: 400vh;
   position: relative;
-  margin-top: var(--space-16);
+  margin-top: var(--space-6);
 }
 
 :global([data-bio-exiting]) .bioScroll {
@@ -13,12 +13,12 @@
   -webkit-user-select: none;
   user-select: none;
   height: 100vh;
-  padding-top: 96px;
+  padding-top: clamp(104px, 14vh, 148px);
   position: sticky;
   top: 0;
   overflow: hidden;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .bioInner {
@@ -40,35 +40,36 @@
   letter-spacing: var(--tracking-tight);
   text-align: left;
   max-width: 75%;
-  margin: 0 auto;
+  margin: 0;
   position: relative;
 }
 
 .bioWord {
-  /* Unlit words use wine-8 (#707070 -> 3.67:1) so large text stays >= 3:1 AA at all scroll positions */
-  color: var(--color-wine-8);
+  /* Extreme dim idle state matching Maria's AboutBioScroll (#1c1c1c -> #dedede reveal) */
+  color: var(--color-wine-2);
   display: inline-block;
   transition: color 0.16s ease-out;
 }
 
 .bioWordLit {
-  color: var(--color-wine-12);
+  color: var(--color-text-default-12);
 }
 
 @media (max-width: 768px) {
   .bioScroll {
     height: 600vh;
-    margin-top: var(--space-10);
+    margin-top: var(--space-4);
   }
   .bioSticky {
     height: 100dvh;
-    padding-top: 0;
+    padding-top: clamp(48px, 9vh, 88px);
     padding-bottom: 96px;
   }
   .bioParagraph {
     font-size: var(--text-3xl);
     text-align: left;
     max-width: 100%;
+    margin: 0;
     letter-spacing: var(--tracking-snug);
   }
 }
@@ -76,10 +77,12 @@
 @media (prefers-reduced-motion: reduce) {
   .bioScroll {
     height: auto;
-    padding: var(--space-12) 0;
+    padding: var(--space-8) 0;
+    margin-top: var(--space-6);
   }
   .bioSticky {
     height: auto;
+    padding: 0;
     position: static;
     overflow: visible;
   }
@@ -87,6 +90,6 @@
     transform: none !important;
   }
   .bioWord {
-    color: var(--color-wine-12) !important;
+    color: var(--color-text-default-12) !important;
   }
 }

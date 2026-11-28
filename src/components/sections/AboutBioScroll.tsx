@@ -10,6 +10,8 @@ export default function AboutBioScroll({
   paragraphs: string[];
 }) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
   const tokenized = useMemo(() => {
@@ -27,12 +29,15 @@ export default function AboutBioScroll({
     [tokenized],
   );
 
-  // Start with a readable leading phrase lit, then reveal word by word on scroll.
-  const [litCount, setLitCount] = useState(totalWords);
+  // Start idle words in --color-wine-2 (#1c1c1c) and illuminate progressively on scroll;
+  // under prefers-reduced-motion all words render immediately in --color-text-default-12 (#dedede).
+  const [litCount, setLitCount] = useState(0);
+  const [translateY, setTranslateY] = useState(0);
 
   useEffect(() => {
     if (reduced) {
       setLitCount(totalWords);
+      setTranslateY(0);
       return;
     }
 
@@ -45,15 +50,30 @@ export default function AboutBioScroll({
     const update = () => {
       frame = 0;
       const rect = container.getBoundingClientRect();
-      // TODO(verify): Scroll progression mapping over 400vh desktop / 600vh mobile runway
+      // TODO(verify): Scroll progression mapping (word illumination + vertical translateY) over 400vh desktop / 600vh mobile runway
       const runway = Math.max(1, container.offsetHeight - window.innerHeight);
       const passed = Math.min(runway, Math.max(0, -rect.top));
       const progress = passed / runway;
+
       const nextLit = Math.min(
         totalWords,
         Math.max(0, Math.round(progress * totalWords)),
       );
       setLitCount(nextLit);
+
+      const stickyH = stickyRef.current?.clientHeight ?? window.innerHeight;
+      const innerH = innerRef.current?.scrollHeight ?? 0;
+      const stickyStyle = stickyRef.current
+        ? getComputedStyle(stickyRef.current)
+        : null;
+      const padTop = stickyStyle ? parseFloat(stickyStyle.paddingTop) || 0 : 0;
+      const padBottom = stickyStyle
+        ? parseFloat(stickyStyle.paddingBottom) || 0
+        : 0;
+      const availableH = Math.max(240, stickyH - padTop - padBottom);
+      const maxTravel = Math.max(140, innerH - availableH + 96);
+      const nextY = 24 - progress * maxTravel;
+      setTranslateY(Math.round(nextY * 10) / 10);
     };
 
     const onScroll = () => {
@@ -83,8 +103,14 @@ export default function AboutBioScroll({
 
   return (
     <div ref={scrollRef} className={styles.bioScroll} data-about-bio-scroll>
-      <div className={styles.bioSticky}>
-        <div className={styles.bioInner}>
+      <div ref={stickyRef} className={styles.bioSticky}>
+        <div
+          ref={innerRef}
+          className={styles.bioInner}
+          style={
+            reduced ? undefined : { transform: `translate3d(0, ${translateY}px, 0)` }
+          }
+        >
           <div className={styles.bioGrid}>
             <div className="sr-only">
               {paragraphs.map((text, idx) => (

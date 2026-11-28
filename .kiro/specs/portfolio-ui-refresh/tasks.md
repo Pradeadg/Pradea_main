@@ -66,7 +66,7 @@
 
 ## Group 4 — Hero & marquee (P0)
 
-- [ ] 4.1 `WordReveal` + `Hero.module.css`: eyebrow dua warna, padding `clamp(88px,11vw,140px) 0 clamp(48px,6vw,80px)`, headline `clamp(52px,6.8vw,88px)`, sub 24px, `100dvh`, versi mobile (utuh above-the-fold `1366x768` & `1440x900`)
+- [x] 4.1 `WordReveal` + `Hero.module.css`: eyebrow dua warna, padding `clamp(88px,11vw,140px) 0 clamp(48px,6vw,80px)`, headline `clamp(52px,6.8vw,88px)`, sub 24px, `100dvh`, versi mobile (utuh above-the-fold `1366x768` & `1440x900`)
   - Teks tetap milik Adam
   - _Requirements: 9.1–9.7_
 - [x] 4.2 `Marquee`: track ×2, ticker 55s, mask, pause saat hover, `aria-hidden` + `sr-only`, reduced-motion
@@ -84,7 +84,7 @@
   - _Requirements: 12.4, 12.8_
 - [x] 5.4 Versi mobile: suffix inline statis, tag ≤3, judul `clamp(16px,4.5vw,24px)`
   - _Requirements: 12.9_
-- [ ] 5.5 Option A: beri `caseStudyHref: "/work/<slug>"` pada semua card Work terverifikasi, hapus `ProjectModal` dari `#work`, aktifkan `WorkCursor` ("View case study"), dan bangun route `/work/[slug]` pola case study Maria dengan data proyek Adam + `generateStaticParams`
+- [x] 5.5 Option A: beri `caseStudyHref: "/work/<slug>"` pada semua card Work terverifikasi, hapus `ProjectModal` dari `#work`, aktifkan `WorkCursor` ("View case study"), dan bangun route `/work/[slug]` pola case study Maria dengan data proyek Adam + `generateStaticParams`
   - _Requirements: 12.10, 13.5_
 - [x] 5.6 `WorkCursor` + `data-palette` mengikuti card (P1)
   - _Requirements: 13.1–13.5_
@@ -153,22 +153,22 @@
   - _Requirements: 19.3_
 - [ ] 10.4 Skills versi physics drag (JS `[VERIFY]`) — ON HOLD per decision
   - _Requirements: 17.3_
-- [ ] 10.5 `AboutBioScroll`: `max-width: 75%; margin: 0; text-align: left;`, gap atas rapat, translasi vertikal `.bioInner` mengikuti scroll + transisi kata `--color-wine-2` (`#1c1c1c`) → `--color-text-default-12` (`#dedede`)
+- [x] 10.5 `AboutBioScroll`: `max-width: 75%; margin: 0; text-align: left;`, gap atas rapat, translasi vertikal `.bioInner` mengikuti scroll + transisi kata `--color-wine-2` (`#1c1c1c`) → `--color-text-default-12` (`#dedede`)
   - _Requirements: 19.4_
 
 ## Group 11 — QA & Definition of Done
 
-- [ ] 11.1 Uji 375 / 768 / 978 / 1440px, `1366x768`, dan query `hover:none` / `pointer:coarse`
+- [x] 11.1 Uji 375 / 768 / 978 / 1440px, `1366x768`, dan query `hover:none` / `pointer:coarse`
   - _Requirements: 9.1, 20.1, 20.2_
-- [ ] 11.2 Reduced-motion: Lenis, marquee, particle, glimmer, reveal, stack, AboutBioScroll
+- [x] 11.2 Reduced-motion: Lenis, marquee, particle, glimmer, reveal, stack, AboutBioScroll
   - _Requirements: 20.3_
-- [ ] 11.3 Keyboard-only + screen reader dasar (nav, menu, marquee, ParticleText, `/work/[slug]`)
+- [x] 11.3 Keyboard-only + screen reader dasar (nav, menu, marquee, ParticleText, `/work/[slug]`)
   - _Requirements: 20.4_
-- [ ] 11.4 Audit kontras teks & dokumentasi trade-off `#1c1c1c` `AboutBioScroll`
+- [x] 11.4 Audit kontras teks & dokumentasi trade-off `#1c1c1c` `AboutBioScroll`
   - _Requirements: 19.4, 20.7_
-- [ ] 11.5 Lighthouse Accessibility ≥ 95 (atau dokumentasi dampak `#1c1c1c` jika ada), CLS ≈ 0
+- [x] 11.5 Lighthouse Accessibility ≥ 95 (atau dokumentasi dampak `#1c1c1c` jika ada), CLS ≈ 0
   - _Requirements: 20.6_
-- [ ] 11.6 Tes hapus Services: `FEATURES.services=false`, build lolos, tanpa anchor mati
+- [x] 11.6 Tes hapus Services: `FEATURES.services=false`, build lolos, tanpa anchor mati
   - _Requirements: 21.2, 21.3_
 - [x] 11.7 Cek akhir konten: tidak ada teks sisa tool, tidak ada `verified:false` di production, tidak ada teks/gambar Maria yang kebawa
   - _Requirements: 1.2, 1.4_

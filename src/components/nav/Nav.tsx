@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { usePathname } from "next/navigation";
 import { NAV, SECTIONS, SECTION_LABELS } from "@/data/site";
 import { Chevron } from "../ui/Icons";
 import SmartBtn from "../ui/SmartBtn";
 import styles from "./Nav.module.css";
 
 export default function Nav() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const routePrefix = isHome ? "" : "/";
   const [scrolled, setScrolled] = useState(false),
     [open, setOpen] = useState(false),
-    [active, setActive] = useState("hero");
+    [active, setActive] = useState(isHome ? "hero" : "work");
   const ref = useRef<HTMLElement>(null),
     toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -90,7 +94,7 @@ export default function Nav() {
     >
       <div className={styles.header}>
         <a
-          href="#hero"
+          href={`${routePrefix}#hero`}
           className={styles.logo}
           aria-label="Adam Teja — Home"
           onClick={() => setOpen(false)}
@@ -109,7 +113,7 @@ export default function Nav() {
           {NAV.filter((item) => item.id !== "contact").map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`${routePrefix}#${item.id}`}
                 aria-current={active === item.id ? "location" : undefined}
               >
                 <span className={styles.slot}>
@@ -121,7 +125,7 @@ export default function Nav() {
           ))}
         </ul>
         <div className={styles.actions}>
-          <SmartBtn href="#contact" className={styles.contact} current={active === "contact"}>
+          <SmartBtn href={`${routePrefix}#contact`} className={styles.contact} current={active === "contact"}>
             Contact
           </SmartBtn>
         </div>
@@ -147,7 +151,7 @@ export default function Nav() {
           {NAV.map((item) => (
             <li key={item.id}>
               <a
-                href={`#${item.id}`}
+                href={`${routePrefix}#${item.id}`}
                 aria-current={active === item.id ? "location" : undefined}
                 onClick={() => setOpen(false)}
               >
