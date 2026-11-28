@@ -51,7 +51,9 @@ src/
     tokens.css            # :root token Maria (bagian 5)
     base.css              # reset, selection, focus, skip-link, sr-only, container, eyebrow, btn, tag
   app/
-    layout.tsx            # font, LenisProvider, LoadingScreen, scroll-layer
+    layout.tsx            # font, SEO metadata, JSON-LD Person, LenisProvider, LoadingScreen, scroll-layer
+    sitemap.ts            # dynamic XML sitemap (NEXT_PUBLIC_SITE_URL)
+    robots.ts             # robots.txt (NEXT_PUBLIC_SITE_URL)
     page.tsx
     work/[slug]/page.tsx  # route case study statis (generateStaticParams)
   components/
@@ -61,14 +63,15 @@ src/
     nav/     Nav.tsx  Nav.module.css
     sections/
       Hero.tsx  Hero.module.css  ParticleText.tsx
-      Work.tsx  WorkCard.tsx  WorkCursor.tsx  Work.module.css
-      WorkDetail.tsx  WorkDetail.module.css
+      Work.tsx  WorkCard.tsx  WorkCursor.tsx  Work.module.css     # untouched in Copy v2
+      WorkDetail.tsx  WorkDetail.module.css                        # untouched in Copy v2
       Philosophy.tsx  PrinciplesStack.tsx  ArchSection.tsx  ArchSection.module.css
-      Services.tsx  ServiceCard.tsx  Services.module.css     # removable
+      Services.tsx  ServiceCard.tsx  Services.module.css           # removable
       About.tsx  AboutBioScroll.tsx  AboutBioScroll.module.css
       Skills.tsx  Experience.tsx  Education.tsx  Contact.tsx
       Footer.tsx  Footer.module.css
-  data/    site.ts  profile.ts  work.ts  principles.ts  services.ts  skills.ts
+    RetroAIBot.tsx  ai-bot/AIChatModal.tsx  ai-bot/knowledgeBase.ts
+  data/    site.ts  profile.ts  work.ts  principles.ts  services.ts  skills.ts  experience.ts  contact.ts
 ```
 
 ### 4.2 Strategi styling `[DEFAULT]`
@@ -199,10 +202,10 @@ Struktur `root > content + blob`. Pointer enter: hitung titik masuk relatif root
 - `html[data-hero-exit]` menyembunyikan nav dan `.scroll-layer` `[REF-CSS]`; dipakai hanya jika curtain/loader dibuat (P2).
 
 ### 6.5 Hero `[REF-CSS]` `[REF-HTML]`
-- Struktur: `section.hero > .container > ScrollReveal > p.heroTag(eyebrow: span.heroTagPartner + "·" + span.heroTagConsulting) ; h1.heroHed > baris(span display:block) > kata(wordClip>wordInner) ; p.heroSub > kata`. Padding desktop `clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px)` agar badge, eyebrow, headline, dan subtitle tampil utuh above-the-fold di `1366x768` dan `1440x900`.
-- `AnimatedText` (`wordClip`: `inline-block; overflow:hidden; vertical-align:bottom; margin-bottom:-.14em; padding-bottom:.14em`; `wordInner: inline-block`). `WordReveal` memecah string per kata; `wordInner` `translateY(100%) → none`, stagger ±40ms `[DEFAULT]`.
-- Satu kata di baris 1 diganti `ParticleText`.
-- Mapping eyebrow Adam: bagian 1 "PRODUCT & UI/UX DESIGNER" (violet-9) · bagian 2 "AGENTIC AI WORKFLOW ORCHESTRATOR" (yellow-9) `[OWN]` `[DEFAULT]`.
+- Struktur: `section.hero > .container > ScrollReveal > p.heroTag(eyebrow: span + "·" + span) ; h1.heroHed > baris(span display:block) > kata(wordClip>wordInner) ; p.heroSub > kata`. Padding desktop `clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px)` agar status chip, eyebrow, headline `"From user research to shipped products."`, body, 3 CTA (`View Selected Work`, `Get in Touch`, `Download CV`), dan location line tampil utuh above-the-fold di `1366x768` dan `1440x900`.
+- `WordReveal` & `ParticleText`: mengekspos **satu teks bersih** di DOM (`aria-label` pada `<h1>` atau `<span className="sr-only">` tunggal di tingkat kalimat/heading + `aria-hidden="true"` pada span per-kata yang teranimasi) sehingga screen reader & crawler tidak pernah membaca huruf terpecah atau baris ganda.
+- Satu kata di headline (`"shipped"`) memakai `ParticleText`.
+- Mapping eyebrow Copy v2: bagian 1 `"Co-founder, Anvieo"` (violet-9) · bagian 2 `"Bogor, Indonesia"` (yellow-9).
 
 ### 6.6 ParticleText `[REF-HTML]` `[VERIFY]`
 Sampling piksel teks (offscreen canvas) → partikel (≤ ~2000 `[DEFAULT]`); pointer repel radius ±80px `[DEFAULT]`; spring kembali; `IntersectionObserver` untuk pause; fallback teks. Canvas di wrapper `position:absolute; top/left:-32px`, ukuran = kata + 64px.
@@ -263,10 +266,12 @@ Sampling piksel teks (offscreen canvas) → partikel (≤ ~2000 `[DEFAULT]`); po
 ### 6.12 Migrasi section lama `[REF-CSS]` `[DEFAULT]`
 | Section | Pola Maria | Nilai kunci |
 |---|---|---|
-| About | `introSplit` + `photoStack` + `AboutBioScroll` | foto 280px (`4/5`, hover desktop); `AboutBioScroll` `max-width: 75%; margin: 0; text-align: left;`, gap atas rapat dari split About, `.bioInner` bertranslasi vertikal proporsional + reveal `--color-wine-2` (`#1c1c1c`) → `--color-text-default-12` (`#dedede`) |
-| Skills | `skillPill` | `radius-full`, bg `surface-2`, teks `font-lg` medium; warna `yellow/blue/green/violet-9`; statis `flex-wrap gap 12` |
-| Experience / Education | `approachCard` | `surface-2`, `radius-md`, padding 40, gap 80; ikon bulat 32 `surface-3`; judul 16; isi lh `1.78` |
-| Contact | `grid 1fr 1fr gap 80` | body 18px lh `1.65`; 1 kolom `≤768px` |
+| About | `introSplit` + `photoStack` + `AboutBioScroll` | potret cutout `public/about.png` di frame `4/5` gelap (`surface-2`/`surface-3`, `object-cover object-top`), `AboutBioScroll` `max-width: 75%; margin: 0; text-align: left;` dengan 3 paragraf naratif Copy v2 & reveal `--color-wine-2` → `--color-text-default-12` |
+| Skills | `skillPill` + Tool Stack terstruktur | 4 grup (`Product & UX`, `UI & Design Systems`, `Build & AI Workflow`, `Graphic & Brand` lebih ringkas); tanpa persentase; Tool Stack kategori `Design & Research`, `Build & Cloud`, `AI & Spec-Driven`, baris ringkas `Brand & Motion`, `Also explored`, `Earlier tools`, serta tag `"Daily"` |
+| Experience / Credentials | `approachCard` | 7 entri pengalaman LinkedIn (`2018 — Present`, tanpa `"two pilot partners"`); Credentials dengan ID sertifikat terverifikasi dari PDF, link verifikasi opsional hanya jika URL asli ada di PDF, dan link LinkedIn |
+| Contact | `grid 1fr 1fr gap 80` | `Full-time / Contract role` pertama; field `Budget (optional)` kondisional hanya tampil saat opsi freelance dipilih; tanpa istilah teknis `"serialize"`/`"parameters"` |
+| Current Workflow | `ArchSection` | 5 langkah (`01–05`: Discover, Specify, Design, Build, Review & Ship), 5 titik pada lengkung SVG 1440×406 |
+| SEO & AI Assistant | Next Metadata + `RetroAIBot` | Title/Desc/OG/JSON-LD `Person`, `sitemap.ts`, `robots.ts` (`NEXT_PUBLIC_SITE_URL`); `Adam Teja AI Assistant` berbasis fakta Copy v2 |
 
 Physics pill (drag) pada Skills = P2; implementasinya `[VERIFY]` (tidak ada JS-nya).
 
@@ -276,9 +281,10 @@ Physics pill (drag) pada Skills = P2; implementasinya `[VERIFY]` (tidak ada JS-n
 export const FEATURES = { services: true }
 export const NAV = [
   { id: 'work', label: 'Work' }, { id: 'about', label: 'About' },
+  { id: 'philosophy', label: 'Approach' },
   { id: 'services', label: 'Services', feature: 'services' }, { id: 'contact', label: 'Contact' },
 ]
-// data/work.ts
+// data/work.ts (untouched in Copy v2 iteration)
 export interface WorkItem {
   slug: string; title: string; outcome: string; tags: string[]
   category?: string; verified: boolean
@@ -289,8 +295,13 @@ export interface WorkItem {
 export interface Principle { id: 1|2|3|4; title: string; body: string }
 // data/services.ts
 export interface ServiceItem {
-  id: string; name: string; description: string; audience?: string
+  id: string; name: string; title: string; description: string; audience?: string
   contactOption: string; palette: 'violet' | 'yellow'
+}
+// data/experience.ts
+export interface CredentialItem {
+  id: string; year: string; type: string; group: string; title: string; school: string
+  credentialId?: string; verifyUrl?: string; featured?: boolean; skills: string[]
 }
 ```
 

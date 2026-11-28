@@ -26,6 +26,10 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 - `[DECISION]` Halaman utama tetap **single page** (anchor), **ditambah route case study `/work/[slug]`** (Option A, mengikuti pola case study Maria) tanpa modal pop-up pada Work card.
 - `[DECISION]` Section **Services ditambahkan** dan harus mudah dihapus.
 - `[DECISION]` Card Work **constructer.ai bukan proyek Adam** → tidak boleh tampil sebagai karya Adam.
+- `[DECISION]` **Copy v2 & Truth Source**: LinkedIn final menjadi sumber kebenaran. **ZERO occurrences of `"Senior"`** di seluruh situs, chatbot, dan metadata. Tidak ada klaim metrik yang belum terbukti (SUS, CTR, 94.2%, dll.) di About, Experience, Workflow, maupun Chatbot.
+- `[DECISION]` Setiap penyebutan `"7+ years"` wajib berpasangan dengan `"creative design"`. Fokus formal pada UI/UX & product design dimulai sejak `2024`. Identitas utama selalu **Product & UI/UX Designer**; spec-driven adalah workflow terkini.
+- `[DECISION]` **Anvieo**: Co-founder & Product Designer (engineering dipegang co-founder; jangan pernah menulis `"builds Anvieo with Next.js"`). Klaim `"two pilot partners"` **DI-HOLD** dan dilarang tampil di mana pun. Pertahankan modul GARDA AI + pitch video untuk hackathon Digdaya x Bank Indonesia. Kemampuan `"design + build"` dibuktikan melalui proyek pribadi (portfolio, e-commerce, Pradea WB), bukan Anvieo.
+- `[DECISION]` **Selected Work on Hold (`B1`)**: `Work.tsx`, `WorkCard.tsx`, `work.ts`, dan `/work/[slug]` tidak dimodifikasi pada iterasi Copy v2 ini.
 
 ### Di luar scope
 - Route baru selain `/work/[slug]`, halaman 404/Privacy.
@@ -121,7 +125,7 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 8. THE link aktif SHALL berwarna `yellow-9`.
 9. THE CTA "Contact" SHALL `SmartBtn md solid`, blob `violet-9`, panah bergeser `3px` saat hover.
 10. WHEN `769–1024px` THEN `top` SHALL `16px`.
-11. THE daftar link: Work, About, **Services**, Contact `[DEFAULT]`. Aktif ditentukan scroll-spy (single page) `[REF-INFER]`.
+11. THE daftar link: `Work`, `About`, `Approach`, `Services` (kondisional), `Contact` mengikuti ritme section halaman `[DECISION]`. Aktif ditentukan scroll-spy (single page) `[REF-INFER]`.
 
 ### Requirement 8 — Navbar mobile (bottom pill)  `P0`  `[REF-CSS]`
 
@@ -138,23 +142,23 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 **User Story:** Sebagai pengunjung, saya ingin kesan pertama yang kuat.
 
 #### Acceptance Criteria
-1. THE hero SHALL `min-height: 100dvh`, padding `clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px)`, `align-items: center`, container berpadding `26px` kiri-kanan agar availability badge, eyebrow, headline 4 baris, dan subtitle tampil utuh above-the-fold di `1366x768` dan `1440x900` tanpa terpotong `[DECISION]`.
-2. THE eyebrow SHALL berisi dua bagian: bagian 1 berwarna `violet-9`, bagian 2 `yellow-9`, dipisah "·", jarak bawah `36px`, animasi `fadeUp` (`14px`, `.5s`, delay `.15s`). Teks = eyebrow milik Adam `[OWN]`.
-3. THE headline SHALL `clamp(52px,6.8vw,88px)`, weight 500, line-height `.9`, tracking `-.05em`, warna `text-12`, jarak bawah `40px`; muncul **per kata** (`wordClip` overflow hidden + `wordInner` naik) `[REF-HTML]`.
-4. THE sub SHALL 24px, line-height `1.65`, `max-width 44ch`, weight 400, reveal per kata.
+1. THE hero SHALL `min-height: 100dvh`, padding `clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px)`, `align-items: center`, container berpadding `26px` kiri-kanan agar status chip (`Open to remote Product & UI/UX roles`), eyebrow (`Co-founder, Anvieo · Bogor, Indonesia`), headline (`From user research to shipped products.`), body copy, 3 CTA (`View Selected Work`, `Get in Touch`, `Download CV` → `/Adam_Teja_CV_2026.pdf`), dan location line (`Bogor, Indonesia · GMT+7`) tampil utuh above-the-fold di `1366x768` dan `1440x900` tanpa terpotong `[DECISION]`.
+2. THE eyebrow SHALL berisi dua bagian: bagian 1 (`Co-founder, Anvieo`) berwarna `violet-9`, bagian 2 (`Bogor, Indonesia`) `yellow-9`, dipisah "·", jarak bawah `36px`, animasi `fadeUp` (`14px`, `.5s`, delay `.15s`) `[DECISION]`.
+3. THE headline SHALL `clamp(52px,6.8vw,88px)`, weight 500, line-height `.9`, tracking `-.05em`, warna `text-12`, jarak bawah `40px`, dengan teks `"From user research to shipped products."` (tanpa nama di `<h1>`) serta mengekspos **satu teks bersih** di DOM (`aria-label` pada `<h1>` atau `.sr-only` tunggal + `aria-hidden="true"` pada span animasi) agar screen reader dan crawler tidak membaca huruf terpisah atau baris duplikat `[DECISION]`.
+4. THE sub SHALL 24px, line-height `1.65`, `max-width 44ch`, weight 400, reveal per kata (dengan satu teks bersih di DOM), berisi: `"I’m a Product & UI/UX Designer with 7+ years in creative design and a focus on UI/UX since 2024. I design in Figma and build with Next.js, Tailwind CSS, and Supabase, so handoff stays clean."` `[DECISION]`.
 5. WHEN `≤768px` THEN `min-height: auto`, headline `13vw` line-height 1 (span baris jadi `inline`), sub `clamp(18px,6vw,24px)` lebar penuh.
-6. THE teks headline/sub SHALL tetap milik Adam `[OWN]`.
+6. THE teks headline/sub SHALL mengikuti Copy v2 `[DECISION]`.
 7. WHEN reduced-motion THEN eyebrow SHALL tampil tanpa animasi.
 
 ### Requirement 10 — ParticleText  `P1`  `[REF-HTML]` `[VERIFY]`
 
 #### Acceptance Criteria
 1. THE satu kata headline SHALL dirender sebagai partikel di canvas; wrapper `overflow: visible`, canvas offset `-32px` tiap sisi, `pointer-events: auto` `[REF-HTML]`.
-2. THE kata sumber SHALL tetap di DOM (`sourceText`) dan terbaca screen reader.
+2. THE kata sumber SHALL tetap di DOM (`sourceText`) dengan struktur aksesibel (`aria-hidden` bila `<h1>` memakai `.sr-only` tunggal atau `aria-label` tunggal).
 3. WHEN pointer mendekat THEN partikel SHALL terdorong lalu kembali `[REF-INFER]`.
 4. IF reduced-motion atau canvas gagal THEN teks biasa SHALL tampil.
 5. WHEN canvas offscreen THEN animasi SHALL dijeda.
-6. THE kata terpilih `[OPEN]`; `[DEFAULT]`: "Precision".
+6. THE kata terpilih: `"shipped"` (menggantikan `"Precision"`) `[DECISION]`.
 
 ### Requirement 11 — Proof bar (marquee)  `P0`  `[REF-CSS]` `[OWN]`
 
@@ -166,7 +170,7 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 5. WHEN `≤768px` THEN padding strip `80px 20px`, mask `20px`, item padding `0 20px`, font `clamp(12px,3.2vw,16px)`.
 6. THE track SHALL `aria-hidden`; `<ul class="sr-only">` berisi item asli.
 7. WHEN reduced-motion THEN track SHALL `flex-wrap: wrap; width: auto` tanpa animasi.
-8. THE isi item SHALL daftar skill hero Adam (Digital Product Architecture … Agentic AI Workflow Orchestration) `[OWN]`.
+8. THE isi item SHALL 12 item Copy v2: `Product Design`, `UI/UX Design`, `User Research`, `Wireframing`, `Prototyping`, `Design Systems`, `Figma`, `Responsive Web Design`, `Accessibility`, `Next.js`, `Supabase`, `Spec-Driven Development` `[DECISION]`.
 
 ### Requirement 12 — Work list  `P0`  `[REF-CSS]` `[OWN]`
 
@@ -197,54 +201,54 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 ### Requirement 14 — PrinciplesStack (Philosophy)  `P0`  `[REF-HTML]` `[VERIFY]`
 
 #### Acceptance Criteria
-1. THE section SHALL memakai 4 Core Pillar Adam sebagai 4 card `[OWN]`.
+1. THE section SHALL memakai 4 Design Approach Pillar Copy v2 (`01 Research-led`, `02 Systems thinking`, `03 Buildable by default`, `04 Clear and inclusive`) dengan eyebrow `"Design Approach"`, heading `"How I design"`, dan closing note `"AI speeds up research and first drafts. I review and refine every stage by hand."` `[DECISION]`.
 2. THE container SHALL punya CSS var `--card-count: 4` `[REF-HTML]`.
 3. THE header sticky SHALL berisi label dan counter (`0` + digit dinamis `1→4`); digit berganti dengan animasi opacity/translate `[REF-HTML]`.
 4. THE card SHALL tertumpuk dengan z-index naik 1→4; card yang tertimpa SHALL `scale` turun `[REF-HTML]`; nilai akhir `[DEFAULT]` ±0.92.
 5. THE judul card SHALL animasi per huruf (kata `inline-block nowrap`, huruf `inline-block`) `[REF-HTML]`.
 6. THE styling visual card (warna, radius, padding) `[VERIFY]`; `[DEFAULT]` memakai card pola `approachCard` (Requirement 17).
-7. THE blok Tier B Lifecycle SHALL tetap ada di bawahnya.
+7. THE blok Current Workflow (`ArchSection`, 5 langkah `01–05`) SHALL berada di bawahnya `[DECISION]`.
 8. WHEN reduced-motion THEN card SHALL statis.
 
 ### Requirement 15 — Services (baru, removable)  `P0`  `[DECISION]` `[REF-CSS]` `[OWN]`
 
-**User Story:** Sebagai calon klien, saya ingin tahu layanan dan cara memulai.
+**User Story:** Sebagai calon klien, saya ingin tahu layanan freelance yang tersedia di samping peran penuh waktu/remote.
 
 #### Acceptance Criteria
-1. THE section SHALL setelah Philosophy dan sebelum Contact, `min-height 800px`, `padding-top 0`, `padding-bottom 224px`; WHEN `≤768px` THEN `padding-top 160px`, `padding-bottom 80px`, `min-height 0`.
+1. THE section SHALL setelah Philosophy dan sebelum Contact, dengan eyebrow `"Also available for freelance"`, padding yang nyaman dan kompak (lebih ringkas dari Work) `[DECISION]`.
 2. THE grid SHALL `gap 32px`, `repeat(auto-fit, minmax(min(390px,100%),1fr))` (mobile gap `24px`).
-3. THE card SHALL `radius-lg (20px)`, padding `40px`, `box-shadow: #0000002e 1px 5px 40px 0`, `isolation: isolate`, tinggi 100%.
+3. THE card SHALL `radius-lg (20px)`, padding kompak (`36px`–`40px`), `box-shadow: #0000002e 1px 5px 40px 0`, `isolation: isolate`, tinggi 100%, lebih ringkas daripada card Work `[DECISION]`.
 4. THE card 1 SHALL bg `violet-9`, judul `violet-1`, label `violet-4`, teks kanan `violet-1`; card 2 SHALL bg `yellow-9`, judul `yellow-1`, label `yellow-4`, teks `yellow-1`.
-5. THE struktur SHALL: label nama layanan (12px bold `.14em` uppercase) → judul (`clamp(24px,5vw,28px)`, regular, tracking `-.02em`, lh `1.1`, max `34ch`) → deskripsi (`clamp(16px,3.5vw,20px)`, lh `1.5`, max `34ch`) → tombol "Learn more" (jarak atas `112px`, `margin-top: auto`; mobile `80px`).
+5. THE struktur SHALL: label nama layanan (12px bold `.14em` uppercase) → judul → deskripsi Copy v2 → tombol "Learn more" (`margin-top: auto`).
 6. THE tombol SHALL: card 1 bg `violet-11`, teks `violet-2`, blob `violet-10`; card 2 bg `yellow-6`, teks `yellow-2`, blob `yellow-7`.
 7. THE ::before SHALL **border glow**: padding `1px`, mask border (`mask-composite: exclude`), `radial-gradient(ellipse 100% 100% at var(--bx) var(--by), card-glow 90% → 55% @35% → 8% @60% → transparent @75%)`, `opacity 0`; WHEN `(pointer: fine)` hover THEN `opacity .55` (`.3s`). `--bx/--by` diisi dari pointer `[REF-INFER]`; `--color-card-glow: yellow-9`.
 8. WHEN `≤768px` THEN ::before SHALL selalu `opacity 1` berbentuk **conic-gradient** yang berputar via `--border-angle` (`@property <angle>`), `12s linear infinite`, padding `1.5px`; card 2 delay `-6s`. Reduced-motion → `--border-angle: 120deg` statis.
 9. THE tilt `perspective(900px) rotateX/rotateY` dan overlay glow `.35s` SHALL ditambahkan di desktop `[REF-HTML]` `[REF-INFER]`.
 10. THE variabel `--blob-*` di HTML Maria tidak dipakai di CSS yang tersedia → SHALL tidak diimplementasikan `[VERIFY]`.
-11. THE konten: card 1 "Product & UI/UX Design", card 2 "Graphic & Brand Systems", deskripsi dari deskripsi grup disiplin Skills Adam `[OWN]`; baris audiens `[OPEN]` (kosong → tidak dirender).
-12. WHEN "Learn more" diklik THEN halaman SHALL scroll ke `#contact` dan memilih opsi layanan form `[OWN]`.
+11. THE konten: card 1 `"Product & UI/UX Design"`, card 2 `"Brand & Graphic Design"` dengan deskripsi Copy v2; baris audiens tidak dirender `[DECISION]`.
+12. WHEN "Learn more" diklik THEN halaman SHALL scroll ke `#contact` dan memilih opsi layanan form yang sesuai (`Product Design (Web App / SaaS)` atau `Brand Identity`) `[DECISION]`.
 
 ### Requirement 16 — Footer  `P0`  `[REF-CSS]` `[OWN]`
 
 #### Acceptance Criteria
-1. THE footer SHALL bg `surface`, padding `48px 0 120px`; nama besar SHALL `10.2vw`, bold, lh `.9`, warna `text-default-3`, `nowrap`, dalam wrapper `overflow hidden`, reveal per kata (`wordClip`).
-2. THE tagline SHALL `min(2.5vw, 24px)`, `text-default-10`; link berbaris row gap `12px`; pembagi `1px solid wine-3`; baris bawah `space-between`, gap 16, wrap, padding atas `48px`.
-3. THE copyright dan link kecil SHALL 14px, `text-default-10`, hover `text-default-12`.
-4. WHEN `≤768px` THEN nama `19.3vw` wrap (dengan `mobileBreak`), padding bawah `clamp(120px,20vh,180px)`, link jadi kolom gap `16px`.
-5. THE konten SHALL milik Adam (nama, lokasi, nav, Back to Top, copyright) `[OWN]`; link Services ditambah bila aktif.
+1. THE footer SHALL bg `surface`, padding `48px 0 120px`; wordmark besar SHALL `"Adam Teja Diwangsa."`, bold, lh `.9`, warna `text-default-8`, dalam wrapper `overflow hidden`, reveal per kata (`wordClip`).
+2. THE tagline SHALL `"Adam Teja Diwangsa · Product & UI/UX Designer"` + `Bogor, Indonesia`; nav berisi `Work`, `About`, `Skills`, `Experience`, `Services` (bila aktif), `Contact`; pembagi `1px solid wine-3`; baris bawah `space-between`, gap 16, wrap, padding atas `48px`.
+3. THE copyright (`© 2026 Adam Teja Diwangsa. All rights reserved.`) dan `Back to Top ↑` SHALL 14px, `text-default-10`, hover `text-default-12`.
+4. WHEN `≤768px` THEN nama wrap responsif, padding bawah `clamp(120px,20vh,180px)`, link jadi kolom gap `16px`.
+5. THE konten SHALL milik Adam (nama lengkap `Adam Teja Diwangsa`, lokasi `Bogor, Indonesia`, nav, Back to Top, copyright) `[DECISION]`; link Services ditambah bila aktif.
 6. THE link Privacy/Cookie Preferences `[DEFAULT]` tidak dibuat.
 
-### Requirement 17 — Migrasi section lama ke design system  `P1`  `[REF-CSS]` `[OWN]` `[DEFAULT]`
+### Requirement 17 — Migrasi section lama ke design system (Copy v2)  `P1`  `[REF-CSS]` `[OWN]` `[DECISION]`
 
-**User Story:** Sebagai pengunjung, saya ingin seluruh halaman terasa satu sistem, bukan sebagian baru sebagian lama.
+**User Story:** Sebagai pengunjung, saya ingin seluruh halaman terasa satu sistem dengan copy yang akurat dan terverifikasi LinkedIn.
 
 #### Acceptance Criteria
-1. THE section About, Skills, Experience, Education, dan Contact SHALL memakai token, font, container, irama section, dan ScrollReveal yang sama; **konten tidak berubah**.
-2. **About:** layout dua kolom teks + foto (`introSplit`: teks `flex 1`, foto `280px`), foto bertumpuk `4/5` radius-md dengan dua lapisan belakang (`surface-3`, `surface-2`); WHEN hover(fine) THEN foto `rotate(4deg) scale(1.03)`, lapisan belakang `rotate(-5deg)` dan `rotate(-10deg)`; di mobile fan aktif via `data-fanned`.
-3. **Skills:** WHEN `[OPEN]` O8 diputuskan THEN skill SHALL tampil sebagai pill (`radius-full`, bg `surface-2`, `font-lg` medium, padding `36px 48px`, mobile `~.44×` ) berwarna bergilir yellow/blue/green/violet-9; versi statis `flex-wrap` gap `12px`. `[DEFAULT]` persentase proficiency **tidak ditampilkan** (data tetap ada).
-4. **Experience & Education:** SHALL card `surface-2`, `radius-md`, padding `40px` (mobile `32px`) dengan ikon bulat `32px` (`surface-3`), judul 16px, isi `text-default-10` lh `1.78`; pembagi `wine-3`.
-5. **Contact:** SHALL grid 2 kolom gap `80px` (1 kolom `≤768px`, gap `clamp(48px,12vw,64px)`), body 18px lh `1.65` `max 44ch`, tombol `SmartBtn`; field form SHALL `surface-2`, `radius-md`, focus ring Requirement 3.
-6. THE fungsi form, WhatsApp, copy email SHALL tidak berubah `[OWN]`.
+1. THE section About, Skills, Experience, Education/Credentials, dan Contact SHALL memakai token, font, container, irama section, dan ScrollReveal yang sama dengan konten Copy v2.
+2. **About:** layout dua kolom teks + foto (`aboutGrid`: teks `1fr`, foto `280px`), potret studio baru `public/about.png` di dalam frame `4/5` berlatar gelap `surface-2`/`surface-3` + `object-cover object-top`, `alt="Adam Teja Diwangsa, Product & UI/UX Designer based in Bogor, Indonesia"`. Eyebrow `"About"`, heading `"I turn messy problems into clear, usable products."`, 4 stats LinkedIn-verified (`7+` Years in creative design, `80+` Projects delivered, `100+` Social media assets, `150+` Assets per month), closing CTA `"Open to full-time or remote roles. Let’s talk."` + `"Let’s Connect"` & `"Resume / CV"`.
+3. **Skills:** Eyebrow `"Skills"`, heading `"What I do, and what I build with"`, intro `"Seven years in creative design, with a focus on UI/UX and product design since 2024."`, 4 grup pill (`Product & UX`, `UI & Design Systems`, `Build & AI Workflow`, serta `Graphic & Brand` lebih ringkas/sekunder) tanpa persentase, menghapus istilah terlarang (`Token Architecture`, `Kinetic Micro-Interactions`, `Digital Product Architecture`, `Design Systems Engineering`). Primary Tool Stack (`Tools I use` / `Design, build, and AI workflow.`) menampilkan Design & Research, Build & Cloud, AI & Spec-Driven, baris ringkas Brand & Motion, Also explored, Earlier tools, serta tag `"Daily"` pada `Figma`, `FigJam`, `Notion`, `Next.js`, `TypeScript`, `Supabase`, `AWS Kiro`.
+4. **Experience & Credentials:** Experience menampilkan 7 posisi terverifikasi LinkedIn (`2018 — Present`, heading `"7+ years in creative design"`, tanpa klaim `"two pilot partners"`, dengan GARDA AI + pitch video Digdaya x Bank Indonesia). Education/Credentials memakai heading `"Formal training in UI/UX, plus recent work in AI-assisted and front-end development"`, label `"Credentials"` (bukan `"Verified Credentials"` / `"Mastered Competencies"`), memuat Rakamin Academy (Runner-Up Best Final Project Team, Capstone: Ngelola), Digdaya x Hackathon (Practitioner & Essential Training), Dicoding Design & Product (UX Design Basics, Project Management Basics), Dicoding Build & AI (Spec-Driven Development with Kiro, Front-End Web Development Fundamentals, Generative AI Fundamentals, Deep Learning Fundamentals), SMK Amaliah 1, tautan verifikasi hanya jika URL asli ada di PDF, serta tautan bawah `"View all credentials on LinkedIn"`.
+5. **Contact:** Eyebrow `"Contact"`, heading `"Open to remote Product & UI/UX roles."`, subheading Copy v2, Email `pradea.dg@gmail.com` (Copy), WhatsApp, LinkedIn `https://www.linkedin.com/in/adamtejadiwangsa`, Behance `https://www.behance.net/adamtejadiwangsa`, `Bogor, West Java, Indonesia · GMT+7`. Form `"Send a message"`: `Name / Company *`, `Email *`, `I’m reaching out about *` (`Full-time / Contract role` pertama + opsi freelance), **field `Budget (optional)` kondisional** hanya muncul saat opsi freelance dipilih, `Message *` placeholder `"Tell me about the role or project"`, submit `"Send via WhatsApp"`, helper `"This opens WhatsApp with your message prefilled."` Menghapus `"serialize"`, `"parameters"`, `"Initiate Collaboration"`, `"Enterprise System"`, serta nol `href="#"` atau kosong.
+6. THE fungsi WhatsApp dan copy email tetap berjalan dan teruji `[DECISION]`.
 
 ### Requirement 18 — Smooth scroll  `P1`  `[REF-HTML]` `[OWN]`
 
@@ -255,10 +259,10 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 
 ### Requirement 19 — Opsional (P2)  `[REF-CSS]` `[DEFAULT]`
 
-1. **Lifecycle (Tier B)** memakai pola `ArchSection`: section sticky, SVG lengkung 1440×406 dengan titik yang menyala, 4 card bergantian (`cardNumber` 12px `.14em`, judul 18px, isi 16px); geometri SVG `[VERIFY]`.
+1. **Current Workflow (`ArchSection`)** memakai pola `ArchSection` untuk **5 langkah (`01–05`)**: `Discover`, `Specify`, `Design`, `Build`, `Review & Ship`, dengan eyebrow `"Current Workflow"`, H2 `"Spec-Driven Product Workflow"`, sub-headline `"How I take a product from idea to shipped, with AI agents doing the building and me reviewing every step."`, kalimat jujur `"I recently moved to a spec-first workflow, and this portfolio was built with it."`, dan penutup `"Spec first. Agent-built. Human-reviewed."` (tanpa klaim Maze/WCAG di fase mana pun). SVG lengkung 1440×406 dengan 5 titik menyala pada lengkung `[DECISION]`.
 2. **LoadingScreen**: overlay `z 100000`, bg `surface-2`, nama 20px semibold `.06em` di tengah.
 3. **Grain**: pakai `noise-overlay` lama; warna acuan Maria `--color-canvas-grain-rgb: 150,125,105` `[DEFAULT]`.
-4. **AboutBioScroll**: bio scroll-driven `400vh` (mobile `600vh`) dengan jarak transisi atas yang diperkecil dari split `About` (sementara section Home normal tetap memakai Req 4.1 `210px 0 105px`). `.bioParagraph` memakai `max-width: 75%; margin: 0; text-align: left;` di desktop (`100%` di `≤768px`) sejajar tepi kiri `.container`. `.bioInner` bertranslasi vertikal (`translateY`) proporsional terhadap scroll bersama highlight kata per kata dari `--color-wine-2` (`#1c1c1c`, idle) menuju `--color-text-default-12` (`#dedede`, aktif); di `prefers-reduced-motion` seluruh kata langsung `--color-text-default-12` tanpa translasi, dengan teks bersih `.sr-only`. Catat trade-off audit kontras statis bila span idle `--color-wine-2` terdeteksi tool otomatis.
+4. **AboutBioScroll**: bio scroll-driven `400vh` (mobile `600vh`) dengan jarak transisi atas yang diperkecil dari split `About` (sementara section Home normal tetap memakai Req 4.1 `210px 0 105px`). `.bioParagraph` memakai `max-width: 75%; margin: 0; text-align: left;` di desktop (`100%` di `≤768px`) sejajar tepi kiri `.container`. Memuat **3 paragraf naratif Copy v2** (origin & transisi ke tech, pelatihan & workflow spec-driven, serta Anvieo tanpa klaim `"two pilot partners"`). `.bioInner` bertranslasi vertikal (`translateY`) proporsional terhadap scroll bersama highlight kata per kata dari `--color-wine-2` (`#1c1c1c`, idle) menuju `--color-text-default-12` (`#dedede`, aktif); di `prefers-reduced-motion` seluruh kata langsung `--color-text-default-12` tanpa translasi, dengan teks bersih `.sr-only`. Catat trade-off audit kontras statis bila span idle `--color-wine-2` terdeteksi tool otomatis.
 
 ### Requirement 20 — Responsif, a11y, performa  `P0`  `[REF-CSS]`
 
@@ -277,6 +281,14 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 1. THE jejak Services SHALL terkumpul: 1 komponen, 1 file data, 1 entri nav, 1 entri footer, 1 baris di `page.tsx`.
 2. THE `design.md` SHALL memuat checklist penghapusan.
 3. WHEN dihapus THEN build SHALL lolos tanpa anchor mati.
+
+### Requirement 22 — Technical SEO, Metadata & AI Assistant (Copy v2)  `P0`  `[DECISION]`
+
+#### Acceptance Criteria
+1. THE `layout.tsx` SHALL memakai title tag `"Adam Teja Diwangsa | Product & UI/UX Designer, Bogor"` (~52 chars), meta description `"Product & UI/UX Designer from Bogor, Indonesia. Designs in Figma, builds with Next.js and Supabase. Co-founder of Anvieo. Open to remote roles."` (~143 chars), `lang="en"`, satu `<h1>` per halaman, `<h2>` per section, serta Open Graph (`og:title`, `og:description`, `og:locale = "en_US"`, `og:image:alt = "Adam Teja Diwangsa, Product & UI/UX Designer"`).
+2. THE `layout.tsx` SHALL menyematkan JSON-LD schema `Person` dengan `name`, `alternateName`, `jobTitle`, `address`, `sameAs` (`linkedin.com/in/adamtejadiwangsa`, `behance.net/adamtejadiwangsa`), `worksFor` (`Anvieo`), dan `knowsAbout`.
+3. THE `sitemap.ts` dan `robots.ts` SHALL tersedia dan menggunakan `NEXT_PUBLIC_SITE_URL` (default `http://localhost:3000` di staging lokal) secara konsisten bersama `metadataBase`, `canonical`, `og:url`, dan `og:image`.
+4. THE `Adam Teja AI Assistant` (`"Portfolio guide"`) SHALL menggantikan copy lama di `RetroAIBot`, `AIChatModal`, dan `knowledgeBase.ts` dengan sapaan, quick prompts (`What is Adam’s background?`, `How does he work?`, `How can I contact him?`), dan footer (`Answers are based on this portfolio only.`) yang hanya merujuk fakta Copy v2 (tanpa metrik/persentase, tanpa `"Senior"`, tanpa `"two pilot partners"`, dan tanpa menyebut Ngelola/case studies selama Work di-hold).
 
 ---
 
