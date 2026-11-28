@@ -3,16 +3,16 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Bot, MessageCircle, Send, X, RotateCcw, ArrowUpRight } from "lucide-react";
 import { getAIResponse, ChatMessage } from "./ai-bot/knowledgeBase";
-import { PROFILE_EXPERIENCE } from "@/data/profile";
+import { profile } from "@/data/profile";
 
 /* ==========================================================================
-   REFINED EDITORIAL RETRO AI ASSISTANT (RetroAIBot)
-   Non-blocking floating popover assistant widget framed in editorial tokens.
+   ADAM TEJA AI ASSISTANT (RetroAIBot)
+   Non-blocking floating popover assistant grounded in Copy v2 portfolio data.
    ========================================================================== */
 
 export const PRESET_PROMPT_CHIPS: readonly string[] = [
-  "What is Adam's background?",
-  "Tell me about Ngelola",
+  "What is Adam’s background?",
+  "How does he work?",
   "How can I contact him?",
 ];
 
@@ -20,7 +20,7 @@ export const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: "welcome-msg",
     sender: "bot",
-    text: `Hello! 👋 I am **Adam's Editorial AI Assistant**.\n\nI can answer questions regarding his **${PROFILE_EXPERIENCE.yearsText}** of product design experience, featured case studies like **Ngelola**, design tokens, and direct contact options.\n\nWhat would you like to explore?`,
+    text: "Hi! I’m Adam’s portfolio assistant. Ask me about his background, skills, workflow, or how to get in touch.",
     timestamp: "Now",
   },
 ];
@@ -34,14 +34,12 @@ export default function RetroAIBot() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Auto-scroll inside chat log when new messages arrive (without locking body scroll)
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages, isOpen, isTyping]);
 
-  // Focus input when popover opens
   useEffect(() => {
     if (isOpen) {
       const timer = setTimeout(() => {
@@ -51,7 +49,6 @@ export default function RetroAIBot() {
     }
   }, [isOpen]);
 
-  // Keyboard accessibility: ESC key closes the assistant popover
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -62,7 +59,6 @@ export default function RetroAIBot() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
-  // Send message through simulated response engine
   const handleSend = (textToSend?: string) => {
     const prompt = (textToSend || inputValue).trim();
     if (!prompt || isTyping) return;
@@ -80,7 +76,6 @@ export default function RetroAIBot() {
     }
     setIsTyping(true);
 
-    // Simulated response engine with 450ms delay
     setTimeout(() => {
       const response = getAIResponse(prompt);
       const botMsg: ChatMessage = {
@@ -102,7 +97,6 @@ export default function RetroAIBot() {
     setIsTyping(false);
   };
 
-  // Helper to render markdown bold, italic, and links cleanly in editorial typography
   const renderFormattedText = (text: string) => {
     const lines = text.split("\n");
     return lines.map((line, lIdx) => {
@@ -110,7 +104,6 @@ export default function RetroAIBot() {
         return <div key={lIdx} className="h-2" />;
       }
 
-      // Parse bold, italic, and markdown links [text](url)
       const parts = line.split(/(\*\*.*?\*\*|_.*?_|\[.*?\]\(.*?\))/g);
 
       return (
@@ -154,22 +147,19 @@ export default function RetroAIBot() {
 
   return (
     <>
-      {/* ─── Discreet Floating Action Button (FAB) in Bottom-Right Corner ─── */}
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={`fixed bottom-24 md:bottom-6 right-5 md:right-6 z-[var(--z-overlay)] flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-surface-card border border-border-subtle shadow-work-card hover:border-yellow-9 hover:bg-surface-hover transition-all duration-200 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold ${
           isOpen ? "hidden" : "flex"
         }`}
-        aria-label="Open AI Assistant"
+        aria-label="Open Adam Teja AI Assistant"
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         data-testid="retro-ai-fab"
       >
         <div className="relative flex items-center justify-center">
-          {/* Avatar glyph */}
           <Bot className="w-5 h-5 sm:w-6 sm:h-6 text-text-primary group-hover:text-yellow-9 transition-colors" />
-          {/* Status dot */}
           <span
             className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-green-7 border-2 border-surface-card"
             aria-hidden="true"
@@ -178,19 +168,16 @@ export default function RetroAIBot() {
         </div>
       </button>
 
-      {/* ─── Non-Blocking Floating Popover Assistant Dialog ─── */}
       <div
         role="dialog"
-        aria-label="Editorial AI Assistant"
+        aria-label="Adam Teja AI Assistant"
         data-testid="retro-ai-popover"
         className={`fixed bottom-24 md:bottom-6 right-4 md:right-6 z-[var(--z-modal)] w-[calc(100vw-2rem)] sm:w-[390px] md:w-[420px] h-[540px] max-h-[78vh] flex flex-col rounded-[var(--radius-lg)] bg-surface-card border border-border-subtle shadow-work-card overflow-hidden transition-all duration-200 select-text ${
           isOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none hidden"
         }`}
       >
-        {/* ─── Dialog Header ─── */}
         <div className="px-4 py-3 bg-surface-card border-b border-border-subtle flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2.5">
-            {/* Avatar glyph badge */}
             <div className="relative w-8 h-8 rounded-lg bg-surface-hover border border-border-subtle flex items-center justify-center shrink-0">
               <Bot className="w-4 h-4 text-violet-9" />
               <span
@@ -199,22 +186,16 @@ export default function RetroAIBot() {
               />
             </div>
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-xs sm:text-sm font-semibold text-text-primary tracking-tight">
-                  Adam Teja AI
-                </h3>
-                <span className="px-1.5 py-0.5 rounded-full text-[9px] uppercase tracking-wider bg-surface-hover text-violet-9 border border-border-subtle">
-                  Assistant
-                </span>
-              </div>
-              <p className="text-[10px] text-text-muted flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-7" />
-                <span>Portfolio Guide • Online</span>
+              <h3 className="text-xs sm:text-sm font-semibold text-text-primary tracking-tight">
+                Adam Teja AI Assistant
+              </h3>
+              <p className="text-[11px] text-text-muted flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-7" aria-hidden="true" />
+                <span>Portfolio guide</span>
               </p>
             </div>
           </div>
 
-          {/* Action Controls: Reset & Close */}
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -237,7 +218,6 @@ export default function RetroAIBot() {
           </div>
         </div>
 
-        {/* ─── Chat Message Scroll Body ─── */}
         <div
           className="flex-1 overflow-y-auto p-4 space-y-3"
           data-testid="chat-messages-container"
@@ -257,11 +237,10 @@ export default function RetroAIBot() {
               >
                 {renderFormattedText(msg.text)}
 
-                {/* Optional WhatsApp Direct Action Button */}
                 {msg.whatsappButton && (
                   <div className="mt-2.5 pt-2 border-t border-border-subtle">
                     <a
-                      href="https://wa.me/6285819699796"
+                      href={`https://wa.me/${profile.whatsapp}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card hover:bg-surface-hover text-text-primary hover:text-green-9 border border-border-subtle hover:border-green-9 text-xs font-medium transition-colors"
@@ -274,13 +253,12 @@ export default function RetroAIBot() {
                 )}
               </div>
 
-              <span className="text-[9.5px] text-text-muted mt-1 px-1">
+              <span className="text-[10px] text-text-muted mt-1 px-1">
                 {msg.timestamp}
               </span>
             </div>
           ))}
 
-          {/* ─── Animated Three-Dot Wave Indicator ─── */}
           {isTyping && (
             <div
               className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-surface-canvas border border-border-subtle text-text-muted w-fit"
@@ -301,7 +279,6 @@ export default function RetroAIBot() {
           <div ref={messagesEndRef} />
         </div>
 
-        {/* ─── Preset Prompt Suggestion Chips ─── */}
         <div
           className="px-3 py-2 bg-surface-card border-t border-border-subtle overflow-x-auto flex gap-1.5 shrink-0"
           data-testid="prompt-chips-container"
@@ -319,7 +296,6 @@ export default function RetroAIBot() {
           ))}
         </div>
 
-        {/* ─── Input Bar ─── */}
         <div className="p-3 bg-surface-card border-t border-border-subtle shrink-0">
           <form
             onSubmit={(e) => {
@@ -333,7 +309,7 @@ export default function RetroAIBot() {
               type="text"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
-              placeholder="Ask about Adam's experience, Ngelola, or tools..."
+              placeholder="Ask about Adam’s background, skills, or workflow..."
               className="flex-1 bg-surface-canvas border border-border-subtle rounded-xl px-3.5 py-2 text-xs sm:text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-yellow-9 focus:ring-1 focus:ring-yellow-9 transition-all"
             />
             <button
@@ -345,8 +321,8 @@ export default function RetroAIBot() {
               <Send className="w-4 h-4" />
             </button>
           </form>
-          <p className="text-[9.5px] text-text-muted text-center mt-1.5">
-            Strictly grounded on portfolio knowledge • Non-blocking assistant
+          <p className="text-[10px] text-text-muted text-center mt-1.5">
+            Answers are based on this portfolio only.
           </p>
         </div>
       </div>

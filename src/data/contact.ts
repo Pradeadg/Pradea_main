@@ -1,18 +1,28 @@
-export const contactOptions = [
-  "Product Design (SaaS / Web App)",
-  "Mobile App UI/UX (iOS & Android)",
-  "Design System & Component Tokens",
-  "Brand Identity & Visual Strategy",
-  "Full-Time / Contract Designer Role",
+export const FULL_TIME_CONTACT_OPTION = "Full-time / Contract role" as const;
+
+export const FREELANCE_CONTACT_OPTIONS = [
+  "Product Design (Web App / SaaS)",
+  "Mobile App UI/UX",
+  "Design System",
+  "Brand Identity",
+  "Other",
+] as const;
+
+export const contactOptions: readonly string[] = [
+  FULL_TIME_CONTACT_OPTION,
+  ...FREELANCE_CONTACT_OPTIONS,
 ];
 
-export const budgetOptions = [
-  "< $1,000 (Scoping & Advisory)",
-  "$1,000 - $3,000 (Standard Sprint)",
-  "$3,000 - $5,000 (Comprehensive MVP)",
-  "$5,000+ (Enterprise System)",
-  "Flexible / To Be Discussed",
+export const budgetOptions: readonly string[] = [
+  "Not sure yet",
+  "Under $1,000",
+  "$1,000 – $3,000",
+  "$3,000+",
 ];
+
+export function isFreelanceContactOption(value: string): boolean {
+  return (FREELANCE_CONTACT_OPTIONS as readonly string[]).includes(value);
+}
 
 export function createWhatsAppUrl(
   phone: string,
@@ -20,10 +30,20 @@ export function createWhatsAppUrl(
     name: string;
     email: string;
     service: string;
-    budget: string;
+    budget?: string;
     brief: string;
   },
 ) {
-  const message = `Hi Adam, I'd like to discuss a project.\n\nName / Company: ${data.name.trim()}\nEmail: ${data.email.trim()}\nService: ${data.service}\nBudget: ${data.budget}\n\nProject Brief & Goals:\n${data.brief.trim()}`;
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  const lines = [
+    "Hi Adam, I'd like to connect.",
+    "",
+    `Name / Company: ${data.name.trim()}`,
+    `Email: ${data.email.trim()}`,
+    `Topic: ${data.service}`,
+  ];
+  if (data.budget && data.budget.trim()) {
+    lines.push(`Budget: ${data.budget.trim()}`);
+  }
+  lines.push("", "Message:", data.brief.trim());
+  return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

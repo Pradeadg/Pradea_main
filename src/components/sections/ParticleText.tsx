@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "../motion/useReducedMotion";
 
 export default function ParticleText({
-  text = "Precision",
+  text = "shipped",
 }: {
   text?: string;
 }) {

@@ -16,24 +16,30 @@ export default function Footer() {
       <div className="container">
         <ScrollReveal>
           <p className={styles.bigName}>
-            <span>
-              <WordReveal text="Adam" />
-            </span>
-            <span>
-              <WordReveal text="Teja" />
-              <span className={styles.period}>.</span>
+            <span className="sr-only">{profile.name}.</span>
+            <span aria-hidden="true" className={styles.bigNameWords}>
+              <span>
+                <WordReveal text="Adam" decorative />
+              </span>{" "}
+              <span>
+                <WordReveal text="Teja" decorative />
+              </span>{" "}
+              <span>
+                <WordReveal text="Diwangsa" decorative />
+                <span className={styles.period}>.</span>
+              </span>
             </span>
           </p>
         </ScrollReveal>
         <div className={styles.top}>
           <p className={styles.tagline}>
-            Pradea · Product &amp; UI/UX Designer
+            {profile.name} · {profile.role}
             <br />
-            <span>Bogor, Indonesia</span>
+            <span>{profile.locationShort}</span>
           </p>
           <nav aria-label="Footer navigation">
-            <a href={`${prefix}#about`}>About</a>
             <a href={`${prefix}#work`}>Work</a>
+            <a href={`${prefix}#about`}>About</a>
             <a href={`${prefix}#skills`}>Skills</a>
             <a href={`${prefix}#experience`}>Experience</a>
             {FEATURES.services && <a href={`${prefix}#services`}>Services</a>}
@@ -41,10 +47,7 @@ export default function Footer() {
           </nav>
         </div>
         <div className={styles.bottom}>
-          <p>
-            © {new Date().getFullYear()} {profile.fullName}. All rights
-            reserved.
-          </p>
+          <p>© 2026 {profile.name}. All rights reserved.</p>
           <a href={`${prefix}#hero`}>Back to Top ↑</a>
         </div>
       </div>

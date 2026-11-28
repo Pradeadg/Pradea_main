@@ -1,17 +1,18 @@
+import { profile } from "../../data/profile";
 import {
-  PERSONAL_INFO,
-  CASE_STUDIES,
-  SKILL_CATEGORIES,
-  TOOL_STACK,
-  EXPERIENCES,
-  EDUCATION_LIST,
-  DESIGN_PRINCIPLES,
-} from "@/data/portfolioData";
-import { PROFILE_EXPERIENCE } from "@/data/profile";
+  brandMotionTools,
+  earlierTools,
+  exploredTools,
+  skillGroups,
+  toolCategories,
+} from "../../data/skills";
+import { experience, education } from "../../data/experience";
+import { principles, lifecycle, workflowMeta } from "../../data/principles";
+import { services } from "../../data/services";
 
 /* ==========================================================================
-   AI KNOWLEDGE BASE & EDITORIAL RESPONSE ENGINE
-   Refined for Editorial Retro AI Assistant (RetroAIBot)
+   AI KNOWLEDGE BASE & COPY V2 RESPONSE ENGINE
+   Strictly grounded on Copy v2 portfolio facts only.
    ========================================================================== */
 
 export interface ChatMessage {
@@ -22,21 +23,31 @@ export interface ChatMessage {
   whatsappButton?: boolean;
 }
 
-// Function to determine response strictly based on portfolio content
-export function getAIResponse(userPrompt: string): { text: string; whatsappButton?: boolean } {
+export function getAIResponse(userPrompt: string): {
+  text: string;
+  whatsappButton?: boolean;
+} {
   const q = userPrompt.toLowerCase().trim();
 
-  // 1. Specific Case Study: Ngelola
-  if (q.includes("ngelola")) {
-    const ngelola = CASE_STUDIES.find((c) => c.title.toLowerCase().includes("ngelola"));
-    if (ngelola) {
-      return {
-        text: `**${ngelola.title}** (${ngelola.category})\n_${ngelola.tagline}_\n\n${ngelola.overview}\n\n• **Context:** ${ngelola.clientOrContext} (${ngelola.period})\n• **Key Metrics:** ${ngelola.metrics.map((m) => `${m.label}: ${m.value}`).join(", ")}\n• **Core Focus:** ${ngelola.tags.join(", ")}\n\nYou can explore the full case study breakdown in the Selected Projects section on this page!`,
-      };
-    }
+  // 1. Hold on case studies / unavailable project metrics
+  if (
+    q.includes("case study") ||
+    q.includes("studi kasus") ||
+    q.includes("metric") ||
+    q.includes("sus") ||
+    q.includes("ctr") ||
+    q.includes("pilot") ||
+    q.includes("proyek") ||
+    q.includes("project") ||
+    q.includes("portfolio") ||
+    q.includes("portofolio")
+  ) {
+    return {
+      text: `Detailed case study metrics and individual project breakdowns aren’t available through this assistant right now.\n\nYou can browse the Selected Work section on this page or reach out via the Contact section if you’d like Adam to walk through relevant work.`,
+    };
   }
 
-  // 2. Identity, Background & Who is Adam Teja
+  // 2. Identity, Background & Who is Adam Teja Diwangsa
   if (
     q.includes("background") ||
     q.includes("siapa") ||
@@ -46,10 +57,11 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     q.includes("biodata") ||
     q.includes("profil") ||
     q.includes("profile") ||
-    q.includes("nama")
+    q.includes("nama") ||
+    q.includes("anvieo")
   ) {
     return {
-      text: `**${PERSONAL_INFO.name} (${PERSONAL_INFO.alias})** is a **${PERSONAL_INFO.role}** with over **${PERSONAL_INFO.experienceYears} years** of experience based in ${PERSONAL_INFO.location}.\n\nAdam specializes in transforming complex enterprise problem spaces into high-converting digital products, design systems, SaaS, and Fintech applications. He has shipped over **80+ digital projects** across web and mobile platforms with a focus on conversion metrics, design systems, and user empathy.`,
+      text: `**${profile.name}** is a **${profile.role}** based in ${profile.location}.\n\nHe has **7+ years in creative design** (starting in 2018) and shifted his focus to **UI/UX and product design in 2024**. He designs in Figma and builds with Next.js, Tailwind CSS, and Supabase.\n\nHe is also **Co-founder & Product Designer at Anvieo**, an ERP + AI platform for grassroots communities, working alongside the engineering lead.`,
     };
   }
 
@@ -68,34 +80,45 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     q.includes("kolaborasi") ||
     q.includes("kerjasama") ||
     q.includes("reach") ||
-    q.includes("how can i contact")
+    q.includes("role") ||
+    q.includes("remote") ||
+    q.includes("freelance") ||
+    q.includes("service")
   ) {
+    const serviceSummary = services
+      .map((s) => `• **${s.name}:** ${s.description}`)
+      .join("\n");
+
     return {
-      text: `You can reach Adam Teja directly through:\n\n• **WhatsApp:** [${PERSONAL_INFO.contacts.whatsapp}](https://wa.me/6285819699796)\n• **Email:** ${PERSONAL_INFO.contacts.email}\n• **LinkedIn:** [Pradea DG](${PERSONAL_INFO.contacts.linkedinUrl})\n• **Behance:** [Pradea](${PERSONAL_INFO.contacts.behanceUrl})\n\nAdam is currently open for Senior / Lead UI/UX Product Designer opportunities, Design System consulting, and enterprise product engagements.`,
+      text: `Adam is **open to remote Product & UI/UX roles** and select freelance projects.\n\n**Freelance Services:**\n${serviceSummary}\n\n**Direct Contact:**\n• **WhatsApp:** [${profile.whatsappLabel}](https://wa.me/${profile.whatsapp})\n• **Email:** ${profile.email}\n• **LinkedIn:** [Adam Teja Diwangsa](${profile.linkedin})\n• **Behance:** [Adam Teja Diwangsa](${profile.behance})`,
       whatsappButton: true,
     };
   }
 
-  // 4. Portfolio & Selected Case Studies
+  // 4. How he works: Workflow & Design Approach
   if (
-    q.includes("portofolio") ||
-    q.includes("portfolio") ||
-    q.includes("studi kasus") ||
-    q.includes("case study") ||
-    q.includes("proyek") ||
-    q.includes("project") ||
-    q.includes("karya") ||
-    q.includes("shin") ||
-    q.includes("fintech") ||
-    q.includes("quantum")
+    q.includes("how does he work") ||
+    q.includes("workflow") ||
+    q.includes("spec") ||
+    q.includes("kiro") ||
+    q.includes("orca") ||
+    q.includes("approach") ||
+    q.includes("filosofi") ||
+    q.includes("philosophy") ||
+    q.includes("proses") ||
+    q.includes("process") ||
+    q.includes("metode") ||
+    q.includes("prinsip")
   ) {
-    const list = CASE_STUDIES.map(
-      (c, i) =>
-        `**${i + 1}. ${c.title}** (${c.category})\n_${c.tagline}_\n• **Context:** ${c.clientOrContext} (${c.period})\n• **Metrics:** ${c.metrics.map((m) => `${m.label}: ${m.value}`).join(", ")}`
-    ).join("\n\n");
+    const pillars = principles
+      .map((p) => `• **0${p.id} ${p.title}:** ${p.body}`)
+      .join("\n");
+    const steps = lifecycle
+      .map((s, i) => `• **0${i + 1} ${s.title}:** ${s.body}`)
+      .join("\n");
 
     return {
-      text: `Here are Adam Teja's featured case studies:\n\n${list}\n\nYou can explore deep dives and design artifacts for each project in the Selected Projects section above!`,
+      text: `**Design Approach:**\n${pillars}\n\n**${workflowMeta.title}:**\n_${workflowMeta.honestNote}_\n${steps}\n\n${workflowMeta.closing}`,
     };
   }
 
@@ -109,17 +132,16 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     q.includes("riwayat") ||
     q.includes("perusahaan")
   ) {
-    const expList = EXPERIENCES.map(
-      (e) =>
-        `• **${e.role}** at **${e.company}** (${e.period})\n  ${e.summary}\n  _Key Result: ${e.keyAchievements[0]}_`
-    ).join("\n\n");
+    const expList = experience
+      .map((e) => `• **${e.role}** — ${e.company} (${e.dates})`)
+      .join("\n");
 
     return {
-      text: `Adam Teja brings **${PROFILE_EXPERIENCE.yearsText}** of professional experience in Product Design, UI/UX, and Design Systems:\n\n${expList}`,
+      text: `Adam brings **7+ years in creative design** (2018 – Present), with a formal focus on UI/UX and product design since 2024:\n\n${expList}`,
     };
   }
 
-  // 6. Skills, Tools & Toolkit
+  // 6. Skills & Tools
   if (
     q.includes("skill") ||
     q.includes("keahlian") ||
@@ -129,80 +151,60 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     q.includes("tool") ||
     q.includes("software") ||
     q.includes("figma") ||
-    q.includes("framer")
+    q.includes("next") ||
+    q.includes("supabase")
   ) {
-    const categories = SKILL_CATEGORIES.map(
-      (cat) => `• **${cat.category}:** ${cat.skills.map((s) => s.name).join(", ")}`
-    ).join("\n");
-
-    const tools = TOOL_STACK.map((t) => `${t.name} (${t.proficiency})`).join(", ");
+    const groups = skillGroups
+      .map((g) => `• **${g.name}:** ${g.skills.join(", ")}`)
+      .join("\n");
+    const toolSummary = toolCategories
+      .map((c) => `• **${c.category}:** ${c.tools.map((t) => t.name).join(", ")}`)
+      .join("\n");
 
     return {
-      text: `Adam Teja's core competencies and primary toolkit:\n\n**Core Capabilities:**\n${categories}\n\n**Primary Tool Stack:**\n${tools}`,
+      text: `**Skills:**\n${groups}\n\n**Tools:**\n${toolSummary}\n• **Brand & Motion:** ${brandMotionTools.join(", ")}\n• **Also explored:** ${exploredTools.join(", ")} · **Earlier tools:** ${earlierTools.join(", ")}`,
     };
   }
 
-  // 7. Certifications & Education
+  // 7. Education & Credentials
   if (
     q.includes("sertifikat") ||
     q.includes("sertifikasi") ||
     q.includes("certificate") ||
     q.includes("certification") ||
+    q.includes("credential") ||
     q.includes("pendidikan") ||
     q.includes("education") ||
-    q.includes("kuliah") ||
     q.includes("rakamin") ||
-    q.includes("dicoding")
+    q.includes("dicoding") ||
+    q.includes("digdaya") ||
+    q.includes("smk")
   ) {
-    const eduList = EDUCATION_LIST.map(
-      (e) =>
-        `• **${e.degree}** — ${e.institution} (${e.period})\n  _Focus: ${e.skillsLearned.slice(0, 3).join(", ")}_`
-    ).join("\n\n");
+    const credList = education
+      .map((c) => `• **${c.title}** — ${c.school} (${c.year})`)
+      .join("\n");
 
     return {
-      text: `Verified Education & Professional Accreditations:\n\n${eduList}`,
+      text: `**Education & Credentials:**\n${credList}`,
     };
   }
 
-  // 8. Design Philosophy & Process
-  if (
-    q.includes("filosofi") ||
-    q.includes("philosophy") ||
-    q.includes("proses") ||
-    q.includes("process") ||
-    q.includes("metode") ||
-    q.includes("metodologi") ||
-    q.includes("tahap") ||
-    q.includes("prinsip") ||
-    q.includes("lifecycle")
-  ) {
-    const principles = DESIGN_PRINCIPLES.map(
-      (p) => `• **${p.num}. ${p.title}**\n  _${p.description}_`
-    ).join("\n\n");
-
-    return {
-      text: `Adam Teja's Design Philosophy:\n_${PERSONAL_INFO.philosophy}_\n\n**Core Design Pillars:**\n${principles}`,
-    };
-  }
-
-  // 9. Key Statistics
+  // 8. LinkedIn-verified Stats
   if (
     q.includes("statistik") ||
     q.includes("stats") ||
-    q.includes("berapa lama") ||
-    q.includes("berapa proyek") ||
-    q.includes("berapa tahun") ||
+    q.includes("berapa") ||
     q.includes("numbers")
   ) {
-    const statsText = PERSONAL_INFO.stats
-      .map((s) => `• **${s.value}**: ${s.label} (${s.description})`)
+    const statsText = profile.stats
+      .map((s) => `• **${s.value}** — ${s.label} (${s.detail})`)
       .join("\n");
     return {
-      text: `Key Portfolio Metrics:\n\n${statsText}`,
+      text: `Portfolio highlights:\n\n${statsText}`,
     };
   }
 
-  // 10. Greetings & Friendly Inquiries
+  // 9. Greetings
   if (
     q === "halo" ||
     q === "hello" ||
@@ -218,12 +220,12 @@ export function getAIResponse(userPrompt: string): { text: string; whatsappButto
     q.includes("selamat")
   ) {
     return {
-      text: `Hello! 👋 I am the AI Assistant for **Adam Teja (Pradea)**'s portfolio.\n\nI can answer questions regarding:\n1. 👤 Adam's background, bio, and role\n2. 💼 Case studies (Ngelola, Shin Tech, Fintech Nexus, etc.)\n3. 🛠️ UI/UX skills, tokens, and design systems\n4. 📈 ${PROFILE_EXPERIENCE.yearsText} career trajectory and achievements\n5. 📱 Direct contact info and WhatsApp collaboration\n\nWhat would you like to know?`,
+      text: `Hi! I’m **Adam Teja AI Assistant**.\n\nAsk me about Adam’s background, skills and tools, spec-driven workflow, experience, credentials, or how to get in touch.`,
     };
   }
 
-  // 11. Strict Boundary Fallback
+  // 10. Unknown / Out-of-scope fallback
   return {
-    text: `I am specialized specifically in **Adam Teja's** portfolio. I can answer questions regarding his design background, case studies (such as Ngelola), UI/UX skills, career timeline, and contact information.\n\nPlease feel free to pick one of the suggestion chips or ask about any project!`,
+    text: `That information isn’t available in this portfolio assistant. Feel free to ask about Adam’s background, skills, workflow, experience, or credentials — or reach out directly in the Contact section.`,
   };
 }

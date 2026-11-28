@@ -1,0 +1,260 @@
+/**
+ * Copy v2, Technical SEO, Credentials, Conditional Contact, and AI Assistant v2 Verification Suite
+ */
+import assert from "node:assert";
+import fs from "node:fs";
+import path from "node:path";
+import { profile, PROFILE_EXPERIENCE } from "../data/profile.ts";
+import { proofItems, skillGroups, toolCategories } from "../data/skills.ts";
+import { experience, education, LINKEDIN_CREDENTIALS_URL } from "../data/experience.ts";
+import { principles, lifecycle, workflowMeta } from "../data/principles.ts";
+import { services } from "../data/services.ts";
+import {
+  contactOptions,
+  budgetOptions,
+  isFreelanceContactOption,
+  createWhatsAppUrl,
+  FULL_TIME_CONTACT_OPTION,
+} from "../data/contact.ts";
+import { NAV } from "../data/site.ts";
+import { getAIResponse } from "../components/ai-bot/knowledgeBase.ts";
+
+let passed = 0;
+function check(condition: boolean, message: string) {
+  assert.ok(condition, message);
+  console.log(`[PASS] ${message}`);
+  passed++;
+}
+
+const root = process.cwd();
+const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf-8");
+
+// 1. Rules: Zero "Senior", zero "two pilot partners", zero banned terms in active Copy v2 files
+const activeFiles = [
+  "src/app/layout.tsx",
+  "src/app/page.tsx",
+  "src/app/sitemap.ts",
+  "src/app/robots.ts",
+  "src/data/site.ts",
+  "src/data/profile.ts",
+  "src/data/skills.ts",
+  "src/data/experience.ts",
+  "src/data/principles.ts",
+  "src/data/services.ts",
+  "src/data/contact.ts",
+  "src/components/sections/Hero.tsx",
+  "src/components/sections/About.tsx",
+  "src/components/sections/Skills.tsx",
+  "src/components/sections/Experience.tsx",
+  "src/components/sections/Education.tsx",
+  "src/components/sections/Philosophy.tsx",
+  "src/components/sections/ArchSection.tsx",
+  "src/components/sections/Services.tsx",
+  "src/components/sections/Contact.tsx",
+  "src/components/sections/Footer.tsx",
+  "src/components/RetroAIBot.tsx",
+  "src/components/ai-bot/AIChatModal.tsx",
+  "src/components/ai-bot/knowledgeBase.ts",
+];
+
+const bannedTerms = [
+  "Senior",
+  "two pilot partners",
+  "builds Anvieo with Next.js",
+  "Token Architecture",
+  "Kinetic Micro-Interactions",
+  "Digital Product Architecture",
+  "Design Systems Engineering",
+  "Webpack",
+  "serialize",
+  "Initiate Collaboration",
+  "Enterprise System",
+  "Verified Credentials",
+  "Mastered Competencies",
+];
+
+for (const file of activeFiles) {
+  const src = read(file);
+  for (const term of bannedTerms) {
+    check(
+      !src.toLowerCase().includes(term.toLowerCase()),
+      `Rules: ${file} does not contain "${term}"`,
+    );
+  }
+  check(!src.includes('href="#"') && !src.includes('href=""'), `Links: ${file} has zero "#" or empty hrefs`);
+}
+
+// 2. Technical SEO & Metadata
+const layoutSrc = read("src/app/layout.tsx");
+check(
+  layoutSrc.includes("Adam Teja Diwangsa | Product & UI/UX Designer, Bogor"),
+  "SEO: layout.tsx has exact Copy v2 title tag",
+);
+check(
+  layoutSrc.includes(
+    "Product & UI/UX Designer from Bogor, Indonesia. Designs in Figma, builds with Next.js and Supabase. Co-founder of Anvieo. Open to remote roles.",
+  ),
+  "SEO: layout.tsx has exact Copy v2 meta description",
+);
+check(layoutSrc.includes("NEXT_PUBLIC_SITE_URL"), "SEO: layout.tsx uses NEXT_PUBLIC_SITE_URL");
+check(layoutSrc.includes('locale: "en_US"'), "SEO: layout.tsx sets og:locale en_US");
+check(
+  layoutSrc.includes('alt: "Adam Teja Diwangsa, Product & UI/UX Designer"'),
+  "SEO: layout.tsx sets og:image:alt",
+);
+check(layoutSrc.includes('"@type": "Person"'), "SEO: layout.tsx embeds Person JSON-LD");
+check(
+  layoutSrc.includes("https://www.linkedin.com/in/adamtejadiwangsa") &&
+    layoutSrc.includes("https://www.behance.net/adamtejadiwangsa"),
+  "SEO: JSON-LD and profile use updated LinkedIn and Behance URLs",
+);
+
+const sitemapSrc = read("src/app/sitemap.ts");
+const robotsSrc = read("src/app/robots.ts");
+check(
+  sitemapSrc.includes("NEXT_PUBLIC_SITE_URL") && sitemapSrc.includes('dynamic = "force-static"'),
+  "SEO: sitemap.ts uses NEXT_PUBLIC_SITE_URL and is static-export compatible",
+);
+check(
+  robotsSrc.includes("NEXT_PUBLIC_SITE_URL") && robotsSrc.includes('dynamic = "force-static"'),
+  "SEO: robots.ts uses NEXT_PUBLIC_SITE_URL and is static-export compatible",
+);
+
+// 3. Hero, Nav, Marquee, About
+check(
+  NAV.map((n) => n.label).join(",") === "Work,About,Approach,Services,Contact",
+  "Nav: matches Work · About · Approach · Services · Contact",
+);
+check(
+  profile.availabilityText === "Open to remote Product & UI/UX roles",
+  "Hero: status chip matches Copy v2",
+);
+check(
+  profile.headline === "From user research to shipped products.",
+  "Hero: H1 matches Copy v2 without name",
+);
+const heroSrc = read("src/components/sections/Hero.tsx");
+check(
+  heroSrc.includes("aria-label={profile.headline}") &&
+    heroSrc.includes('<ParticleText text="shipped" />') &&
+    heroSrc.includes("View Selected Work") &&
+    heroSrc.includes("Download CV") &&
+    heroSrc.includes("profile.resume"),
+  "Hero: single DOM H1 aria-label, ParticleText 'shipped', and 3 CTAs including Download CV",
+);
+check(proofItems.length === 12 && proofItems[0] === "Product Design" && proofItems[11] === "Spec-Driven Development", "Marquee: 12 Copy v2 items in exact order");
+check(profile.bioParagraphs.length === 3, "AboutBioScroll: 3 Copy v2 narrative paragraphs");
+check(profile.stats.length === 4 && profile.stats[0].label === "Years in creative design", "About: 4 LinkedIn-verified stats paired with creative design");
+check(fs.existsSync(path.join(root, "public/about.png")), "About: public/about.png portrait exists");
+
+// 4. Skills & Tools
+check(skillGroups.length === 4 && skillGroups[3].secondary === true, "Skills: 4 groups with secondary Graphic & Brand");
+const dailyTools = toolCategories.flatMap((c) => c.tools).filter((t) => t.daily).map((t) => t.name);
+check(
+  ["Figma", "FigJam", "Notion", "Next.js", "TypeScript / JavaScript", "Supabase", "AWS Kiro"].every((t) =>
+    dailyTools.includes(t),
+  ),
+  "Tools: Daily badge marked on Figma, FigJam, Notion, Next.js, TypeScript, Supabase, AWS Kiro",
+);
+
+// 5. Experience & Verified Credentials
+check(experience.length === 7, "Experience: 7 LinkedIn entries (2018 – Present)");
+check(PROFILE_EXPERIENCE.careerPeriod === "2018 — Present", "Experience: careerPeriod is 2018 — Present");
+check(
+  experience[0].company === "Anvieo" &&
+    experience[0].outcomes.some((o) => o.includes("GARDA AI") && o.includes("Digdaya x Bank Indonesia")),
+  "Experience: Anvieo retains GARDA AI module + Digdaya x Bank Indonesia pitch video",
+);
+
+const expectedCredIds = [
+  "432UIUX1352024-BG",
+  "432UIUX1352024",
+  "1986/PLT2260383/PRACTITIONER/2026",
+  "0486/PLT2260383/ESSENTIAL/2026",
+  "6RPN772OQX2M",
+  "GRX5W7Q12Z0M",
+  "0LZ0JR0GQX65",
+  "07Z6Q4MDMZQR",
+  "GRX5W5N8RZ0M",
+  "81P2OE9QQZOY",
+];
+const allCredIds = education.flatMap((e) => [e.credentialId, e.secondaryCredentialId]).filter(Boolean);
+for (const id of expectedCredIds) {
+  check(allCredIds.includes(id), `Credentials: verified ID ${id} present`);
+}
+const verifiedUrlsCount = education.filter((e) => Boolean(e.verifyUrl)).length;
+check(verifiedUrlsCount === 6, "Credentials: only the 6 Dicoding certificates have verifyUrl");
+check(LINKEDIN_CREDENTIALS_URL === "https://www.linkedin.com/in/adamtejadiwangsa", "Credentials: LinkedIn URL matches");
+
+// 6. Design Approach, Current Workflow (5 steps), Services, Contact, Footer
+check(principles.length === 4 && principles[0].title === "Research-led", "Approach: 4 Copy v2 pillars");
+check(
+  lifecycle.length === 5 &&
+    lifecycle.map((s) => s.title).join(",") === "Discover,Specify,Design,Build,Review & Ship",
+  "Workflow: 5 steps Discover -> Specify -> Design -> Build -> Review & Ship",
+);
+check(workflowMeta.closing === "Spec first. Agent-built. Human-reviewed.", "Workflow: Copy v2 closing line");
+check(services.length === 2 && services[1].name === "Brand & Graphic Design", "Services: 2 compact freelance services");
+
+check(contactOptions[0] === FULL_TIME_CONTACT_OPTION, "Contact: Full-time / Contract role is first");
+check(!isFreelanceContactOption(FULL_TIME_CONTACT_OPTION), "Contact: Budget hidden for Full-time / Contract role");
+check(isFreelanceContactOption("Product Design (Web App / SaaS)"), "Contact: Budget shown for freelance options");
+check(budgetOptions.length === 4 && budgetOptions[0] === "Not sure yet", "Contact: 4 clean Budget options");
+const ftUrl = decodeURIComponent(
+  createWhatsAppUrl("6285819699796", {
+    name: "Jane",
+    email: "jane@co.com",
+    service: FULL_TIME_CONTACT_OPTION,
+    budget: "",
+    brief: "Hiring for remote Product Designer.",
+  }),
+);
+check(!ftUrl.includes("Budget:"), "Contact: WhatsApp URL omits Budget when empty");
+const flUrl = decodeURIComponent(
+  createWhatsAppUrl("6285819699796", {
+    name: "Jane",
+    email: "jane@co.com",
+    service: "Product Design (Web App / SaaS)",
+    budget: "$1,000 – $3,000",
+    brief: "Need a web app MVP.",
+  }),
+);
+check(flUrl.includes("Budget: $1,000 – $3,000"), "Contact: WhatsApp URL includes Budget when provided");
+
+// 7. AI Assistant v2
+const botSrc = read("src/components/RetroAIBot.tsx");
+const modalSrc = read("src/components/ai-bot/AIChatModal.tsx");
+for (const [name, s] of [["RetroAIBot", botSrc], ["AIChatModal", modalSrc]]) {
+  check(s.includes("Adam Teja AI Assistant"), `AI Assistant: ${name} title is Adam Teja AI Assistant`);
+  check(s.includes("Portfolio guide"), `AI Assistant: ${name} subtitle is Portfolio guide`);
+  check(s.includes("Answers are based on this portfolio only."), `AI Assistant: ${name} footer matches`);
+  check(s.includes("How does he work?"), `AI Assistant: ${name} quick prompt includes "How does he work?"`);
+}
+
+const bgAns = getAIResponse("What is Adam’s background?");
+check(
+  bgAns.text.includes("creative design") &&
+    bgAns.text.includes("Anvieo") &&
+    !bgAns.text.toLowerCase().includes("senior") &&
+    !bgAns.text.includes("94.2"),
+  "AI KB: background response strictly matches Copy v2",
+);
+const workAns = getAIResponse("How does he work?");
+check(
+  workAns.text.includes("Spec-Driven Product Workflow") &&
+    workAns.text.includes("Review & Ship") &&
+    !workAns.text.includes("Maze") &&
+    !workAns.text.includes("WCAG"),
+  "AI KB: workflow response uses 5 steps without Maze/WCAG claims",
+);
+const contactAns = getAIResponse("How can I contact him?");
+check(contactAns.whatsappButton === true && contactAns.text.includes("pradea.dg@gmail.com"), "AI KB: contact response returns WhatsApp CTA and email");
+const holdAns = getAIResponse("Tell me about Ngelola and SUS 94.2%");
+check(
+  !holdAns.text.toLowerCase().includes("ngelola") &&
+    !holdAns.text.includes("94.2") &&
+    !holdAns.text.toLowerCase().includes("sus"),
+  "AI KB: refuses Ngelola/unproven metrics while Work is on hold",
+);
+
+console.log(`\n=== Copy v2 Suite: ${passed} passed ===`);

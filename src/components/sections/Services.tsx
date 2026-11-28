@@ -26,7 +26,7 @@ export default function Services() {
     >
       <div className="container">
         <p className="eyebrow" id="services-heading">
-          Services
+          Also available for freelance
         </p>
         <div className={styles.grid}>
           {services.map((service) => (

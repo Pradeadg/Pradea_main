@@ -1,22 +1,22 @@
-import { skillGroups } from "./skills";
-
 export const services = [
   {
     id: "product",
-    name: skillGroups[0].name,
-    title: "From early ideas to products ready to ship.",
-    description: skillGroups[0].description,
+    name: "Product & UI/UX Design",
+    title: "From early ideas to buildable interfaces.",
+    description:
+      "User research, wireframes, interactive Figma prototypes, and design systems shaped for clean developer handoff.",
     audience: "",
-    contactOption: "Product Design (SaaS / Web App)",
+    contactOption: "Product Design (Web App / SaaS)",
     palette: "violet",
   },
   {
     id: "brand",
-    name: skillGroups[1].name,
-    title: "Crafted for Precision & Scalable Impact.",
-    description: skillGroups[1].description,
+    name: "Brand & Graphic Design",
+    title: "Cohesive identity systems and launch visuals.",
+    description:
+      "Brand guidelines, social campaign assets, pitch decks, and packaging designed for consistent growth.",
     audience: "",
-    contactOption: "Brand Identity & Visual Strategy",
+    contactOption: "Brand Identity",
     palette: "yellow",
   },
 ] as const;

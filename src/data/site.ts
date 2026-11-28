@@ -5,6 +5,7 @@ export const FEATURES = {
 export const NAV = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
+  { id: "philosophy", label: "Approach" },
   ...(FEATURES.services ? [{ id: "services", label: "Services" }] : []),
   { id: "contact", label: "Contact" },
 ];
@@ -27,7 +28,7 @@ export const SECTION_LABELS: Record<string, string> = {
   work: "Work",
   skills: "Skills",
   experience: "Experience",
-  education: "Education",
+  education: "Credentials",
   philosophy: "Approach",
   services: "Services",
   contact: "Contact",

@@ -12,10 +12,11 @@ export interface ArchItem {
 // TODO(verify): SVG arch geometry (1440x406 circular dome arc, radius 890 centered at 720,932)
 const DESKTOP_ARCH_PATH = "M -6 408 A 890 890 0 0 1 1446 408";
 const DESKTOP_DOTS = [
-  { cx: 358, cy: 119 },
-  { cx: 596, cy: 51 },
-  { cx: 844, cy: 51 },
-  { cx: 1082, cy: 119 },
+  { cx: 330, cy: 132 },
+  { cx: 520, cy: 65 },
+  { cx: 720, cy: 42 },
+  { cx: 920, cy: 65 },
+  { cx: 1110, cy: 132 },
 ];
 
 // TODO(verify): Mobile circular progress ring geometry (360x320)
@@ -24,7 +25,11 @@ const MOBILE_CY = 160;
 const MOBILE_R = 148;
 const MOBILE_CIRCUMFERENCE = 2 * Math.PI * MOBILE_R;
 
-export default function ArchSection({ items }: { items: ArchItem[] }) {
+export default function ArchSection({
+  items,
+}: {
+  items: readonly ArchItem[];
+}) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const reduced = useReducedMotion();
@@ -48,6 +53,7 @@ export default function ArchSection({ items }: { items: ArchItem[] }) {
     const update = () => {
       frame = 0;
       const rect = wrapper.getBoundingClientRect();
+      // TODO(verify): Scroll progression mapping over 240vh desktop / 220vh mobile runway
       const totalScroll = Math.max(1, wrapper.offsetHeight - window.innerHeight);
       const scrolled = Math.min(totalScroll, Math.max(0, -rect.top));
       const p = scrolled / totalScroll;
@@ -169,7 +175,7 @@ export default function ArchSection({ items }: { items: ArchItem[] }) {
                 }
                 aria-hidden={!isActive ? true : undefined}
               >
-                <span className={styles.cardNumber}>Phase 0{i + 1}</span>
+                <span className={styles.cardNumber}>Step 0{i + 1}</span>
                 <h3 className={styles.cardTitle}>{phase.title}</h3>
                 <p className={styles.cardBody}>{phase.body}</p>
               </article>
@@ -178,7 +184,7 @@ export default function ArchSection({ items }: { items: ArchItem[] }) {
         </div>
 
         {!reduced && (
-          <div className={styles.stepNav} role="tablist" aria-label="Lifecycle phases">
+          <div className={styles.stepNav} role="tablist" aria-label="Workflow steps">
             {items.map((phase, i) => (
               <button
                 key={phase.title}

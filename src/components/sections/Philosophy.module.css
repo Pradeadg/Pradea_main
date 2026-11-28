@@ -130,6 +130,20 @@
 .lifecycle {
   padding-top: 120px;
 }
+.honestNote {
+  margin-top: 14px;
+  font-size: 14px !important;
+  color: var(--color-text-default-9) !important;
+}
+.workflowClosing {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-yellow-9);
+}
 .lifecycleGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

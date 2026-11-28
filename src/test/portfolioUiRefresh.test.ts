@@ -31,8 +31,8 @@ assert(baseCss.includes("body[data-fast-entry] .reveal"), "Req 19.2: base.css de
 const heroTsx = read("src/components/sections/Hero.tsx");
 const heroCss = read("src/components/sections/Hero.module.css");
 assert(
-  heroTsx.includes("<WordReveal text={profile.intro} />"),
-  "Req 9.4: Hero subtitle uses WordReveal animation wrapper"
+  heroTsx.includes("<WordReveal text={profile.intro} />") && heroTsx.includes("aria-label={profile.headline}"),
+  "Req 9.4: Hero subtitle uses WordReveal and H1 exposes single accessible label"
 );
 assert(
   heroCss.includes("padding: clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px);"),

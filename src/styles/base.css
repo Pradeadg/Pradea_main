@@ -326,8 +326,8 @@ body[data-fast-entry] .reveal {
 
 .wordInner {
   display: inline-block;
-  animation: wordIn 0.9s var(--ease-out-expo) both;
-  animation-delay: calc(var(--word-index, 0) * 40ms + 0.12s);
+  animation: wordIn 0.8s var(--ease-out-expo) both;
+  animation-delay: calc(min(var(--word-index, 0), 16) * 24ms + 0.1s);
 }
 
 .letterWord {
@@ -559,7 +559,7 @@ body[data-fast-entry] .reveal {
     justify-content: center;
     gap: 20px;
   }
-  .proofItem:nth-child(n + 11) {
+  .proofItem:nth-child(n + 13) {
     display: none;
   }
   .proofItem {

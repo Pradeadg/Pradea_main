@@ -9,27 +9,26 @@ export default function Hero() {
     <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
       <div className={`container ${styles.container}`}>
         <p className={styles.tag}>
-          <span>Product &amp; UI/UX Designer</span>
+          <span>{profile.eyebrowLeft}</span>
           <span aria-hidden="true" className={styles.dot}>
             ·
           </span>
-          <span>Agentic AI Workflow Orchestrator</span>
+          <span>{profile.eyebrowRight}</span>
         </p>
-        <h1 id="hero-heading" className={styles.headline}>
-          <span className={styles.line}>
-            <WordReveal text="Crafting End-to-End" />
-          </span>
-          <span className={styles.line}>
-            <WordReveal text="Digital Products with" />
-          </span>
-          <span className={styles.line}>
-            <WordReveal text="Design" />{" "}
-            <span style={{ whiteSpace: "nowrap" }}>
-              <ParticleText text="Precision" /> <WordReveal text="&" />
+        <h1
+          id="hero-heading"
+          className={styles.headline}
+          aria-label={profile.headline}
+        >
+          <span aria-hidden="true">
+            <span className={styles.line}>
+              <WordReveal text="From user research" decorative />
+            </span>{" "}
+            <span className={styles.line}>
+              <WordReveal text="to" decorative />{" "}
+              <ParticleText text="shipped" />{" "}
+              <WordReveal text="products." decorative />
             </span>
-          </span>
-          <span className={styles.line}>
-            <WordReveal text="Agentic AI." />
           </span>
         </h1>
         <div className={styles.bottom}>
@@ -38,20 +37,29 @@ export default function Hero() {
           </p>
           <div className={styles.actions}>
             <SmartBtn href="#work" size="lg">
-              Explore Work
+              View Selected Work
             </SmartBtn>
             <a className={styles.textLink} href="#contact">
               Get in Touch
             </a>
+            <a
+              className={styles.textLink}
+              href={profile.resume}
+              download="Adam_Teja_CV_2026.pdf"
+            >
+              Download CV
+            </a>
           </div>
         </div>
         <div className={styles.caption}>
-          <span>{profile.shortName} @ Pradea</span>
+          <span>{profile.name}</span>
           <span className={styles.availabilityBadge}>
             <span className={styles.availabilityDot} aria-hidden="true" />
             <span>{profile.availabilityText}</span>
           </span>
-          <span>Bogor, Indonesia · GMT+7</span>
+          <span>
+            {profile.locationShort} · {profile.timezone}
+          </span>
         </div>
       </div>
     </section>

@@ -17,25 +17,25 @@ export default function Experience() {
         </p>
         <ScrollReveal>
           <div className="sectionHeading">
-            <h2 id="experience-heading">
-              {PROFILE_EXPERIENCE.yearsLabel} of Proven Impact
-            </h2>
+            <h2 id="experience-heading">7+ years in creative design</h2>
             <p>
-              From physical print precision to scaling enterprise SaaS design
-              systems and leading product launches.
+              From print production to product design, and now building my own
+              products.
             </p>
           </div>
         </ScrollReveal>
         <div className={styles.experienceList}>
           {experience.map((job, i) => (
-            <ScrollReveal key={job.company}>
+            <ScrollReveal key={`${job.company}-${job.dates}`}>
               <article className={styles.experienceCard}>
                 <div className={styles.jobMeta}>
-                  <span className={styles.roundIcon}>
+                  <span className={styles.roundIcon} aria-hidden="true">
                     <Spark />
                   </span>
                   <p>{job.dates}</p>
-                  <span>{job.location}</span>
+                  <span>
+                    {job.employmentType} · {job.location}
+                  </span>
                 </div>
                 <div className={styles.jobBody}>
                   <h3>{job.role}</h3>
@@ -48,7 +48,7 @@ export default function Experience() {
                   </ul>
                   <details open={i === 0}>
                     <summary>
-                      Key Deliverables &amp; Outcomes
+                      Key Responsibilities &amp; Outcomes
                       <span aria-hidden="true">+</span>
                     </summary>
                     <ul className={styles.outcomes}>

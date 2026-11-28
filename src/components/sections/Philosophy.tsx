@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { principles, lifecycle } from "@/data/principles";
+import {
+  approachClosingNote,
+  lifecycle,
+  principles,
+  workflowMeta,
+} from "@/data/principles";
 import ScrollReveal from "../motion/ScrollReveal";
 import { LetterReveal } from "../motion/WordReveal";
 import { useReducedMotion } from "../motion/useReducedMotion";
@@ -70,12 +75,8 @@ export default function Philosophy() {
           style={{ "--card-count": 4 } as CSSProperties}
         >
           <div className={styles.stickyHeader}>
-            <p className="eyebrow">Design Approach &amp; Process</p>
-            <h2 id="philosophy-heading">
-              How I Solve
-              <br />
-              Complex Friction
-            </h2>
+            <p className="eyebrow">Design Approach</p>
+            <h2 id="philosophy-heading">How I design</h2>
             <div className={styles.counter} aria-hidden="true">
               <span>0</span>
               <span className={styles.counterDigit} key={active}>
@@ -83,7 +84,7 @@ export default function Philosophy() {
               </span>
               <span className={styles.countTotal}>/ 04</span>
             </div>
-            <p className={styles.headerNote}>Core Design Pillars</p>
+            <p className={styles.headerNote}>{approachClosingNote}</p>
           </div>
           <div className={styles.cards}>
             {principles.map((principle, i) => (
@@ -100,7 +101,7 @@ export default function Philosophy() {
               >
                 <div className={styles.cardInner}>
                   <div className={styles.cardTop}>
-                    <span className="eyebrow">Core Pillar</span>
+                    <span className="eyebrow">Design Principle</span>
                     <span>0{principle.id}</span>
                   </div>
                   <ScrollReveal>
@@ -125,20 +126,19 @@ export default function Philosophy() {
         </div>
         <div className={styles.lifecycle}>
           <ScrollReveal>
-            <p className="eyebrow">Operational UX Lifecycle</p>
+            <p className="eyebrow">{workflowMeta.eyebrow}</p>
             <div className="sectionHeading">
-              <h2>
-                The End-to-End
-                <br />
-                Product Design Lifecycle
-              </h2>
-              <p>
-                A repeatable framework ensuring zero ambiguity between research
-                discovery and engineering release.
-              </p>
+              <h2>{workflowMeta.title}</h2>
+              <div>
+                <p>{workflowMeta.subtitle}</p>
+                <p className={styles.honestNote}>{workflowMeta.honestNote}</p>
+              </div>
             </div>
           </ScrollReveal>
           <ArchSection items={lifecycle} />
+          <ScrollReveal>
+            <p className={styles.workflowClosing}>{workflowMeta.closing}</p>
+          </ScrollReveal>
         </div>
       </div>
     </section>

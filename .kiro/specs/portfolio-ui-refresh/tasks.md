@@ -175,23 +175,23 @@
 
 ## Group 12 — Copy v2 Content, Credentials, Technical SEO & AI Assistant Sync
 
-- [ ] 12.1 Ekstrak & verifikasi metadata 10 sertifikat prioritas dari PDF (tanpa menyalin PDF mentah ke repo)
+- [x] 12.1 Ekstrak & verifikasi metadata 10 sertifikat prioritas dari PDF (tanpa menyalin PDF mentah ke repo)
   - _Requirements: 17.4_
-- [ ] 12.2 Update Technical SEO (`layout.tsx` title, meta description, OG, JSON-LD `Person`), `sitemap.ts`, `robots.ts` dengan `NEXT_PUBLIC_SITE_URL`
+- [x] 12.2 Update Technical SEO (`layout.tsx` title, meta description, OG, JSON-LD `Person`), `sitemap.ts`, `robots.ts` dengan `NEXT_PUBLIC_SITE_URL`
   - _Requirements: 22.1, 22.2, 22.3_
-- [ ] 12.3 Update Hero, `ParticleText` (`"shipped"`), single DOM accessible text pada `WordReveal`/headline, dan 12 item Marquee Copy v2 (`Work` tetap untouched)
+- [x] 12.3 Update Hero, `ParticleText` (`"shipped"`), single DOM accessible text pada `WordReveal`/headline, dan 12 item Marquee Copy v2 (`Work` tetap untouched)
   - _Requirements: 9.1–9.4, 10.2, 10.6, 11.8_
-- [ ] 12.4 Update About (potret `public/about.png` + frame gelap, 4 stats LinkedIn, 3 paragraf `AboutBioScroll` tanpa `"two pilot partners"`)
+- [x] 12.4 Update About (potret `public/about.png` + frame gelap, 4 stats LinkedIn, 3 paragraf `AboutBioScroll` tanpa `"two pilot partners"`)
   - _Requirements: 17.2, 19.4_
-- [ ] 12.5 Update Skills (4 grup pill tanpa persentase, hapus istilah terlarang) & Primary Tool Stack (`Daily` tags, Brand & Motion compact row, explored/earlier tools)
+- [x] 12.5 Update Skills (4 grup pill tanpa persentase, hapus istilah terlarang) & Primary Tool Stack (`Daily` tags, Brand & Motion compact row, explored/earlier tools)
   - _Requirements: 17.3_
-- [ ] 12.6 Update Experience (7 posisi LinkedIn 2018–Present, tanpa `"two pilot partners"`, dengan GARDA AI + pitch video) & Credentials (ID & URL verifikasi PDF terverifikasi, tanpa `"Verified Credentials"`/`"Mastered Competencies"`)
+- [x] 12.6 Update Experience (7 posisi LinkedIn 2018–Present, tanpa `"two pilot partners"`, dengan GARDA AI + pitch video) & Credentials (ID & URL verifikasi PDF terverifikasi, tanpa `"Verified Credentials"`/`"Mastered Competencies"`)
   - _Requirements: 17.4_
-- [ ] 12.7 Update Design Approach (4 pilar Copy v2), Current Workflow (`ArchSection` 5 langkah `01–05`), Services (2 card kompak), Contact (conditional Budget untuk opsi freelance), & Footer (`Adam Teja Diwangsa.`)
+- [x] 12.7 Update Design Approach (4 pilar Copy v2), Current Workflow (`ArchSection` 5 langkah `01–05`), Services (2 card kompak), Contact (conditional Budget untuk opsi freelance), & Footer (`Adam Teja Diwangsa.`)
   - _Requirements: 14.1, 15.1–15.12, 16.1–16.5, 17.5, 19.1_
-- [ ] 12.8 Update `RetroAIBot`, `AIChatModal`, & `knowledgeBase.ts` ke `Adam Teja AI Assistant` berbasis fakta Copy v2 (nol `"Senior"`, nol metrik/persentase, nol `"two pilot partners"`, nol Ngelola/case studies)
+- [x] 12.8 Update `RetroAIBot`, `AIChatModal`, & `knowledgeBase.ts` ke `Adam Teja AI Assistant` berbasis fakta Copy v2 (nol `"Senior"`, nol metrik/persentase, nol `"two pilot partners"`, nol Ngelola/case studies)
   - _Requirements: 22.4_
-- [ ] 12.9 Update test suite, jalankan `tsc --noEmit`, `npm test`, `npm run build`, `NEXT_PUBLIC_SERVICES=false npm run build`, Chrome QA (`375/768/978/1440px`, reduced-motion), & Lighthouse
+- [x] 12.9 Update test suite, jalankan `tsc --noEmit`, `npm test`, `npm run build`, `NEXT_PUBLIC_SERVICES=false npm run build`, Chrome QA (`375/768/978/1440px`, reduced-motion), & Lighthouse
   - _Requirements: 20.1–20.7, 21.3, 22.1–22.4_
 
 ---
