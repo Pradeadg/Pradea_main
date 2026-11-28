@@ -23,12 +23,12 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 ### Keputusan yang sudah dikunci
 
 - `[DECISION]` Referensi Maria dipakai **penuh**: palet wine + 4 aksen, Plus Jakarta Sans, token spacing/radius/motion. Palet amber-gold dan font lama Adam **digantikan**.
-- `[DECISION]` Tetap **single page** (anchor), tanpa route baru.
+- `[DECISION]` Halaman utama tetap **single page** (anchor), **ditambah route case study `/work/[slug]`** (Option A, mengikuti pola case study Maria) tanpa modal pop-up pada Work card.
 - `[DECISION]` Section **Services ditambahkan** dan harus mudah dihapus.
 - `[DECISION]` Card Work **constructer.ai bukan proyek Adam** → tidak boleh tampil sebagai karya Adam.
 
 ### Di luar scope
-- Route baru, halaman case study, halaman 404/Privacy.
+- Route baru selain `/work/[slug]`, halaman 404/Privacy.
 - Awwwards ribbon (penghargaan milik Maria), Cookie banner, Lightbox, FAQ, Testimonials, Cal embed `[DEFAULT]`.
 - Menyalin teks, gambar, video, atau branding Maria.
 
@@ -138,7 +138,7 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 **User Story:** Sebagai pengunjung, saya ingin kesan pertama yang kuat.
 
 #### Acceptance Criteria
-1. THE hero SHALL `min-height: 100dvh`, padding `clamp(88px,21vw,300px) 0 clamp(64px,10vw,120px)`, `align-items: center`, container berpadding `26px` kiri-kanan.
+1. THE hero SHALL `min-height: 100dvh`, padding `clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px)`, `align-items: center`, container berpadding `26px` kiri-kanan agar availability badge, eyebrow, headline 4 baris, dan subtitle tampil utuh above-the-fold di `1366x768` dan `1440x900` tanpa terpotong `[DECISION]`.
 2. THE eyebrow SHALL berisi dua bagian: bagian 1 berwarna `violet-9`, bagian 2 `yellow-9`, dipisah "·", jarak bawah `36px`, animasi `fadeUp` (`14px`, `.5s`, delay `.15s`). Teks = eyebrow milik Adam `[OWN]`.
 3. THE headline SHALL `clamp(52px,6.8vw,88px)`, weight 500, line-height `.9`, tracking `-.05em`, warna `text-12`, jarak bawah `40px`; muncul **per kata** (`wordClip` overflow hidden + `wordInner` naik) `[REF-HTML]`.
 4. THE sub SHALL 24px, line-height `1.65`, `max-width 44ch`, weight 400, reveal per kata.
@@ -182,7 +182,7 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 7. THE suffix outcome SHALL `inline-block`, tinggi `1.4em`, `overflow hidden`; teks di `slot` SHALL `translateY(100%) → 0` saat link di-hover (`.3s`, `cubic-bezier(.76,0,.24,1)`), diimplementasi dengan `:has()` atau state.
 8. THE warna suffix SHALL bergilir per urutan card: 1 `yellow-9`, 2 `violet-9`, 3 `green-9`, 4 `blue-9`.
 9. WHEN `≤768px` THEN judul `clamp(16px,4.5vw,24px)`, suffix SHALL inline statis tanpa transisi, padding body `24px 0`, tag ke-4+ disembunyikan `[REF-CSS]`.
-10. THE tujuan "View case study" `[OPEN]`; `[DEFAULT]` non-link dan pill kursor tidak muncul.
+10. `[DECISION]` (Option A) SETIAP card Work terverifikasi SHALL memiliki `caseStudyHref: "/work/<slug>"`, dirender sebagai link `<a>` ke route `/work/[slug]` (tanpa pop-up `ProjectModal` di `#work`), dan route `/work/[slug]` SHALL menampilkan studi kasus berbasis pola CSS/layout Maria dengan data proyek Adam (`work.ts`), HTML mockup preview, overview/problem/solution/deliverables/metrics/features, serta tautan kembali ke `/#work` (dengan `generateStaticParams`).
 11. THE `aria-label` link SHALL `View case study: {judul}`.
 
 ### Requirement 13 — WorkCursor  `P1`  `[REF-CSS]`
@@ -192,7 +192,7 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 2. THE pill SHALL `opacity 0 → 1` (`.15s`) saat pointer di area media; posisi mengikuti pointer `[REF-INFER]`.
 3. THE `data-palette` SHALL: yellow (`bg yellow-9`, teks `yellow-4`), violet (`violet-10`/`violet-6`), green (`green-10`/`green-6`), blue (`blue-10`/`blue-6`), mengikuti warna card aktif.
 4. WHEN `(hover: none)` THEN pill SHALL `display: none`.
-5. THE teks pill "View case study" SHALL mengikuti kebijakan Requirement 12.10.
+5. THE teks pill "View case study" SHALL aktif pada seluruh card Work terverifikasi yang mengarah ke `/work/[slug]` `[DECISION]`.
 
 ### Requirement 14 — PrinciplesStack (Philosophy)  `P0`  `[REF-HTML]` `[VERIFY]`
 
@@ -258,7 +258,7 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 1. **Lifecycle (Tier B)** memakai pola `ArchSection`: section sticky, SVG lengkung 1440×406 dengan titik yang menyala, 4 card bergantian (`cardNumber` 12px `.14em`, judul 18px, isi 16px); geometri SVG `[VERIFY]`.
 2. **LoadingScreen**: overlay `z 100000`, bg `surface-2`, nama 20px semibold `.06em` di tengah.
 3. **Grain**: pakai `noise-overlay` lama; warna acuan Maria `--color-canvas-grain-rgb: 150,125,105` `[DEFAULT]`.
-4. **AboutBioScroll**: bio scroll-driven 400vh (mobile 600vh) dengan reveal kata `[VERIFY]`.
+4. **AboutBioScroll**: bio scroll-driven `400vh` (mobile `600vh`) dengan jarak transisi atas yang diperkecil dari split `About` (sementara section Home normal tetap memakai Req 4.1 `210px 0 105px`). `.bioParagraph` memakai `max-width: 75%; margin: 0; text-align: left;` di desktop (`100%` di `≤768px`) sejajar tepi kiri `.container`. `.bioInner` bertranslasi vertikal (`translateY`) proporsional terhadap scroll bersama highlight kata per kata dari `--color-wine-2` (`#1c1c1c`, idle) menuju `--color-text-default-12` (`#dedede`, aktif); di `prefers-reduced-motion` seluruh kata langsung `--color-text-default-12` tanpa translasi, dengan teks bersih `.sr-only`. Catat trade-off audit kontras statis bila span idle `--color-wine-2` terdeteksi tool otomatis.
 
 ### Requirement 20 — Responsif, a11y, performa  `P0`  `[REF-CSS]`
 
@@ -287,7 +287,7 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 | O1 | Kepemilikan 3 card Work lain | Disembunyikan (`verified:false`) |
 | O2 | Angka pengalaman kanonik | Field tunggal, nilai diisi Adam |
 | O3 | Kata ParticleText | "Precision" |
-| O4 | Tujuan "View case study" | Non-link |
+| O4 | Tujuan "View case study" | `[DECISION]` Option A: `/work/[slug]` route + WorkCursor aktif |
 | O5 | Baris audiens service card | Tidak dirender |
 | O6 | Library motion terpasang | `motion` `[VERIFY]` |
 | O7 | `tailwind.config` / `globals.css` / struktur folder Adam | Token baru ditulis sebagai `styles/tokens.css` |

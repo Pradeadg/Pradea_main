@@ -51,19 +51,22 @@ src/
     tokens.css            # :root token Maria (bagian 5)
     base.css              # reset, selection, focus, skip-link, sr-only, container, eyebrow, btn, tag
   app/
-    layout.tsx            # font, LenisProvider, scroll-layer
+    layout.tsx            # font, LenisProvider, LoadingScreen, scroll-layer
     page.tsx
+    work/[slug]/page.tsx  # route case study statis (generateStaticParams)
   components/
     motion/  ScrollReveal.tsx  WordReveal.tsx  LetterReveal.tsx  LenisProvider.tsx
              useReducedMotion.ts  useScrollSpy.ts  useScrolled.ts  usePointerGlow.ts
-    ui/      SmartBtn.tsx  Marquee.tsx  TiltCard.tsx
+    ui/      SmartBtn.tsx  Marquee.tsx  TiltCard.tsx  LoadingScreen.tsx
     nav/     Nav.tsx  Nav.module.css
     sections/
       Hero.tsx  Hero.module.css  ParticleText.tsx
       Work.tsx  WorkCard.tsx  WorkCursor.tsx  Work.module.css
-      Philosophy.tsx  PrinciplesStack.tsx
+      WorkDetail.tsx  WorkDetail.module.css
+      Philosophy.tsx  PrinciplesStack.tsx  ArchSection.tsx  ArchSection.module.css
       Services.tsx  ServiceCard.tsx  Services.module.css     # removable
-      About.tsx  Skills.tsx  Experience.tsx  Education.tsx  Contact.tsx
+      About.tsx  AboutBioScroll.tsx  AboutBioScroll.module.css
+      Skills.tsx  Experience.tsx  Education.tsx  Contact.tsx
       Footer.tsx  Footer.module.css
   data/    site.ts  profile.ts  work.ts  principles.ts  services.ts  skills.ts
 ```
@@ -196,7 +199,7 @@ Struktur `root > content + blob`. Pointer enter: hitung titik masuk relatif root
 - `html[data-hero-exit]` menyembunyikan nav dan `.scroll-layer` `[REF-CSS]`; dipakai hanya jika curtain/loader dibuat (P2).
 
 ### 6.5 Hero `[REF-CSS]` `[REF-HTML]`
-- Struktur: `section.hero > .container > ScrollReveal > p.heroTag(eyebrow: span.heroTagPartner + "·" + span.heroTagConsulting) ; h1.heroHed > baris(span display:block) > kata(wordClip>wordInner) ; p.heroSub > kata`.
+- Struktur: `section.hero > .container > ScrollReveal > p.heroTag(eyebrow: span.heroTagPartner + "·" + span.heroTagConsulting) ; h1.heroHed > baris(span display:block) > kata(wordClip>wordInner) ; p.heroSub > kata`. Padding desktop `clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px)` agar badge, eyebrow, headline, dan subtitle tampil utuh above-the-fold di `1366x768` dan `1440x900`.
 - `AnimatedText` (`wordClip`: `inline-block; overflow:hidden; vertical-align:bottom; margin-bottom:-.14em; padding-bottom:.14em`; `wordInner: inline-block`). `WordReveal` memecah string per kata; `wordInner` `translateY(100%) → none`, stagger ±40ms `[DEFAULT]`.
 - Satu kata di baris 1 diganti `ParticleText`.
 - Mapping eyebrow Adam: bagian 1 "PRODUCT & UI/UX DESIGNER" (violet-9) · bagian 2 "AGENTIC AI WORKFLOW ORCHESTRATOR" (yellow-9) `[OWN]` `[DEFAULT]`.
@@ -239,8 +242,10 @@ Sampling piksel teks (offscreen canvas) → partikel (≤ ~2000 `[DEFAULT]`); po
 - Tata letak: `servicesGrid` (`gap 32`, `repeat(auto-fit, minmax(min(390px,100%),1fr))`); `serviceRow` (kolom, gap 16, padding-bottom 40, z 1); `serviceCardRight` (kolom, gap 24, z 1); `serviceReadMore` (`padding-top:112px; margin-top:auto`).
 - Data: lihat bagian 7; konten dari section Skills Adam.
 
-### 6.9 Work `[REF-CSS]` `[OWN]`
-- Struktur: `workGrid` (kolom, gap 64) > `ScrollReveal slow` > `workCard` > `a.workImgLink aria-label` > `div.workImg` (media) ; `workBody` > `workTags` + `h3.workTitle` (`judul` + `span.workTitleSuffix > span.workTitleSlot`).
+### 6.9 Work & Case Study Route (`/work/[slug]`) `[DECISION]` `[REF-CSS]` `[OWN]`
+- Struktur: `workGrid` (kolom, gap 64) > `ScrollReveal slow` > `workCard` > `a.workImgLink aria-label href={item.caseStudyHref}` > `div.workImg` (media) ; `workBody` > `workTags` + `h3.workTitle` (`judul` + `span.workTitleSuffix > span.workTitleSlot`).
+- Semua item terverifikasi di `work.ts` memiliki `caseStudyHref: "/work/" + slug`, tanpa pop-up `ProjectModal` di `#work`.
+- Halaman `/work/[slug]` (`WorkDetail.tsx` + `WorkDetail.module.css`, mengikuti pola case study Maria `page-module` CSS: `.heroGrid` 2 kolom, `.coverImg` 16/9, `.articleLayout` sticky sidebar + section, `.outcomesStack` 3 kolom, `.projectNav` prev/next & tautan kembali ke `/#work`), memakai data Adam di `work.ts` dengan `generateStaticParams`.
 - Suffix reveal: `.workCard:has(.workImgLink:hover) .workTitleSlot { transform: translateY(0) }`; fallback state React untuk browser tanpa `:has()` `[DEFAULT]`.
 - Warna slot: `nth-child(4n+1) yellow-9`, `4n+2 violet-9`, `4n+3 green-9`, `4n blue-9`.
 - Media: `video` (mobile/desktop) atau `img` (`object-fit: cover`, absolute fill) atau mockup HTML Adam dibungkus `workImg` (rasio 16/9).
@@ -258,7 +263,7 @@ Sampling piksel teks (offscreen canvas) → partikel (≤ ~2000 `[DEFAULT]`); po
 ### 6.12 Migrasi section lama `[REF-CSS]` `[DEFAULT]`
 | Section | Pola Maria | Nilai kunci |
 |---|---|---|
-| About | `introSplit` + `photoStack` | foto 280px; `4/5`; hover `rotate(4deg) scale(1.03)`, belakang `-5deg/-10deg` |
+| About | `introSplit` + `photoStack` + `AboutBioScroll` | foto 280px (`4/5`, hover desktop); `AboutBioScroll` `max-width: 75%; margin: 0; text-align: left;`, gap atas rapat dari split About, `.bioInner` bertranslasi vertikal proporsional + reveal `--color-wine-2` (`#1c1c1c`) → `--color-text-default-12` (`#dedede`) |
 | Skills | `skillPill` | `radius-full`, bg `surface-2`, teks `font-lg` medium; warna `yellow/blue/green/violet-9`; statis `flex-wrap gap 12` |
 | Experience / Education | `approachCard` | `surface-2`, `radius-md`, padding 40, gap 80; ikon bulat 32 `surface-3`; judul 16; isi lh `1.78` |
 | Contact | `grid 1fr 1fr gap 80` | body 18px lh `1.65`; 1 kolom `≤768px` |
@@ -306,7 +311,7 @@ export interface ServiceItem {
 | Hero eyebrow | .5s (+.15s) | out-expo |
 
 ## 9. Aksesibilitas
-Skip link ke `#main-content`; `aria-current` pada link aktif; `aria-hidden` pada dekorasi (blob, pill, marquee track); `inert` + `aria-hidden` pada menu mobile tertutup; focus ring `text-12`. Kontras: Maria punya 11 isu kontras (CSS Overview), antara lain teks `wine` pudar di atas `wine-1`; periksa ulang teks `text-default-8/9` dan `surface-9` sebelum dipakai.
+Skip link ke `#main-content`; `aria-current` pada link aktif; `aria-hidden` pada dekorasi (blob, pill, marquee track, animasi split kata); `inert` + `aria-hidden` pada menu mobile tertutup; focus ring `text-12`. Untuk `AboutBioScroll`, span visual idle menggunakan `--color-wine-2` (`#1c1c1c`) agar identik dengan pola reveal Maria (disertai `<div class="sr-only">` berisi paragraf penuh serta `#dedede` langsung pada `prefers-reduced-motion`; dicatat sebagai trade-off apabila Lighthouse/Axe mengevaluasi span idle secara statis). Untuk token lain (`text-default-8/9`, `surface-9`, yellow card label) tetap dicek terhadap rasio WCAG AA.
 
 ## 10. Performa
 `will-change` hanya pada elemen yang beranimasi; animasi hanya `transform/opacity` (kecuali nav); canvas dijeda offscreen; split per huruf hanya untuk judul pendek; `backdrop-filter` hanya di nav.
