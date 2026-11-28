@@ -1,0 +1,29 @@
+.overlay {
+  z-index: var(--z-loading);
+  background-color: var(--color-surface-2);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: fixed;
+  inset: 0;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-default-10);
+  letter-spacing: var(--tracking-wider);
+}
+
+@media (max-width: 768px) {
+  .name {
+    font-size: var(--text-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none !important;
+  }
+}

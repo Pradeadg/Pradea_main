@@ -1,0 +1,92 @@
+/* Reference pattern: AboutBioScroll (Maria design system, P2 Req 19.4) */
+.bioScroll {
+  height: 400vh;
+  position: relative;
+  margin-top: var(--space-16);
+}
+
+:global([data-bio-exiting]) .bioScroll {
+  visibility: hidden;
+}
+
+.bioSticky {
+  -webkit-user-select: none;
+  user-select: none;
+  height: 100vh;
+  padding-top: 96px;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.bioInner {
+  will-change: transform;
+  width: 100%;
+}
+
+.bioGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.bioParagraph {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-tight);
+  text-align: left;
+  max-width: 75%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.bioWord {
+  /* Unlit words use wine-8 (#707070 -> 3.67:1) so large text stays >= 3:1 AA at all scroll positions */
+  color: var(--color-wine-8);
+  display: inline-block;
+  transition: color 0.16s ease-out;
+}
+
+.bioWordLit {
+  color: var(--color-wine-12);
+}
+
+@media (max-width: 768px) {
+  .bioScroll {
+    height: 600vh;
+    margin-top: var(--space-10);
+  }
+  .bioSticky {
+    height: 100dvh;
+    padding-top: 0;
+    padding-bottom: 96px;
+  }
+  .bioParagraph {
+    font-size: var(--text-3xl);
+    text-align: left;
+    max-width: 100%;
+    letter-spacing: var(--tracking-snug);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bioScroll {
+    height: auto;
+    padding: var(--space-12) 0;
+  }
+  .bioSticky {
+    height: auto;
+    position: static;
+    overflow: visible;
+  }
+  .bioInner {
+    transform: none !important;
+  }
+  .bioWord {
+    color: var(--color-wine-12) !important;
+  }
+}

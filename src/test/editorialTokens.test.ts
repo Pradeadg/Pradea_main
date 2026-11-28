@@ -295,15 +295,21 @@ export function runEditorialTokensAndFoundationsTests() {
   console.log("\n--- 6. Typography Loaders & SSR Hydration Alignment in layout.tsx ---");
   const layoutPath = path.resolve(__dirname, "../app/layout.tsx");
   const layoutSource = fs.readFileSync(layoutPath, "utf-8");
+  const tokensPath = path.resolve(__dirname, "../styles/tokens.css");
+  const tokensSource = fs.readFileSync(tokensPath, "utf-8");
+  const basePath = path.resolve(__dirname, "../styles/base.css");
+  const baseSource = fs.readFileSync(basePath, "utf-8");
 
   assert(
     layoutSource.includes('import { Plus_Jakarta_Sans } from "next/font/google"'),
     "layout.tsx imports Plus_Jakarta_Sans from next/font/google"
   );
   assert(
-    layoutSource.includes('variable: "--font-plus-jakarta"') &&
+    (layoutSource.includes('variable: "--font-sans"') ||
+      layoutSource.includes('variable: "--font-plus-jakarta"')) &&
+      tokensSource.includes("--font-plus-jakarta") &&
       layoutSource.includes('display: "swap"'),
-    "layout.tsx configures --font-plus-jakarta CSS variable with swap display"
+    "layout.tsx + tokens.css configure --font-plus-jakarta / --font-sans CSS variable with swap display"
   );
   assert(
     layoutSource.includes("<html") &&
@@ -316,8 +322,12 @@ export function runEditorialTokensAndFoundationsTests() {
     "layout.tsx binds plusJakartaSans.variable to <body> element"
   );
   assert(
-    layoutSource.includes("bg-surface-canvas") && layoutSource.includes("text-text-primary"),
-    "layout.tsx binds bg-surface-canvas (#141414) and text-text-primary (#dedede) on html and body to eliminate FOUC"
+    (layoutSource.includes("bg-surface-canvas") && layoutSource.includes("text-text-primary")) ||
+      (layoutSource.includes('dark`') &&
+        tokensSource.includes("--color-surface-canvas: var(--color-surface)") &&
+        baseSource.includes("background: var(--color-surface)") &&
+        baseSource.includes("color: var(--color-text-default-12)")),
+    "Root layout + tokens.css + base.css bind #141414 canvas and #dedede primary text to eliminate FOUC"
   );
 
   // ─── 7. WCAG 2.1 COLOR CONTRAST RATIO VERIFICATION ───

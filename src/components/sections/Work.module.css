@@ -236,7 +236,9 @@
     transform: translateY(-4px) scale(1.015);
   }
   .mediaLink:hover img,
-  .mediaLink:hover video,
+  .mediaLink:hover video {
+    transform: scale(1.08);
+  }
   .mediaLink:hover .mockup {
     transform: scale(1.03);
   }

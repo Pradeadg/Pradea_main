@@ -23,15 +23,19 @@ export default function Hero() {
             <WordReveal text="Digital Products with" />
           </span>
           <span className={styles.line}>
-            <WordReveal text="Design" /> <ParticleText text="Precision" />{" "}
-            <WordReveal text="&" />
+            <WordReveal text="Design" />{" "}
+            <span style={{ whiteSpace: "nowrap" }}>
+              <ParticleText text="Precision" /> <WordReveal text="&" />
+            </span>
           </span>
           <span className={styles.line}>
             <WordReveal text="Agentic AI." />
           </span>
         </h1>
         <div className={styles.bottom}>
-          <p className={styles.sub}>{profile.intro}</p>
+          <p className={styles.sub}>
+            <WordReveal text={profile.intro} />
+          </p>
           <div className={styles.actions}>
             <SmartBtn href="#work" size="lg">
               Explore Work

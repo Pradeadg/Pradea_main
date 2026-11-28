@@ -2,6 +2,7 @@ import { profile } from "@/data/profile";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
 import { Spark } from "../ui/Icons";
+import AboutBioScroll from "./AboutBioScroll";
 import styles from "./Sections.module.css";
 
 export default function About() {
@@ -17,10 +18,6 @@ export default function About() {
             <blockquote className={styles.quote}>
               {profile.philosophy}
             </blockquote>
-            <p className={styles.bio}>{profile.bio}</p>
-            <p className={styles.bio} style={{ marginTop: "20px" }}>
-              {profile.aiCraftBio}
-            </p>
             <div className={styles.aboutActions}>
               <SmartBtn href="#contact" variant="soft">
                 Let’s Connect
@@ -71,6 +68,7 @@ export default function About() {
             </p>
           </ScrollReveal>
         </div>
+        <AboutBioScroll paragraphs={[profile.bio, profile.aiCraftBio]} />
         <ScrollReveal>
           <div className={styles.stats}>
             {profile.stats.map((stat) => (

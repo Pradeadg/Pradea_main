@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { PROFILE_EXPERIENCE } from "@/data/profile";
+import { profile, PROFILE_EXPERIENCE } from "@/data/profile";
 import LenisProvider from "@/components/motion/LenisProvider";
+import LoadingScreen from "@/components/ui/LoadingScreen";
 import "lenis/dist/lenis.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
@@ -71,6 +72,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${plusJakartaSans.variable} dark`}>
       <body className={plusJakartaSans.variable}>
+        <LoadingScreen name={profile.shortName} />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

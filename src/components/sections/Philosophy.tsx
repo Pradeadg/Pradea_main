@@ -5,6 +5,7 @@ import { principles, lifecycle } from "@/data/principles";
 import ScrollReveal from "../motion/ScrollReveal";
 import { LetterReveal } from "../motion/WordReveal";
 import { useReducedMotion } from "../motion/useReducedMotion";
+import ArchSection from "./ArchSection";
 import styles from "./Philosophy.module.css";
 
 export default function Philosophy() {
@@ -137,17 +138,7 @@ export default function Philosophy() {
               </p>
             </div>
           </ScrollReveal>
-          <div className={styles.lifecycleGrid}>
-            {lifecycle.map((phase, i) => (
-              <ScrollReveal key={phase.title} delay={i}>
-                <article>
-                  <span className={styles.phase}>Phase 0{i + 1}</span>
-                  <h3>{phase.title}</h3>
-                  <p>{phase.body}</p>
-                </article>
-              </ScrollReveal>
-            ))}
-          </div>
+          <ArchSection items={lifecycle} />
         </div>
       </div>
     </section>

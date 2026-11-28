@@ -1,0 +1,69 @@
+/**
+ * Portfolio UI Refresh Audit Verification Suite
+ * Validates Req 4, Req 9.4, Req 19.1-19.4, Req 21 Services feature gate.
+ */
+import fs from "node:fs";
+import path from "node:path";
+
+let passed = 0;
+let failed = 0;
+
+function assert(condition: boolean, message: string) {
+  if (condition) {
+    console.log(`[PASS] ${message}`);
+    passed++;
+  } else {
+    console.error(`[FAIL] ${message}`);
+    failed++;
+  }
+}
+
+const root = process.cwd();
+const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf-8");
+
+const baseCss = read("src/styles/base.css");
+assert(baseCss.includes("padding: 210px 0 105px;"), "Req 4.1: .section uses 210px top / 105px bottom on desktop");
+assert(baseCss.includes("padding: 80px 0;"), "Req 4.1: .section uses 80px vertical padding on mobile");
+assert(baseCss.includes("html[data-hero-exit]"), "Req 19.2: base.css defines html[data-hero-exit] state");
+assert(baseCss.includes("body[data-fast-entry] .reveal"), "Req 19.2: base.css defines body[data-fast-entry] reveal");
+
+const heroTsx = read("src/components/sections/Hero.tsx");
+assert(
+  heroTsx.includes("<WordReveal text={profile.intro} />"),
+  "Req 9.4: Hero subtitle uses WordReveal animation wrapper"
+);
+
+const globalsCss = read("src/app/globals.css");
+assert(
+  globalsCss.includes("--color-canvas-grain-rgb"),
+  "Req 19.3: .noise-overlay uses warm --color-canvas-grain-rgb tint"
+);
+
+const archTsx = read("src/components/sections/ArchSection.tsx");
+const archCss = read("src/components/sections/ArchSection.module.css");
+const philosophyTsx = read("src/components/sections/Philosophy.tsx");
+assert(archCss.includes("width: 1440px;") && archCss.includes("height: 406px;"), "Req 19.1: ArchSection uses 1440x406 SVG frame");
+assert(archTsx.includes("TODO(verify)"), "Req 19.1: ArchSection marks SVG geometry with TODO(verify)");
+assert(philosophyTsx.includes("<ArchSection items={lifecycle} />"), "Req 19.1: Philosophy Tier B renders ArchSection");
+
+const loadingTsx = read("src/components/ui/LoadingScreen.tsx");
+const loadingCss = read("src/components/ui/LoadingScreen.module.css");
+const layoutTsx = read("src/app/layout.tsx");
+assert(loadingCss.includes("z-index: var(--z-loading);"), "Req 19.2: LoadingScreen uses --z-loading (100000)");
+assert(loadingTsx.includes("useReducedMotion") && loadingTsx.includes("data-fast-entry"), "Req 19.2: LoadingScreen respects reduced-motion and sets data-fast-entry");
+assert(layoutTsx.includes("<LoadingScreen"), "Req 19.2: LoadingScreen mounted in layout.tsx");
+
+const bioTsx = read("src/components/sections/AboutBioScroll.tsx");
+const bioCss = read("src/components/sections/AboutBioScroll.module.css");
+const aboutTsx = read("src/components/sections/About.tsx");
+assert(bioCss.includes("height: 400vh;") && bioCss.includes("height: 600vh;"), "Req 19.4: AboutBioScroll uses 400vh desktop / 600vh mobile");
+assert(bioTsx.includes("TODO(verify)") && bioTsx.includes("useReducedMotion"), "Req 19.4: AboutBioScroll marks scroll math and respects reduced-motion");
+assert(aboutTsx.includes("<AboutBioScroll"), "Req 19.4: About renders AboutBioScroll");
+
+const siteTs = read("src/data/site.ts");
+const pageTsx = read("src/app/page.tsx");
+assert(siteTs.includes('NEXT_PUBLIC_SERVICES !== "false"'), "Req 21: FEATURES.services respects NEXT_PUBLIC_SERVICES=false");
+assert(pageTsx.includes("{FEATURES.services && <Services />}"), "Req 21: Home page gates Services behind FEATURES.services");
+
+console.log(`\n=== Portfolio UI Refresh Suite: ${passed} passed, ${failed} failed ===`);
+if (failed > 0) process.exit(1);

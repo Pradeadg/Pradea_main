@@ -33,7 +33,7 @@
 .yellow {
   background: var(--color-yellow-9);
   color: var(--color-yellow-1);
-  --card-label: var(--color-yellow-4);
+  --card-label: var(--color-yellow-3);
   --service-btn: var(--color-yellow-6);
   --service-btn-text: var(--color-yellow-2);
   --service-blob: var(--color-yellow-7);

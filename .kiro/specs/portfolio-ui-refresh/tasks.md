@@ -34,7 +34,7 @@
 - [x] 1.4 Tambah alias token lama (design.md 5.1) + petakan token ke theme Tailwind
   - Cek versi Tailwind dan `globals.css` dulu `[OPEN]` O7
   - _Requirements: 2.4, 2.5, 2.6_
-- [ ] 1.5 Bungkus `<main>` dengan `.scroll-layer`; set irama section (210/105, 80 mobile) dan margin label 80px
+- [x] 1.5 Bungkus `<main>` dengan `.scroll-layer`; set irama section (210/105, 80 mobile) dan margin label 80px
   - _Requirements: 4.1, 4.2, 4.3_
 - [x] 1.6 Visual regression cepat: pastikan section lama tetap terbaca setelah alias
   - _Requirements: 2.4_
@@ -66,7 +66,7 @@
 
 ## Group 4 — Hero & marquee (P0)
 
-- [ ] 4.1 `WordReveal` + `Hero.module.css`: eyebrow dua warna, headline `clamp(52px,6.8vw,88px)`, sub 24px, `100dvh`, versi mobile
+- [x] 4.1 `WordReveal` + `Hero.module.css`: eyebrow dua warna, headline `clamp(52px,6.8vw,88px)`, sub 24px, `100dvh`, versi mobile
   - Teks tetap milik Adam
   - _Requirements: 9.1–9.7_
 - [x] 4.2 `Marquee`: track ×2, ticker 55s, mask, pause saat hover, `aria-hidden` + `sr-only`, reduced-motion
@@ -80,7 +80,7 @@
   - _Requirements: 12.1_
 - [x] 5.2 `WorkCard`: media 16/9 (mockup/img/video, varian ≤480px), tags, judul + suffix slot
   - _Requirements: 12.2, 12.3, 12.5, 12.6, 12.7, 12.11_
-- [ ] 5.3 Hover: link `translateY(-4px) scale(1.015)`, media `scale(1.08)`, suffix naik; warna suffix 4n+1…4n
+- [x] 5.3 Hover: link `translateY(-4px) scale(1.015)`, media `scale(1.08)`, suffix naik; warna suffix 4n+1…4n
   - _Requirements: 12.4, 12.8_
 - [x] 5.4 Versi mobile: suffix inline statis, tag ≤3, judul `clamp(16px,4.5vw,24px)`
   - _Requirements: 12.9_
@@ -112,7 +112,7 @@
   - _Requirements: 15.1–15.6_
 - [x] 7.3 Tombol "Learn more" per palet (`SmartBtn sm`)
   - _Requirements: 15.6_
-- [ ] 7.4 Border glow `::before` + `usePointerGlow`; mobile conic `glimmer` 12s (card 2 delay −6s)
+- [x] 7.4 Border glow `::before` + `usePointerGlow`; mobile conic `glimmer` 12s (card 2 delay −6s)
   - _Requirements: 15.7, 15.8_
 - [ ] 7.5 `TiltCard` (perspective 900px) desktop (P1)
   - _Requirements: 15.9_
@@ -145,30 +145,30 @@
 
 ## Group 10 — Opsional (P2)
 
-- [ ] 10.1 Lifecycle Tier B dengan pola `ArchSection` (geometri SVG `[VERIFY]`)
+- [x] 10.1 Lifecycle Tier B dengan pola `ArchSection` (geometri SVG `[VERIFY]`)
   - _Requirements: 19.1_
-- [ ] 10.2 `LoadingScreen` intro + `data-hero-exit`/`data-fast-entry`
+- [x] 10.2 `LoadingScreen` intro + `data-hero-exit`/`data-fast-entry`
   - _Requirements: 19.2_
-- [ ] 10.3 Tint grain `noise-overlay` ke `150,125,105`
+- [x] 10.3 Tint grain `noise-overlay` ke `150,125,105`
   - _Requirements: 19.3_
-- [ ] 10.4 Skills versi physics drag (JS `[VERIFY]`)
+- [ ] 10.4 Skills versi physics drag (JS `[VERIFY]`) — ON HOLD per decision
   - _Requirements: 17.3_
-- [ ] 10.5 `AboutBioScroll`
+- [x] 10.5 `AboutBioScroll`
   - _Requirements: 19.4_
 
 ## Group 11 — QA & Definition of Done
 
-- [ ] 11.1 Uji 375 / 768 / 978 / 1440px dan query `hover:none` / `pointer:coarse`
+- [x] 11.1 Uji 375 / 768 / 978 / 1440px dan query `hover:none` / `pointer:coarse`
   - _Requirements: 20.1, 20.2_
-- [ ] 11.2 Reduced-motion: Lenis, marquee, particle, glimmer, reveal, stack
+- [x] 11.2 Reduced-motion: Lenis, marquee, particle, glimmer, reveal, stack
   - _Requirements: 20.3_
-- [ ] 11.3 Keyboard-only + screen reader dasar (nav, menu, marquee, ParticleText)
+- [x] 11.3 Keyboard-only + screen reader dasar (nav, menu, marquee, ParticleText)
   - _Requirements: 20.4_
-- [ ] 11.4 Audit kontras teks `text-default-8/9`, `surface-9`
+- [x] 11.4 Audit kontras teks `text-default-8/9`, `surface-9`
   - _Requirements: 20.7_
-- [ ] 11.5 Lighthouse Accessibility ≥ 95, CLS ≈ 0
+- [x] 11.5 Lighthouse Accessibility ≥ 95, CLS ≈ 0
   - _Requirements: 20.6_
-- [ ] 11.6 Tes hapus Services: `FEATURES.services=false`, build lolos, tanpa anchor mati
+- [x] 11.6 Tes hapus Services: `FEATURES.services=false`, build lolos, tanpa anchor mati
   - _Requirements: 21.2, 21.3_
 - [x] 11.7 Cek akhir konten: tidak ada teks sisa tool, tidak ada `verified:false` di production, tidak ada teks/gambar Maria yang kebawa
   - _Requirements: 1.2, 1.4_

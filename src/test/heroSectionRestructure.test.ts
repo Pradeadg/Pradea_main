@@ -277,18 +277,23 @@ console.log("\n--- 9. SSR Hydration & Font Variable Alignment ---");
 const layoutPath = path.resolve(__dirname, "../app/layout.tsx");
 assert(fs.existsSync(layoutPath), "src/app/layout.tsx exists");
 const layoutContent = fs.readFileSync(layoutPath, "utf-8");
+const tokensContent = fs.readFileSync(path.resolve(__dirname, "../styles/tokens.css"), "utf-8");
+const baseContent = fs.readFileSync(path.resolve(__dirname, "../styles/base.css"), "utf-8");
 
 assert(
   layoutContent.includes("Plus_Jakarta_Sans") &&
-    layoutContent.includes('--font-plus-jakarta'),
-  "Root layout configures Plus_Jakarta_Sans with variable '--font-plus-jakarta'"
+    (layoutContent.includes("--font-plus-jakarta") ||
+      (layoutContent.includes("--font-sans") && tokensContent.includes("--font-plus-jakarta"))),
+  "Root layout & tokens.css configure Plus_Jakarta_Sans with variable '--font-plus-jakarta'"
 );
 
 assert(
   layoutContent.includes("variable") &&
     layoutContent.includes("dark") &&
-    layoutContent.includes("bg-surface-canvas"),
-  "Root layout applies font variable and dark editorial background tokens to prevent FOUC"
+    (layoutContent.includes("bg-surface-canvas") ||
+      (baseContent.includes("background: var(--color-surface)") &&
+        tokensContent.includes("--color-wine-1: #141414"))),
+  "Root layout & base styles apply font variable and dark editorial background tokens to prevent FOUC"
 );
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -1,6 +1,7 @@
 @font-face {
   font-family: "Plus Jakarta Sans Fallback";
   src: local("Arial");
+  font-weight: 300 700;
   ascent-override: 98.88%;
   descent-override: 21.15%;
   line-gap-override: 0%;
@@ -113,6 +114,12 @@ main:focus {
   padding-inline: var(--container-pad);
 }
 
+html[data-hero-exit] .scroll-layer,
+html[data-hero-exit] [data-site-nav] {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .scroll-layer {
   position: relative;
   z-index: 1;
@@ -120,7 +127,7 @@ main:focus {
 }
 
 .section {
-  padding: 105px 0;
+  padding: 210px 0 105px;
   scroll-margin-top: 104px;
 }
 
