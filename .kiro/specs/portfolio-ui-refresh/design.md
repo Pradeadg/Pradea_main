@@ -9,42 +9,41 @@ Portfolio Adam (Next.js + Tailwind, dark, single page) dipasang **design system 
 
 ## 2. Fakta yang diketahui
 
-### 2.1 Website Adam `[OWN]`
-- Next.js + Tailwind; `<html class="dark scroll-smooth …">`; section id: `hero, about, work, skills, experience, education, philosophy, contact`, lalu `<footer>`.
-- Token class lama: `surface-canvas`, `surface-card`, `surface-hover`, `border-subtle`, `text-text-primary`, `accent-gold`, `font-display/mono/sans`. Background section `#141414`, teks `#c2c2c2`, border `#2d2d2d`.
-- Ada `div.noise-overlay`, header `fixed … pointer-events-none`, `data-scrollbar-compensation`, `data-viewport`, `data-proficiency`.
-- Work: 4 card mockup HTML + filter + carousel. Skills: dua grup disiplin dengan persentase. Contact: WhatsApp, email, form yang di-serialize ke WhatsApp.
+### 2.1 Website Adam — Baseline Pra-Refresh vs. State Terkini `[OWN]` `[DECISION]`
+- **Baseline pra-refresh (historis):** Next.js + Tailwind; `<html class="dark scroll-smooth …">`; section id `hero, about, work, skills, experience, education, philosophy, contact`, `footer`; token lama `surface-canvas`, `surface-card`, `surface-hover`, `border-subtle`, `text-text-primary`, `accent-gold`; Work 4 card + filter tab + carousel; Skills dengan bar persentase; Contact form ke WhatsApp.
+- **State terkini (Copy v2 + Maria Refresh):** `scroll-smooth` dilepas demi `LenisProvider`, `#services` ditambahkan kondisional (`FEATURES.services`), filter tab & carousel Work dihapus, Skills tanpa persentase + Primary Tool Stack, Experience 7 posisi LinkedIn (`2018 — Present`), Credentials 10 sertifikat PDF terverifikasi, `ArchSection` 5 langkah (`01–05`), `Adam Teja AI Assistant`, serta **5 verified Work items** (`anvieo` + 4 proyek existing) yang route `/work/[slug]`-nya direbuild mengikuti sistem Case Study Maria.
 
 ### 2.2 CSS Maria yang tersedia `[REF-CSS]`
-Token global, base, Nav, SmartBtn, ScrollReveal, Footer, AnimatedText, Home (`page` hero/proof/work/services), WorkCursor, serta modul halaman lain (About, Contact, Services, Case study, ArchSection, AboutBioScroll, Faq, Cookie, Lightbox, LoadingScreen).
+Token global, base, Nav, SmartBtn, ScrollReveal, Footer, AnimatedText, Home (`page` hero/proof/work/services), WorkCursor, Case Study (`page-module__V1Eyiq__*`, `TableOfContents-module`, `prose-module`, `ResearchQuote-module`, `RevealSection-module`, `QuickServiceCta-module`), serta About, Contact, Services, ArchSection, AboutBioScroll, dan LoadingScreen.
 
-### 2.3 Belum ada `[VERIFY]`
+### 2.3 Belum ada di CSS export Maria `[VERIFY]`
 `HeroTitle`, `ParticleText`, `HeroCanvas`, `PrinciplesStack` (CSS), dan **semua JavaScript** Maria. Perilaku JS di bawah ditandai `[REF-INFER]`.
 
-### 2.4 Belum ada dari Adam `[OPEN]`
-`tailwind.config` / `globals.css`, versi Tailwind, library motion terpasang, struktur folder.
+### 2.4 Stack terkonfirmasi `[OWN]`
+Next.js 15 App Router, Tailwind CSS v3.4 (`src/app/globals.css` + `src/styles/tokens.css` + `src/styles/base.css`), TypeScript, `framer-motion`, `lenis`, `lucide-react`.
 
 ## 3. Mapping Maria → Adam
 
 | Pola Maria | Dipasang di Adam | Catatan |
 |---|---|---|
-| Floating pill nav + bottom pill mobile | Header | Page label = section aktif |
-| Hero (eyebrow dua warna, word reveal) | `#hero` | Teks Adam |
-| Proof bar marquee | Strip skill di `#hero` | Konten Adam |
-| Work list vertikal + suffix + WorkCursor | `#work` | Filter & carousel dihapus |
-| PrinciplesStack | `#philosophy` (4 Core Pillar) | Tier B tetap |
-| Services 2 card pastel | `#services` baru | Removable |
-| Footer nama besar | Footer | Konten Adam |
-| About foto bertumpuk | `#about` | P1 |
-| Skill pills | `#skills` | P1, `[OPEN]` O8 |
-| Card `surface-2` | `#experience`, `#education` | P1 |
-| Contact 2 kolom | `#contact` | P1, fungsi tetap |
-| ArchSection | Tier B Lifecycle | P2 |
-| Awwwards ribbon, Cookie, FAQ, Lightbox | — | Dilewati |
+| Floating pill nav + bottom pill mobile | Header (`Nav`) | Page label = section aktif |
+| Hero (`eyebrow` dua warna, `WordReveal`, `ParticleText`) | `#hero` | H1 `"From user research to shipped products."`, `ParticleText` `"shipped"`, single DOM accessible text |
+| Proof bar marquee | Strip skill di `#hero` | 12 item Copy v2 (`Marquee`) |
+| Work list vertikal + suffix + `WorkCursor` | `#work` | 5 item (`anvieo` + 4 proyek existing); filter & carousel dihapus |
+| Case Study (`V1Eyiq` + `TableOfContents` + `prose` + `ResearchQuote` + `RevealSection` + `QuickServiceCta`) | `/work/[slug]` | **Menggantikan `WorkDetail.tsx` & `WorkDetail.module.css` lama**; `/work/anvieo` memuat `01–11` + `AnvieoProductMockups` |
+| `PrinciplesStack` + `ArchSection` | `#philosophy` | Design Approach (4 pilar Copy v2) + Current Workflow (`ArchSection` 5 langkah `01–05`) |
+| Services 2 card pastel | `#services` baru | Removable (`FEATURES.services`) |
+| Footer nama besar | Footer | `"Adam Teja Diwangsa."`, Bogor, Indonesia |
+| About `introSplit` + `AboutBioScroll` | `#about` | `public/about.png` (frame `4/5`), 4 stats LinkedIn, 3 paragraf Copy v2 |
+| Skill pills + Primary Tool Stack | `#skills` | 4 grup pill tanpa persentase + kategori tools + badge `"Daily"` |
+| Card `surface-2` | `#experience`, `#education` | 7 entri LinkedIn (`2018 — Present`) & 10 sertifikat PDF terverifikasi |
+| Contact 2 kolom | `#contact` | `Full-time / Contract role` pertama; field `Budget (optional)` kondisional |
+| `Adam Teja AI Assistant` | `RetroAIBot` / `AIChatModal` | Grounded pada fakta Copy v2 |
+| Awwwards ribbon, Cookie, FAQ, Lightbox, Cal embed | — | Dilewati |
 
 ## 4. Arsitektur
 
-### 4.1 Struktur folder (usulan `[VERIFY]`)
+### 4.1 Struktur folder `[OWN]` `[DECISION]`
 ```
 src/
   styles/
@@ -55,16 +54,25 @@ src/
     sitemap.ts            # dynamic XML sitemap (NEXT_PUBLIC_SITE_URL)
     robots.ts             # robots.txt (NEXT_PUBLIC_SITE_URL)
     page.tsx
-    work/[slug]/page.tsx  # route case study statis (generateStaticParams)
+    work/[slug]/page.tsx  # route case study statis (generateStaticParams -> CaseStudyLayout)
   components/
     motion/  ScrollReveal.tsx  WordReveal.tsx  LetterReveal.tsx  LenisProvider.tsx
              useReducedMotion.ts  useScrollSpy.ts  useScrolled.ts  usePointerGlow.ts
     ui/      SmartBtn.tsx  Marquee.tsx  TiltCard.tsx  LoadingScreen.tsx
     nav/     Nav.tsx  Nav.module.css
+    case-study/                                  # Maria Case Study system (replaces retired WorkDetail.tsx)
+      CaseStudyLayout.tsx  CaseStudyLayout.module.css
+      CaseStudyHero.tsx    CaseStudyHero.module.css
+      TableOfContents.tsx  TableOfContents.module.css
+      ResearchQuote.tsx    ResearchQuote.module.css
+      RevealSection.tsx    RevealSection.module.css
+      QuickServiceCta.tsx  QuickServiceCta.module.css
+      NextProject.tsx      NextProject.module.css
+      Prose.module.css
+      AnvieoProductMockups.tsx  AnvieoProductMockups.module.css
     sections/
       Hero.tsx  Hero.module.css  ParticleText.tsx
-      Work.tsx  WorkCard.tsx  WorkCursor.tsx  Work.module.css     # untouched in Copy v2
-      WorkDetail.tsx  WorkDetail.module.css                        # untouched in Copy v2
+      Work.tsx  WorkCard.tsx  WorkCursor.tsx  Work.module.css
       Philosophy.tsx  PrinciplesStack.tsx  ArchSection.tsx  ArchSection.module.css
       Services.tsx  ServiceCard.tsx  Services.module.css           # removable
       About.tsx  AboutBioScroll.tsx  AboutBioScroll.module.css
@@ -72,19 +80,25 @@ src/
       Footer.tsx  Footer.module.css
     RetroAIBot.tsx  ai-bot/AIChatModal.tsx  ai-bot/knowledgeBase.ts
   data/    site.ts  profile.ts  work.ts  principles.ts  services.ts  skills.ts  experience.ts  contact.ts
+public/
+  about.png
+  projects/anvieo/
+    anvieo-mark-light.png  anvieo-mark-dark.png  anvieo-msme-couple.png
 ```
+> **Catatan migrasi:** `src/components/sections/WorkDetail.tsx` dan `src/components/sections/WorkDetail.module.css` **dipensiunkan/dihapus** pada Phase 2 dan digantikan seluruhnya oleh `src/components/case-study/*`.
 
 ### 4.2 Strategi styling `[DEFAULT]`
 Maria memakai **CSS Modules + token CSS variable**. Banyak aturan bergantung pada `:has()`, pseudo-element, `@property`, dan media query pointer, yang canggung di utility class. Maka:
 - Token: CSS variable di `tokens.css`, dipetakan ke theme Tailwind supaya section lama tetap bisa pakai utility.
-- Komponen kompleks (Nav, SmartBtn, WorkCard, ServiceCard, Marquee, Footer, Hero): **CSS Modules**, struktur selector mengikuti Maria.
+- Komponen kompleks (Nav, SmartBtn, WorkCard, CaseStudy/*, ServiceCard, Marquee, Footer, Hero): **CSS Modules**, struktur selector mengikuti Maria.
 - Section sederhana hasil migrasi: boleh Tailwind memakai token.
 
 ### 4.3 Server vs client
-Client: `Nav`, `ScrollReveal`, `SmartBtn`, `LenisProvider`, `WorkCursor`, `ParticleText`, `PrinciplesStack`, `TiltCard`. Sisanya server component.
+Client: `Nav`, `ScrollReveal`, `SmartBtn`, `LenisProvider`, `LoadingScreen`, `WorkCard`, `WorkCursor`, `ParticleText`, `PrinciplesStack`, `AboutBioScroll`, `TiltCard`, `ServiceCard`, `Contact`, `RetroAIBot`, `AIChatModal`, `TableOfContents`, `RevealSection`, `QuickServiceCta`, `AnvieoProductMockups`. Sisanya server component (`Hero`, `About`, `Work`, `Skills`, `Experience`, `Education`, `Philosophy`, `ArchSection`, `Services`, `Footer`, `CaseStudyHero`, `ResearchQuote`, `NextProject`, `CaseStudyLayout`).
 
 ### 4.4 Susunan halaman
-`Nav → .scroll-layer > main#main-content > Hero → ProofBar → About → Work → Skills → Experience → Education → Philosophy → Services → Contact → Footer`. Urutan section lama tidak berubah; hanya Services disisipkan.
+- **Home (`/`):** `Nav → .scroll-layer > main#main-content > Hero (status chip, eyebrow, H1 + ParticleText "shipped", body, 3 CTAs, location) → Marquee (12 Copy v2 items) → About (introSplit + 4 stats + AboutBioScroll) → Work (5 verified cards incl. Anvieo) → Skills (4 groups + Primary Tool Stack) → Experience (7 LinkedIn entries) → Education/Credentials (10 verified PDFs) → Philosophy (Design Approach 4 pillars + Current Workflow ArchSection 5 steps 01–05) → Services (conditional) → Contact (conditional Budget) → Footer + Adam Teja AI Assistant`.
+- **Case Study (`/work/[slug]`):** `Nav → .scroll-layer > main#main-content > CaseStudyLayout (CaseStudyHero → coverImg 16/9 → divider → articleLayout [sticky TableOfContents + prose/ResearchQuote/outcomesStack/AnvieoProductMockups] → RevealSection + QuickServiceCta → divider → NextProject) → Footer + Adam Teja AI Assistant`.
 
 ## 5. Token (`styles/tokens.css`)  `[REF-CSS]`
 
@@ -179,7 +193,7 @@ Client: `Nav`, `ScrollReveal`, `SmartBtn`, `LenisProvider`, `WorkCursor`, `Parti
 | `accent-gold` | `--color-yellow-9` |
 
 ### 5.2 Font `[REF-CSS]`
-`next/font/google` `Plus_Jakarta_Sans`, weight `300–700`, `variable: '--font-sans'`, `display: 'swap'`, subsets `latin`, `latin-ext`, `vietnamese`, `cyrillic`. Fallback `local(Arial)` dengan `ascent-override 98.88%`, `descent-override 21.15%`, `line-gap-override 0%`, `size-adjust 104.98%`.
+`next/font/google` `Plus_Jakarta_Sans`, weight `300–700`, `variable: '--font-sans'`, `display: 'swap'`, subsets `latin`, `latin-ext`, `vietnamese`, `cyrillic-ext` (ekspos resmi `next/font/google` untuk Plus Jakarta Sans). Fallback `local(Arial)` dengan `ascent-override 98.88%`, `descent-override 21.15%`, `line-gap-override 0%`, `size-adjust 104.98%`.
 
 ## 6. Desain komponen
 
@@ -245,15 +259,21 @@ Sampling piksel teks (offscreen canvas) → partikel (≤ ~2000 `[DEFAULT]`); po
 - Tata letak: `servicesGrid` (`gap 32`, `repeat(auto-fit, minmax(min(390px,100%),1fr))`); `serviceRow` (kolom, gap 16, padding-bottom 40, z 1); `serviceCardRight` (kolom, gap 24, z 1); `serviceReadMore` (`padding-top:112px; margin-top:auto`).
 - Data: lihat bagian 7; konten dari section Skills Adam.
 
-### 6.9 Work & Case Study Route (`/work/[slug]`) `[DECISION]` `[REF-CSS]` `[OWN]`
-- Struktur: `workGrid` (kolom, gap 64) > `ScrollReveal slow` > `workCard` > `a.workImgLink aria-label href={item.caseStudyHref}` > `div.workImg` (media) ; `workBody` > `workTags` + `h3.workTitle` (`judul` + `span.workTitleSuffix > span.workTitleSlot`).
-- Semua item terverifikasi di `work.ts` memiliki `caseStudyHref: "/work/" + slug`, tanpa pop-up `ProjectModal` di `#work`.
-- Halaman `/work/[slug]` (`WorkDetail.tsx` + `WorkDetail.module.css`, mengikuti pola case study Maria `page-module` CSS: `.heroGrid` 2 kolom, `.coverImg` 16/9, `.articleLayout` sticky sidebar + section, `.outcomesStack` 3 kolom, `.projectNav` prev/next & tautan kembali ke `/#work`), memakai data Adam di `work.ts` dengan `generateStaticParams`.
-- Suffix reveal: `.workCard:has(.workImgLink:hover) .workTitleSlot { transform: translateY(0) }`; fallback state React untuk browser tanpa `:has()` `[DEFAULT]`.
-- Warna slot: `nth-child(4n+1) yellow-9`, `4n+2 violet-9`, `4n+3 green-9`, `4n blue-9`.
-- Media: `video` (mobile/desktop) atau `img` (`object-fit: cover`, absolute fill) atau mockup HTML Adam dibungkus `workImg` (rasio 16/9).
-- WorkCursor: satu pill global; `pointermove` → `transform: translate(x,y)` dengan lerp `[REF-INFER]`; `data-palette` mengikuti `index % 4` card yang di-hover; hanya `(hover: hover)`.
-- Catatan: di CSS Maria, aturan `.workTags .tag:nth-child(n+4){display:none}` memakai nama modul `page-module__…__tag` yang berbeda dari kelas `.tag` global, jadi mungkin tidak aktif. Implementasikan sebagai niat desain (≤3 tag di mobile), bukan bug-for-bug `[DEFAULT]`.
+### 6.9 Work & Case Study System (`/work/[slug]`, Maria Architecture) `[DECISION]` `[REF-CSS]` `[OWN]`
+- **Work List (`#work`):** `workGrid` (kolom, gap 64) > `ScrollReveal slow` > `workCard` > `a.workImgLink aria-label href={item.caseStudyHref}` > `div.workImg` (media 16/9; untuk `anvieo` memakai preview HTML HR-First SaaS + aset `anvieo-mark-light.png` & `anvieo-msme-couple.png`) ; `workBody` > `workTags` + `h3.workTitle` (`judul` + `span.workTitleSuffix > span.workTitleSlot`).
+- Semua 5 item terverifikasi di `work.ts` memiliki `caseStudyHref: "/work/" + slug`, tanpa pop-up `ProjectModal` di `#work`.
+- Suffix reveal: `.workCard:has(.workImgLink:hover) .workTitleSlot { transform: translateY(0) }`; warna slot `4n+1 yellow-9`, `4n+2 violet-9`, `4n+3 green-9`, `4n blue-9`.
+- `WorkCursor`: satu pill global; `pointermove` → `transform: translate(x,y)` dengan lerp `[REF-INFER]`; `data-palette` mengikuti `index % 4`; hanya `(hover: hover)`.
+- **Case Study Page (`/work/[slug]` — menggantikan `WorkDetail.tsx` & `WorkDetail.module.css`):** dibangun dari modul-modul Maria (`2-x2e9y4fe-od.css`) di `src/components/case-study/`:
+  1. **`CaseStudyHero` (`page-module__V1Eyiq__*` `[REF-CSS]`):** `.cover` (`padding: clamp(88px, 23.4375vw, 300px) 0 calc(var(--space-28) + var(--space-2))`, `≤768px` `var(--space-20) 0 var(--space-14)`), `.heroGrid` (`1fr 1fr`, gap `var(--space-20)`, mobile `1fr` gap `var(--space-8)`), `.heroLeft` (`.tags` + `h1.title` `--text-2xl` / `leading-display` / `tracking-snug`), `.heroRight` (`.description` `--text-xl` + `.summary` `--measure-lg` + 2×2 `.meta` grid `gap: var(--space-12)`), dan `.coverContainer > .coverImg` (`aspect-ratio: 16/9`, `radius-md`, `surface-2`; `≤480px`: `350/338`).
+  2. **`CaseStudyLayout` (`page-module__V1Eyiq__*` `[REF-CSS]`):** `.divider` (`1px solid wine-3`), `.article` (`padding: calc(var(--space-28) + var(--space-2)) 0 150px`, `≤768px`: `clamp(48px, 12vw, 120px) 0 clamp(48px, 12vw, 100px)`), `.articleLayout` (`grid-template-columns: 180px 1fr; gap: var(--space-20)`), `.tocCol` (`position: sticky; top: 250px`, `≤768px`: `display: none`), `.articleDivider` (`margin: 150px 0`), `.section` (`margin-bottom: var(--space-20)`).
+  3. **`TableOfContents` (`TableOfContents-module__lDGcSG__*` `[REF-CSS]`):** `.toc` (`flex-direction: column; gap: 2px; font-size: var(--text-xs)`), `.item` (`--text-sm`, medium, `padding: 6px 0`, `text-default-9` → guard WCAG AA `text-default-10` bila perlu, hover `text-default-10`), `.item.active` (`color: var(--project-accent); font-weight: var(--weight-semibold)`) yang digerakkan oleh scroll-spy `IntersectionObserver` pada section IDs.
+  4. **`Prose` (`prose-module__gcjeKG__*` `[REF-CSS]`):** `.prose` (`--text-lg`, `leading-loose`, `text-default-12`; `≤768px`: `--text-base`), `h2` (`--text-base` semibold uppercase `tracking-widest` `margin: var(--space-16) 0 var(--space-8)`, `first-child` `margin-top: 0`, contrast guard `text-default-10` agar lolos WCAG AA), `h4` (`--text-lg` semibold `text-default-10` `margin: var(--space-14) 0 var(--space-2)`), `p` & `li` (`max-width: var(--measure-body)`, mobile `100%`), `blockquote` (`--text-3xl` italic `leading-snug`), `table`/`th`/`td` (`surface-2` header, border `wine-4`/`wine-2`).
+  5. **`ResearchQuote` (`ResearchQuote-module__A1R4EG__*` `[REF-CSS]`):** `.quote` (`background: var(--color-surface-2); border-radius: var(--radius-sm); padding: var(--space-10); margin: var(--space-10) 0`), `.text` (`--text-lg`, `text-default-11`, `leading-relaxed`, mobile `--text-base`), `.attribution` (`--text-sm`, contrast guard `text-default-10` di atas `surface-2`). Dipakai pada Core Insight (`04`) dan Key Takeaway (`11`) di `/work/anvieo`.
+  6. **`OutcomesStack` & `AnvieoProductMockups`:** `.outcomesStack` (`repeat(3, 1fr)`, gap `var(--space-4)`, `margin-top: var(--space-12)`, mobile `1fr`) dengan `.outcomeItem` (`surface-2`, `radius-sm`, `padding: var(--space-8)`), `.kpiMetric` (`--text-2xl`, `--project-accent`), `.outcomeLabel` (contrast guard `text-default-10`). Pada `/work/anvieo`, bagian `08 — The Solution` merender `AnvieoProductMockups` (`// TODO(verify)`) dengan toggle `HR-First SaaS Mode` vs. `Managed-Service Mode (PT Pixel)`, panel `GARDA AI`, dan perbandingan `Before/After Simplified Registration & Type Scale`.
+  7. **`RevealSection` & `QuickServiceCta` (`RevealSection-module__BiCRKG__*`, `QuickServiceCta-module__3nPeAW__*` `[REF-CSS]`):** `.ctaHed` (`--text-2xl` `medium` `tracking-tight` `leading-snug` `max-width: var(--measure-sm)` `margin-bottom: var(--space-9)`), `.ctaDivider` (`border-top: 1px solid wine-3; margin-top: var(--space-20)`), dan `.blob` (`--cta-blob-color: var(--color-violet-9)`, `scale(0)→1` `duration-slow` `ease-out-expo`, nonaktif pada `(hover: none)`).
+  8. **`NextProject` (`page-module__V1Eyiq__*` `[REF-CSS]`):** `.backSection` (`padding: var(--space-20) 0`), `.projectNav` (`1fr 1fr`, gap `var(--space-6)`, `margin-bottom: var(--space-16)`, mobile `1fr`), `.projectNavItem` (`gap: var(--space-8)`, hover `opacity: 0.6`), `.projectNavThumb` (`aspect-ratio: 576/300`, `surface-2`, `radius-sm`, mobile `16/9`), `.projectNavLabel` (`--text-2xs` uppercase `tracking-wider`), `.projectNavTitle` (`--text-2xl` medium `tracking-snug`).
+- Catatan: di CSS Maria, aturan `.workTags .tag:nth-child(n+4){display:none}` memakai nama modul yang berbeda dari kelas `.tag` global. Implementasikan sebagai niat desain (≤3 tag di mobile), bukan bug-for-bug `[DEFAULT]`.
 
 ### 6.10 PrinciplesStack `[REF-HTML]` `[VERIFY]`
 - Struktur: `section > .container > labelWrapper(--card-count:4) > stickyHeader(label + numWrapper(num "0" + num dinamis))` ; daftar `card`×4 (`z-index` 1→4, inline `opacity`, `transform: scale()`), isi `h3.title` (per huruf) + `p.body`.
@@ -322,6 +342,9 @@ export interface CredentialItem {
 | Service glow | .3s | out-expo |
 | Marquee | 55s | linear |
 | Hero eyebrow | .5s (+.15s) | out-expo |
+| QuickServiceCta blob | .5s | out-expo |
+| TableOfContents link | .2s | linear |
+| NextProject card hover | .2s (`opacity: .6`) | linear |
 
 ## 9. Aksesibilitas
 Skip link ke `#main-content`; `aria-current` pada link aktif; `aria-hidden` pada dekorasi (blob, pill, marquee track, animasi split kata); `inert` + `aria-hidden` pada menu mobile tertutup; focus ring `text-12`. Untuk `AboutBioScroll`, span visual idle menggunakan `--color-wine-2` (`#1c1c1c`) agar identik dengan pola reveal Maria (disertai `<div class="sr-only">` berisi paragraf penuh serta `#dedede` langsung pada `prefers-reduced-motion`; dicatat sebagai trade-off apabila Lighthouse/Axe mengevaluasi span idle secara statis). Untuk token lain (`text-default-8/9`, `surface-9`, yellow card label) tetap dicek terhadap rasio WCAG AA.

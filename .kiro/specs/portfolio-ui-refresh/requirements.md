@@ -28,8 +28,8 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 - `[DECISION]` Card Work **constructer.ai bukan proyek Adam** → tidak boleh tampil sebagai karya Adam.
 - `[DECISION]` **Copy v2 & Truth Source**: LinkedIn final menjadi sumber kebenaran. **ZERO occurrences of `"Senior"`** di seluruh situs, chatbot, dan metadata. Tidak ada klaim metrik yang belum terbukti (SUS, CTR, 94.2%, dll.) di About, Experience, Workflow, maupun Chatbot.
 - `[DECISION]` Setiap penyebutan `"7+ years"` wajib berpasangan dengan `"creative design"`. Fokus formal pada UI/UX & product design dimulai sejak `2024`. Identitas utama selalu **Product & UI/UX Designer**; spec-driven adalah workflow terkini.
-- `[DECISION]` **Anvieo**: Co-founder & Product Designer (engineering dipegang co-founder; jangan pernah menulis `"builds Anvieo with Next.js"`). Klaim `"two pilot partners"` **DI-HOLD** dan dilarang tampil di mana pun. Pertahankan modul GARDA AI + pitch video untuk hackathon Digdaya x Bank Indonesia. Kemampuan `"design + build"` dibuktikan melalui proyek pribadi (portfolio, e-commerce, Pradea WB), bukan Anvieo.
-- `[DECISION]` **Selected Work on Hold (`B1`)**: `Work.tsx`, `WorkCard.tsx`, `work.ts`, dan `/work/[slug]` tidak dimodifikasi pada iterasi Copy v2 ini.
+- `[DECISION]` **Anvieo**: Co-founder & Product Designer (Core Dashboard, Simplified Registration & Onboarding, Dynamic UI, GARDA Chat UX — working alongside our engineering lead; jangan pernah menulis `"builds Anvieo with Next.js"`). Klaim `"two pilot partners"`, `"GT Wash"`, `"4+ hours/day"`, `"90%"`, `"Kompost ERP"`, `"ISO 27001 / SOC 2 / SLA 99.9%"`, dan tautan eksternal `anvieo.com` **DILARANG** tampil di mana pun. Confirmed managed-service pilot partner: **PT Pixel Perdana Jaya**. Macro stat terverifikasi: Indonesia MSMEs ~`64+ million` businesses / `>60%` national GDP (Kemenkop UKM). Pertahankan modul GARDA AI + pitch video untuk hackathon Digdaya x Bank Indonesia. Kemampuan `"design + build"` dibuktikan melalui proyek pribadi (portfolio, e-commerce, Pradea WB), bukan Anvieo.
+- `[DECISION]` **Case Study Maria Rebuild (`/work/[slug]` & `/work/anvieo`)**: Route `/work/[slug]` (termasuk flagship `/work/anvieo` dengan 11 bagian terstruktur + preview interaktif `AnvieoProductMockups` bertanda `// TODO(verify)`) direbuild mengikuti sistem visual Case Study Maria (`CaseStudyHero`, `CaseStudyLayout`, `TableOfContents`, `ResearchQuote`, `RevealSection`, `QuickServiceCta`, `prose`, `NextProject`), **menggantikan dan memensiunkan `WorkDetail.tsx` & `WorkDetail.module.css` lama**. Keempat case study existing (`ngelola-document-platform`, `shin-touchless-ecosystem`, `fintech-nexus-app`, `creator-asset-marketplace`) tetap utuh dan berjalan mulus pada arsitektur baru ini.
 
 ### Di luar scope
 - Route baru selain `/work/[slug]`, halaman 404/Privacy.
@@ -186,8 +186,9 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 7. THE suffix outcome SHALL `inline-block`, tinggi `1.4em`, `overflow hidden`; teks di `slot` SHALL `translateY(100%) → 0` saat link di-hover (`.3s`, `cubic-bezier(.76,0,.24,1)`), diimplementasi dengan `:has()` atau state.
 8. THE warna suffix SHALL bergilir per urutan card: 1 `yellow-9`, 2 `violet-9`, 3 `green-9`, 4 `blue-9`.
 9. WHEN `≤768px` THEN judul `clamp(16px,4.5vw,24px)`, suffix SHALL inline statis tanpa transisi, padding body `24px 0`, tag ke-4+ disembunyikan `[REF-CSS]`.
-10. `[DECISION]` (Option A) SETIAP card Work terverifikasi SHALL memiliki `caseStudyHref: "/work/<slug>"`, dirender sebagai link `<a>` ke route `/work/[slug]` (tanpa pop-up `ProjectModal` di `#work`), dan route `/work/[slug]` SHALL menampilkan studi kasus berbasis pola CSS/layout Maria dengan data proyek Adam (`work.ts`), HTML mockup preview, overview/problem/solution/deliverables/metrics/features, serta tautan kembali ke `/#work` (dengan `generateStaticParams`).
+10. `[DECISION]` (Option A) SETIAP card Work terverifikasi SHALL memiliki `caseStudyHref: "/work/<slug>"`, dirender sebagai link `<a>` ke route `/work/[slug]` (tanpa pop-up `ProjectModal` di `#work`), dan route `/work/[slug]` SHALL menggunakan arsitektur Case Study Maria (Requirement 23) dengan data proyek Adam (`work.ts`), HTML mockup preview (`AnvieoProductMockups` untuk Anvieo), serta tautan kembali ke `/#work` (dengan `generateStaticParams`).
 11. THE `aria-label` link SHALL `View case study: {judul}`.
+12. THE item `anvieo` (`slug: "anvieo"`, `verified: true`, `featured: true`) SHALL tampil bersama 4 card existing yang tetap dipertahankan, dengan aset resmi di `public/projects/anvieo/` (`anvieo-mark-light.png`, `anvieo-mark-dark.png`, `anvieo-msme-couple.png`) dan `alt` deskriptif.
 
 ### Requirement 13 — WorkCursor  `P1`  `[REF-CSS]`
 
@@ -288,7 +289,20 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 1. THE `layout.tsx` SHALL memakai title tag `"Adam Teja Diwangsa | Product & UI/UX Designer, Bogor"` (~52 chars), meta description `"Product & UI/UX Designer from Bogor, Indonesia. Designs in Figma, builds with Next.js and Supabase. Co-founder of Anvieo. Open to remote roles."` (~143 chars), `lang="en"`, satu `<h1>` per halaman, `<h2>` per section, serta Open Graph (`og:title`, `og:description`, `og:locale = "en_US"`, `og:image:alt = "Adam Teja Diwangsa, Product & UI/UX Designer"`).
 2. THE `layout.tsx` SHALL menyematkan JSON-LD schema `Person` dengan `name`, `alternateName`, `jobTitle`, `address`, `sameAs` (`linkedin.com/in/adamtejadiwangsa`, `behance.net/adamtejadiwangsa`), `worksFor` (`Anvieo`), dan `knowsAbout`.
 3. THE `sitemap.ts` dan `robots.ts` SHALL tersedia dan menggunakan `NEXT_PUBLIC_SITE_URL` (default `http://localhost:3000` di staging lokal) secara konsisten bersama `metadataBase`, `canonical`, `og:url`, dan `og:image`.
-4. THE `Adam Teja AI Assistant` (`"Portfolio guide"`) SHALL menggantikan copy lama di `RetroAIBot`, `AIChatModal`, dan `knowledgeBase.ts` dengan sapaan, quick prompts (`What is Adam’s background?`, `How does he work?`, `How can I contact him?`), dan footer (`Answers are based on this portfolio only.`) yang hanya merujuk fakta Copy v2 (tanpa metrik/persentase, tanpa `"Senior"`, tanpa `"two pilot partners"`, dan tanpa menyebut Ngelola/case studies selama Work di-hold).
+4. THE `Adam Teja AI Assistant` (`"Portfolio guide"`) SHALL menggantikan copy lama di `RetroAIBot`, `AIChatModal`, dan `knowledgeBase.ts` dengan sapaan, quick prompts (`What is Adam’s background?`, `How does he work?`, `How can I contact him?`), dan footer (`Answers are based on this portfolio only.`) yang hanya merujuk fakta Copy v2 (tanpa metrik/persentase yang belum terbukti, tanpa `"Senior"`, tanpa `"two pilot partners"`, dan tanpa klaim Ngelola SUS/94.2% di chatbot).
+
+### Requirement 23 — Case Study Visual System (Maria Rebuild, Menggantikan `WorkDetail.tsx`)  `P0`  `[REF-CSS]` `[DECISION]`
+
+**User Story:** Sebagai recruiter atau hiring manager, saya ingin membaca studi kasus `/work/anvieo` dan proyek lain dengan tipografi editorial, navigasi daftar isi sticky, kutipan riset, dan transisi antar proyek yang setara dengan sistem visual Maria.
+
+#### Acceptance Criteria
+1. THE komponen lama `WorkDetail.tsx` dan `WorkDetail.module.css` SHALL dipensiunkan/dihapus dan digantikan modul Case Study bergaya Maria: `CaseStudyHero`, `CaseStudyLayout`, `TableOfContents`, `Prose` (`prose-module`), `ResearchQuote`, `RevealSection`, `QuickServiceCta`, dan `NextProject`.
+2. **CaseStudyHero (`page-module` `[REF-CSS]`):** SHALL memakai `.cover` (`padding: clamp(88px, 23.4375vw, 300px) 0 calc(var(--space-28) + var(--space-2))`, mobile `var(--space-20) 0 var(--space-14)`), `.heroGrid` 2 kolom (`gap: var(--space-20)`, mobile 1 kolom `gap: var(--space-8)`), `.heroLeft` (`.tags` + `h1.title` `--text-2xl` / mobile `clamp(24px,5.5vw,28px)`), `.heroRight` (`.description` `--text-xl` + `.summary` `--measure-lg` + 2×2 `.meta` grid `gap: var(--space-12)`), dan `.coverContainer > .coverImg` rasio `16/9` `radius-md` (`≤480px`: `350/338`).
+3. **CaseStudyLayout & TableOfContents (`TableOfContents-module` `[REF-CSS]`):** SHALL memakai `.article` (`padding: calc(var(--space-28) + var(--space-2)) 0 150px`), `.articleLayout` (`grid-template-columns: 180px 1fr; gap: var(--space-20)`), `.tocCol` (`position: sticky; top: 250px`, tersembunyi pada `≤768px`), serta `.toc` dengan scroll-spy aktif (`color: var(--project-accent); font-weight: var(--weight-semibold)`).
+4. **Prose (`prose-module` `[REF-CSS]`):** Artikel studi kasus SHALL mengikuti tipografi editorial `prose` (`--text-lg`, `leading-loose`, `p`/`li` `max-width: var(--measure-body)`, `h2` uppercase tracking `widest` `margin: var(--space-16) 0 var(--space-8)`, `h4` `--text-lg` semibold, `blockquote` `--text-3xl` italic `leading-snug`, tabel dengan `surface-2` header), dengan penyesuaian kontras WCAG AA (`≥ 4.5:1`) menggantikan `text-default-8`/`9` bila diperlukan pada latar `#141414`/`#1c1c1c`.
+5. **ResearchQuote (`ResearchQuote-module` `[REF-CSS]`):** Kutipan riset / Core Insight / Key Takeaway SHALL menggunakan card `surface-2`, `radius-sm`, `padding: var(--space-10)`, `margin: var(--space-10) 0`, teks `--text-lg` `text-default-11` `leading-relaxed`, dan atribusi `--text-sm` (memenuhi kontras WCAG AA).
+6. **OutcomesStack & Structured `01–11` Anvieo:** `/work/anvieo` SHALL merender seluruh 11 bagian terstruktur (`01 Overview` s.d. `11 Key Takeaway`) termasuk macro stat Kemenkop UKM (`64+ million` MSMEs, `>60%` GDP), Findings vs. Hypotheses, 4 Exploration tracks, 3 Design Decisions (Problem → Design Response), dual-track Solution + `AnvieoProductMockups` (`HR-First SaaS` vs `Managed-Service PT Pixel` Dynamic UI toggle, Embedded GARDA Chat, Before/After Simplified Registration & Type Scale, bertanda `// TODO(verify)`), Current Status, dan Next Steps; sedangkan 4 proyek lain tetap merender Problem, Solution, Outcomes (`.outcomesStack` 3 kolom), Capabilities, dan Deliverables.
+7. **RevealSection, QuickServiceCta & NextProject (`RevealSection-module`, `QuickServiceCta-module`, `page-module` `[REF-CSS]`):** Bagian bawah artikel SHALL memakai `RevealSection` + `QuickServiceCta` (blob pointer `--cta-blob-color: var(--color-violet-9)`, nonaktif di `hover: none`) dan `NextProject` (`.backSection`, `.projectNav` 2 kolom dengan `.projectNavThumb` `576/300` / `16/9` mobile, `.projectNavLabel`, `.projectNavTitle` `--text-2xl`, hover `opacity: 0.6`).
 
 ---
 
@@ -296,12 +310,12 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 
 | # | Pertanyaan | Default |
 |---|-----------|---------|
-| O1 | Kepemilikan 3 card Work lain | Disembunyikan (`verified:false`) |
-| O2 | Angka pengalaman kanonik | Field tunggal, nilai diisi Adam |
-| O3 | Kata ParticleText | "Precision" |
-| O4 | Tujuan "View case study" | `[DECISION]` Option A: `/work/[slug]` route + WorkCursor aktif |
+| O1 | Kepemilikan Work items | 5 item terverifikasi (`anvieo` + 4 proyek existing `verified:true`) |
+| O2 | Angka pengalaman kanonik | `7+` years in creative design (`2018 — Present`, sumber tunggal `data/profile.ts`) |
+| O3 | Kata ParticleText | `"shipped"` |
+| O4 | Tujuan "View case study" | `[DECISION]` Option A: `/work/[slug]` route dengan arsitektur Case Study Maria (menggantikan `WorkDetail.tsx`) |
 | O5 | Baris audiens service card | Tidak dirender |
-| O6 | Library motion terpasang | `motion` `[VERIFY]` |
+| O6 | Library motion terpasang | `framer-motion` + CSS transitions + Lenis |
 | O7 | `tailwind.config` / `globals.css` / struktur folder Adam | Token baru ditulis sebagai `styles/tokens.css` |
 | O8 | Skills: pill tanpa persentase, atau tetap bar? | Pill tanpa persentase |
 | O9 | CSS 4 modul (HeroTitle, ParticleText, HeroCanvas, PrinciplesStack) | `[DEFAULT]` dari HTML |
