@@ -1,0 +1,156 @@
+/* Maria reference: page-module__V1Eyiq backSection & projectNav */
+.backSection {
+  padding: var(--space-20) 0;
+}
+
+.projectNav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-6);
+  margin-bottom: var(--space-16);
+}
+
+.projectNavItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  text-decoration: none;
+  transition: opacity var(--duration-base);
+}
+
+.projectNavItem:hover {
+  opacity: 0.6;
+}
+
+.projectNavItemNext {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.projectNavThumb {
+  aspect-ratio: 576 / 300;
+  background: radial-gradient(
+    ellipse 80% 70% at 15% 15%,
+    color-mix(in srgb, var(--project-accent) 10%, transparent),
+    var(--color-surface-2) 70%
+  );
+  border: 1px solid var(--color-wine-4);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.thumbInner {
+  height: 100%;
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  text-align: left;
+}
+
+.thumbTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-default-10);
+}
+
+.thumbLogo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.thumbHeadline {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  color: var(--color-text-default-12);
+}
+
+.projectNavText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.projectNavLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-default-10);
+}
+
+.projectNavItemNext .projectNavLabel {
+  justify-content: flex-end;
+}
+
+.projectNavTitle {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+  color: var(--color-text-default-12);
+  line-height: var(--leading-snug);
+}
+
+.bottomRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.backAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-text-default-10);
+  border-bottom: 1px solid var(--color-wine-4);
+  transition:
+    color var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-base) var(--ease-out-expo);
+}
+
+.backAllLink:hover {
+  color: var(--project-accent);
+  border-color: var(--project-accent);
+}
+
+@media (max-width: 768px) {
+  .backSection {
+    padding: clamp(40px, 10vw, 80px) 0;
+  }
+  .projectNav {
+    grid-template-columns: 1fr;
+  }
+  .projectNavThumb {
+    aspect-ratio: 16 / 9;
+  }
+  .projectNavItemNext {
+    text-align: left;
+    align-items: flex-start;
+  }
+  .projectNavItemNext .projectNavLabel {
+    justify-content: flex-start;
+  }
+}

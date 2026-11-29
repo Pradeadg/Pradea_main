@@ -1,0 +1,56 @@
+/* Maria reference: ResearchQuote-module__A1R4EG with WCAG AA contrast guard */
+.quote {
+  background: var(--color-surface-2);
+  border: 1px solid color-mix(in srgb, var(--project-accent) 26%, var(--color-wine-4));
+  border-radius: var(--radius-sm);
+  padding: var(--space-10);
+  margin: var(--space-10) 0;
+}
+
+.label {
+  display: block;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--project-accent);
+  margin-bottom: var(--space-4);
+}
+
+.quote blockquote {
+  margin: 0 !important;
+}
+
+.text {
+  font-size: var(--text-lg);
+  font-style: normal;
+  font-weight: var(--weight-regular);
+  color: var(--color-text-default-11);
+  line-height: var(--leading-relaxed);
+}
+
+.text p {
+  margin-bottom: var(--space-6);
+  max-width: var(--measure-lg);
+}
+
+.text p:last-child {
+  margin-bottom: 0;
+}
+
+.attribution {
+  margin-top: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-text-default-10);
+  font-weight: var(--weight-regular);
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .quote {
+    padding: var(--space-6);
+  }
+  .text {
+    font-size: var(--text-base);
+  }
+}

@@ -261,8 +261,14 @@ check(
 const anvieoFiles = [
   "src/data/work.ts",
   "src/components/sections/WorkCard.tsx",
-  "src/components/sections/WorkDetail.tsx",
-  "src/components/sections/AnvieoProductMockups.tsx",
+  "src/components/case-study/CaseStudyLayout.tsx",
+  "src/components/case-study/CaseStudyHero.tsx",
+  "src/components/case-study/TableOfContents.tsx",
+  "src/components/case-study/ResearchQuote.tsx",
+  "src/components/case-study/RevealSection.tsx",
+  "src/components/case-study/QuickServiceCta.tsx",
+  "src/components/case-study/NextProject.tsx",
+  "src/components/case-study/AnvieoProductMockups.tsx",
 ];
 const anvieoForbiddenTerms = [
   "Senior",
@@ -305,7 +311,7 @@ check(
   "Anvieo data: includes /work/anvieo, Kemenkop UKM macro stat, PT Pixel Perdana Jaya, and HR-First SaaS",
 );
 
-const mockupsSrc = read("src/components/sections/AnvieoProductMockups.tsx");
+const mockupsSrc = read("src/components/case-study/AnvieoProductMockups.tsx");
 check(
   mockupsSrc.includes("TODO(verify)") &&
     mockupsSrc.includes("HR-First SaaS Mode") &&

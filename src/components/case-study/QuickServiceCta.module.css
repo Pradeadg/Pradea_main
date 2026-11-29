@@ -1,0 +1,20 @@
+/* Maria reference: QuickServiceCta-module__3nPeAW */
+.root {
+  --cta-blob-color: var(--color-violet-9);
+}
+
+.blob {
+  pointer-events: none;
+  transition: transform var(--duration-slow) var(--ease-out-expo);
+  background: var(--cta-blob-color, var(--color-violet-9));
+  z-index: 0;
+  border-radius: 50%;
+  position: absolute;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+@media (hover: none) {
+  .blob {
+    display: none;
+  }
+}

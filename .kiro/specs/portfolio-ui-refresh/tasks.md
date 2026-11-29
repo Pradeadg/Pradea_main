@@ -204,23 +204,23 @@
 
 ## Group 14 — Case Study Maria Rebuild (Replacing `WorkDetail.tsx`)
 
-> **Phase 2 (Menunggu persetujuan spec sebelum coding):** Membangun ulang `/work/[slug]` dan `/work/anvieo` dengan sistem modul Case Study Maria (`2-x2e9y4fe-od.css`), serta memensiunkan `WorkDetail.tsx` & `WorkDetail.module.css`.
+> **Phase 2:** Membangun ulang `/work/[slug]` dan `/work/anvieo` dengan sistem modul Case Study Maria (`2-x2e9y4fe-od.css`), serta memensiunkan `WorkDetail.tsx` & `WorkDetail.module.css`.
 
-- [ ] 14.1 Bangun `src/components/case-study/Prose.module.css`, `ResearchQuote.tsx` + `ResearchQuote.module.css`, `RevealSection.tsx` + `RevealSection.module.css`, dan `QuickServiceCta.tsx` + `QuickServiceCta.module.css` sesuai token & aturan `prose-module`, `ResearchQuote-module`, `RevealSection-module`, dan `QuickServiceCta-module` `[REF-CSS]` (dengan guard kontras WCAG AA ≥ 4.5:1 pada `surface`/`surface-2`)
+- [x] 14.1 Bangun `src/components/case-study/Prose.module.css`, `ResearchQuote.tsx` + `ResearchQuote.module.css`, `RevealSection.tsx` + `RevealSection.module.css`, dan `QuickServiceCta.tsx` + `QuickServiceCta.module.css` sesuai token & aturan `prose-module`, `ResearchQuote-module`, `RevealSection-module`, dan `QuickServiceCta-module` `[REF-CSS]` (dengan guard kontras WCAG AA ≥ 4.5:1 pada `surface`/`surface-2`)
   - _Requirements: 20.7, 23.4, 23.5, 23.7_
-- [ ] 14.2 Bangun `src/components/case-study/TableOfContents.tsx` + `TableOfContents.module.css` mengikuti `TableOfContents-module` `[REF-CSS]` dengan `IntersectionObserver` scroll-spy aktif (`--project-accent`, semibold) dan sticky `.tocCol` (`top: 250px`, tersembunyi pada `≤768px`)
+- [x] 14.2 Bangun `src/components/case-study/TableOfContents.tsx` + `TableOfContents.module.css` mengikuti `TableOfContents-module` `[REF-CSS]` dengan `IntersectionObserver` scroll-spy aktif (`--project-accent`, semibold) dan sticky `.tocCol` (`top: 250px`, tersembunyi pada `≤768px`)
   - _Requirements: 23.3_
-- [ ] 14.3 Bangun `src/components/case-study/CaseStudyHero.tsx` + `CaseStudyHero.module.css` (`.cover`, `.heroGrid`, `.heroLeft` + `.tags` + `h1.title`, `.heroRight` + `.description` + `.summary` + 2×2 `.meta`, `.coverContainer > .coverImg` 16/9 & `≤480px` `350/338`) serta `NextProject.tsx` + `NextProject.module.css` (`.backSection`, `.projectNav` 2 kolom, `.projectNavThumb` `576/300` / `16/9` mobile, hover `opacity: 0.6`) mengikuti `page-module__V1Eyiq__*` `[REF-CSS]`
+- [x] 14.3 Bangun `src/components/case-study/CaseStudyHero.tsx` + `CaseStudyHero.module.css` (`.cover`, `.heroGrid`, `.heroLeft` + `.tags` + `h1.title`, `.heroRight` + `.description` + `.summary` + 2×2 `.meta`, `.coverContainer > .coverImg` 16/9 & `≤480px` `350/338`) serta `NextProject.tsx` + `NextProject.module.css` (`.backSection`, `.projectNav` 2 kolom, `.projectNavThumb` `576/300` / `16/9` mobile, hover `opacity: 0.6`) mengikuti `page-module__V1Eyiq__*` `[REF-CSS]`
   - _Requirements: 23.2, 23.7_
-- [ ] 14.4 Bangun `src/components/case-study/CaseStudyLayout.tsx` + `CaseStudyLayout.module.css` yang mengomposisikan `CaseStudyHero`, `TableOfContents`, `Prose` / `ResearchQuote` / `.outcomesStack`, `AnvieoProductMockups` (`// TODO(verify)`), `RevealSection` + `QuickServiceCta`, dan `NextProject` untuk `/work/anvieo` (`01–11`) sekaligus mempertahankan seluruh section 4 case study existing
+- [x] 14.4 Bangun `src/components/case-study/CaseStudyLayout.tsx` + `CaseStudyLayout.module.css` yang mengomposisikan `CaseStudyHero`, `TableOfContents`, `Prose` / `ResearchQuote` / `.outcomesStack`, `AnvieoProductMockups` (`// TODO(verify)`), `RevealSection` + `QuickServiceCta`, dan `NextProject` untuk `/work/anvieo` (`01–11`) sekaligus mempertahankan seluruh section 4 case study existing
   - _Requirements: 23.1, 23.6_
-- [ ] 14.5 Migrasikan `src/app/work/[slug]/page.tsx` ke `CaseStudyLayout`, pindahkan `AnvieoProductMockups` ke `src/components/case-study/` (atau import bersih), dan hapus `src/components/sections/WorkDetail.tsx` & `src/components/sections/WorkDetail.module.css`
+- [x] 14.5 Migrasikan `src/app/work/[slug]/page.tsx` ke `CaseStudyLayout`, pindahkan `AnvieoProductMockups` ke `src/components/case-study/` (atau import bersih), dan hapus `src/components/sections/WorkDetail.tsx` & `src/components/sections/WorkDetail.module.css`
   - _Requirements: 12.10, 23.1_
-- [ ] 14.6 Verifikasi integritas aset `public/projects/anvieo/` (`alt` deskriptif, dimensi eksplisit) dan aturan Copy v2 (nol `"Senior"`, `"GT Wash"`, `"4+ hours/day"`, `"90%"`, `"two pilot partners"`, `"Kompost"`, `"ISO 27001 / SOC 2 / SLA 99.9%"`, `"builds Anvieo with Next.js"`, tanpa link `anvieo.com`) di seluruh komponen baru
+- [x] 14.6 Verifikasi integritas aset `public/projects/anvieo/` (`alt` deskriptif, dimensi eksplisit) dan aturan Copy v2 (nol `"Senior"`, `"GT Wash"`, `"4+ hours/day"`, `"90%"`, `"two pilot partners"`, `"Kompost"`, `"ISO 27001 / SOC 2 / SLA 99.9%"`, `"builds Anvieo with Next.js"`, tanpa link `anvieo.com`) di seluruh komponen baru
   - _Requirements: 12.12, 23.6_
-- [ ] 14.7 Perbarui test suite (`src/test/portfolioUiRefresh.test.ts`, `src/test/copyV2.test.ts`) untuk memverifikasi arsitektur `src/components/case-study/*`, peniadaan `WorkDetail.tsx`, serta aturan konten Anvieo
+- [x] 14.7 Perbarui test suite (`src/test/portfolioUiRefresh.test.ts`, `src/test/copyV2.test.ts`) untuk memverifikasi arsitektur `src/components/case-study/*`, peniadaan `WorkDetail.tsx`, serta aturan konten Anvieo
   - _Requirements: 23.1–23.7_
-- [ ] 14.8 Jalankan `npx tsc --noEmit`, `npm test`, `npm run build`, cek HTTP 200 pada `/` dan seluruh 5 route `/work/[slug]`, Chrome QA (`375/768/978/1440px`, reduced-motion, keyboard/TOC scroll-spy), serta Lighthouse (`Accessibility ≥ 95`, `CLS ≈ 0`)
+- [x] 14.8 Jalankan `npx tsc --noEmit`, `npm test`, `npm run build`, cek HTTP 200 pada `/` dan seluruh 5 route `/work/[slug]`, Chrome QA (`375/768/978/1440px`, reduced-motion, keyboard/TOC scroll-spy), serta Lighthouse (`Accessibility ≥ 95`, `CLS ≈ 0`)
   - _Requirements: 20.1–20.7, 23.1–23.7_
 
 ---

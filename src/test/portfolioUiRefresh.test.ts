@@ -92,17 +92,45 @@ assert(
 const workTsx = read("src/components/sections/Work.tsx");
 const workCardTsx = read("src/components/sections/WorkCard.tsx");
 const workPageTsx = read("src/app/work/[slug]/page.tsx");
-const workDetailTsx = read("src/components/sections/WorkDetail.tsx");
+const caseStudyLayoutTsx = read("src/components/case-study/CaseStudyLayout.tsx");
+const caseStudyHeroTsx = read("src/components/case-study/CaseStudyHero.tsx");
+const nextProjectTsx = read("src/components/case-study/NextProject.tsx");
+const tocTsx = read("src/components/case-study/TableOfContents.tsx");
 assert(!workTsx.includes("ProjectModal"), "Req 12.10: Work section removes ProjectModal pop-up");
 assert(
   workCardTsx.includes("work-cursor") && workCardTsx.includes("href={href}"),
   "Req 13.5: WorkCard links via caseStudyHref and dispatches work-cursor"
 );
 assert(
-  workPageTsx.includes("generateStaticParams") && workPageTsx.includes("<WorkDetail"),
-  "Req 12.10: /work/[slug] route exports generateStaticParams and renders WorkDetail"
+  workPageTsx.includes("generateStaticParams") && workPageTsx.includes("<CaseStudyLayout"),
+  "Req 23: /work/[slug] route exports generateStaticParams and renders CaseStudyLayout"
 );
-assert(workDetailTsx.includes('href="/#work"'), "Req 12.10: WorkDetail provides Back to Selected Work link");
+assert(
+  !fs.existsSync(path.join(root, "src/components/sections/WorkDetail.tsx")) &&
+    !fs.existsSync(path.join(root, "src/components/sections/WorkDetail.module.css")),
+  "Req 23.1: Legacy WorkDetail.tsx and WorkDetail.module.css are retired and removed"
+);
+for (const mod of [
+  "src/components/case-study/CaseStudyLayout.tsx",
+  "src/components/case-study/CaseStudyHero.tsx",
+  "src/components/case-study/TableOfContents.tsx",
+  "src/components/case-study/ResearchQuote.tsx",
+  "src/components/case-study/RevealSection.tsx",
+  "src/components/case-study/QuickServiceCta.tsx",
+  "src/components/case-study/NextProject.tsx",
+  "src/components/case-study/Prose.module.css",
+  "src/components/case-study/AnvieoProductMockups.tsx",
+]) {
+  assert(fs.existsSync(path.join(root, mod)), `Req 23.1: Maria Case Study module exists (${mod})`);
+}
+assert(
+  caseStudyHeroTsx.includes('href="/#work"') && nextProjectTsx.includes('href="/#work"'),
+  "Req 23.2: CaseStudyHero and NextProject provide Back to Selected Work link"
+);
+assert(
+  tocTsx.includes("IntersectionObserver") && caseStudyLayoutTsx.includes("<TableOfContents"),
+  "Req 23.3: CaseStudyLayout renders scroll-spy TableOfContents"
+);
 
 const siteTs = read("src/data/site.ts");
 const pageTsx = read("src/app/page.tsx");

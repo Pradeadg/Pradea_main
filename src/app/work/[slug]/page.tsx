@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Nav from "@/components/nav/Nav";
 import Footer from "@/components/sections/Footer";
-import WorkDetail from "@/components/sections/WorkDetail";
+import CaseStudyLayout from "@/components/case-study/CaseStudyLayout";
 import RetroAIBot from "@/components/RetroAIBot";
 import { getVisibleWork } from "@/data/work";
 
@@ -43,7 +43,7 @@ export default async function WorkCaseStudyPage({
       <Nav />
       <div className="scroll-layer">
         <main id="main-content">
-          <WorkDetail
+          <CaseStudyLayout
             item={item}
             index={index}
             prevItem={prevItem}
