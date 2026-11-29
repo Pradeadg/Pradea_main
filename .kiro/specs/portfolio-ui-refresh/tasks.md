@@ -223,6 +223,21 @@
 - [x] 14.8 Jalankan `npx tsc --noEmit`, `npm test`, `npm run build`, cek HTTP 200 pada `/` dan seluruh 5 route `/work/[slug]`, Chrome QA (`375/768/978/1440px`, reduced-motion, keyboard/TOC scroll-spy), serta Lighthouse (`Accessibility ≥ 95`, `CLS ≈ 0`)
   - _Requirements: 20.1–20.7, 23.1–23.7_
 
+## Group 15 — Case Study Transitions, 4:3 Placeholder Frames, Spacing, CTA & Global Scrollable Chatbot
+
+- [ ] 15.1 Bangun `PageTransition` (`TransitionProvider`, `usePageTransition`, `TransitionLink`, dan overlay ekspansi cover) mengikuti pola `3d2wud318k1-9.js` Maria untuk kartu `#work` → `/work/[slug]` dan `NextProject` → `/work/[next]`, menangkap rect/background/border-radius `[data-work-img]`, mengaktifkan `data-hero-exit`, serta menyinkronkan reset scroll `(0, 0)` dengan `LenisProvider` (dan mendukung `prefers-reduced-motion: reduce`)
+  - _Requirements: 18.1, 18.3, 23.8_
+- [ ] 15.2 Ganti `AnvieoProductMockups` di dalam `/work/[slug]` saja (pertahankan kartu `#work` di `/` tetap `16:9`) dengan frame placeholder gambar `4:3` (`aspect-ratio: 4 / 3`, status `"No image"`) yang bersih dan siap untuk unggahan gambar masa depan, lalu pensiunkan `AnvieoProductMockups` dari `/work/anvieo`
+  - _Requirements: 23.6_
+- [ ] 15.3 Perbaiki jarak vertikal pada `CaseStudyLayout` / `Prose` (`.section`, `.outcomesStack`, grid kartu, dan blok sebelum `h2`) dengan `margin-bottom` / `margin-top` ≥ `var(--space-16)` / `var(--space-20)` agar heading seperti `07 — DESIGN DECISIONS` tidak berdesakan dengan kartu di atasnya
+  - _Requirements: 23.4, 23.6_
+- [ ] 15.4 Perbaiki `QuickServiceCta` (`"Discuss a similar project"`) agar menaut ke `/#contact` dengan gaya tombol solid kontras tinggi aktif (`surface-12` background, `surface` text, bebas override `.prose a`, blob `violet-9` saat hover, fokus/hover jelas)
+  - _Requirements: 23.7_
+- [ ] 15.5 Pindahkan `RetroAIBot` ke `src/app/layout.tsx` (hapus dari `src/app/page.tsx` dan `src/app/work/[slug]/page.tsx`) agar tampil global, serta perbaiki gulir riwayat chat di `AIChatModal.tsx` dan `RetroAIBot.tsx` dengan `data-lenis-prevent`, `overflow-y: auto`, `overscroll-behavior: contain`, dan `min-height: 0`
+  - _Requirements: 22.4_
+- [ ] 15.6 Perbarui test suite (`portfolioUiRefresh.test.ts`, `copyV2.test.ts`), jalankan `npx tsc --noEmit`, `npm test`, `npm run build`, cek HTTP 200 di seluruh route, Chrome QA (transisi, `scrollY === 0`, frame `4:3`, spasi `07 — DESIGN DECISIONS`, tombol CTA, dan gulir mousewheel di chatbot), Lighthouse, serta restart preview port `3002`
+  - _Requirements: 20.1–20.7, 22.4, 23.6–23.8_
+
 ---
 
 ## Template prompt (tempel ke agent, ganti `<G>`)
