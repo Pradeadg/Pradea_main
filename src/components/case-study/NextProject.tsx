@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { WorkItem } from "@/data/work";
+import { TransitionLink } from "../motion/PageTransition";
 import styles from "./NextProject.module.css";
 
 function ProjectThumb({ item }: { item: WorkItem }) {
@@ -44,11 +45,12 @@ export default function NextProject({
       <div className="container">
         <div className={styles.projectNav}>
           {prevItem ? (
-            <Link
+            <TransitionLink
               href={prevItem.caseStudyHref ?? `/work/${prevItem.slug}`}
+              slug={prevItem.slug}
               className={styles.projectNavItem}
             >
-              <div className={styles.projectNavThumb}>
+              <div className={styles.projectNavThumb} data-work-img>
                 <ProjectThumb item={prevItem} />
               </div>
               <div className={styles.projectNavText}>
@@ -57,17 +59,18 @@ export default function NextProject({
                 </span>
                 <span className={styles.projectNavTitle}>{prevItem.title}</span>
               </div>
-            </Link>
+            </TransitionLink>
           ) : (
             <div />
           )}
 
           {nextItem ? (
-            <Link
+            <TransitionLink
               href={nextItem.caseStudyHref ?? `/work/${nextItem.slug}`}
+              slug={nextItem.slug}
               className={`${styles.projectNavItem} ${styles.projectNavItemNext}`}
             >
-              <div className={styles.projectNavThumb}>
+              <div className={styles.projectNavThumb} data-work-img>
                 <ProjectThumb item={nextItem} />
               </div>
               <div className={styles.projectNavText}>
@@ -76,7 +79,7 @@ export default function NextProject({
                 </span>
                 <span className={styles.projectNavTitle}>{nextItem.title}</span>
               </div>
-            </Link>
+            </TransitionLink>
           ) : (
             <div />
           )}

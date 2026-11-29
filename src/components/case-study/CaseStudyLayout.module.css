@@ -32,12 +32,55 @@
 }
 
 .section {
-  margin-bottom: var(--space-20);
+  margin-bottom: var(--space-24);
   scroll-margin-top: 120px;
 }
 
-.section:last-of-type {
+.sectionLast {
   margin-bottom: 0;
+}
+
+.placeholderGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+.placeholderSingle {
+  margin-top: var(--space-10);
+}
+
+.placeholderFigure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.placeholderFrame {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: var(--color-surface-2);
+  border: 1px dashed var(--color-wine-5);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholderLabel {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-default-10);
+}
+
+.placeholderCaption {
+  font-size: var(--text-xs);
+  color: var(--color-text-default-10);
+  line-height: var(--leading-normal);
 }
 
 .lead {
@@ -318,6 +361,12 @@
   .article {
     padding: clamp(48px, 12vw, 120px) 0 clamp(48px, 12vw, 100px);
   }
+  .section {
+    margin-bottom: var(--space-16);
+  }
+  .sectionLast {
+    margin-bottom: 0;
+  }
   .articleLayout {
     grid-template-columns: 1fr;
     gap: 0;
@@ -333,7 +382,8 @@
   .deliverablesList,
   .compareGrid,
   .explorationGrid,
-  .decisionGrid {
+  .decisionGrid,
+  .placeholderGrid {
     grid-template-columns: 1fr;
   }
   .numberedCard,

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, type PointerEvent, type ReactNode } from "react";
 import { Arrow } from "../ui/Icons";
 import styles from "./QuickServiceCta.module.css";
@@ -40,18 +41,38 @@ export default function QuickServiceCta({
     });
   };
 
-  return (
-    <a
-      href={href}
-      className={`btn ${variant === "solid" ? "btn-solid" : "btn-soft"} btn-md ${styles.root} ${className}`}
-      onPointerEnter={(e) => handlePointer(e, true)}
-      onPointerLeave={(e) => handlePointer(e, false)}
-    >
+  const classes = `btn ${variant === "solid" ? "btn-solid" : "btn-soft"} btn-md ${styles.root} ${className}`;
+  const content = (
+    <>
       <span className="btn-content">
         {children}
         <Arrow className="btn-icon" />
       </span>
       <span ref={blob} className={styles.blob} aria-hidden="true" />
+    </>
+  );
+
+  if (href.startsWith("/")) {
+    return (
+      <Link
+        href={href}
+        className={classes}
+        onPointerEnter={(e) => handlePointer(e, true)}
+        onPointerLeave={(e) => handlePointer(e, false)}
+      >
+        {content}
+      </Link>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      className={classes}
+      onPointerEnter={(e) => handlePointer(e, true)}
+      onPointerLeave={(e) => handlePointer(e, false)}
+    >
+      {content}
     </a>
   );
 }

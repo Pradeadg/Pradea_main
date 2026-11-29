@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { type CSSProperties, type PointerEvent } from "react";
 import type { WorkItem } from "@/data/work";
+import { TransitionLink } from "../motion/PageTransition";
 import styles from "./Work.module.css";
 
 export default function WorkCard({
@@ -22,7 +22,7 @@ export default function WorkCard({
   };
 
   const media = (
-    <div className={styles.media}>
+    <div className={styles.media} data-work-img data-palette={palette}>
       {item.media.kind === "image" ? (
         <img src={item.media.ref} alt={item.title} loading="lazy" />
       ) : item.media.kind === "video" ? (
@@ -143,16 +143,17 @@ export default function WorkCard({
       style={{ "--work-accent": `var(--color-${palette}-9)` } as CSSProperties}
     >
       {href ? (
-        <Link
+        <TransitionLink
           className={styles.mediaLink}
           href={href}
+          slug={item.slug}
           aria-label={`View case study: ${item.title}`}
           onPointerMove={move}
           onPointerEnter={move}
           onPointerLeave={(event) => move(event, false)}
         >
           {media}
-        </Link>
+        </TransitionLink>
       ) : (
         media
       )}

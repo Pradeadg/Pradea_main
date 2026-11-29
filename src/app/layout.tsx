@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { profile } from "@/data/profile";
 import LenisProvider from "@/components/motion/LenisProvider";
+import { TransitionProvider } from "@/components/motion/PageTransition";
 import LoadingScreen from "@/components/ui/LoadingScreen";
+import RetroAIBot from "@/components/RetroAIBot";
 import "lenis/dist/lenis.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
@@ -130,7 +132,12 @@ export default function RootLayout({
           Skip to main content
         </a>
         <div className="noise-overlay" aria-hidden="true" />
-        <LenisProvider>{children}</LenisProvider>
+        <TransitionProvider>
+          <LenisProvider>
+            {children}
+            <RetroAIBot />
+          </LenisProvider>
+        </TransitionProvider>
       </body>
     </html>
   );

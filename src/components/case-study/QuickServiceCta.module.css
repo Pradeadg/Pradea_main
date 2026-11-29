@@ -1,6 +1,24 @@
 /* Maria reference: QuickServiceCta-module__3nPeAW */
-.root {
+.root.root {
+  background: var(--color-surface-12);
+  color: var(--color-surface);
+  text-decoration: none;
+  --btn-blob-color: var(--color-violet-9);
   --cta-blob-color: var(--color-violet-9);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo);
+}
+
+.root.root:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(194, 168, 255, 0.22);
+}
+
+.root.root:focus-visible {
+  outline: 2px solid var(--color-violet-9);
+  outline-offset: 3px;
 }
 
 .blob {

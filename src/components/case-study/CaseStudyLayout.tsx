@@ -1,9 +1,7 @@
 import type { CSSProperties } from "react";
 import type { WorkItem } from "@/data/work";
-import { profile } from "@/data/profile";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
-import AnvieoProductMockups from "./AnvieoProductMockups";
 import CaseStudyHero from "./CaseStudyHero";
 import NextProject from "./NextProject";
 import QuickServiceCta from "./QuickServiceCta";
@@ -12,6 +10,40 @@ import RevealSection from "./RevealSection";
 import TableOfContents, { type TocItem } from "./TableOfContents";
 import proseStyles from "./Prose.module.css";
 import styles from "./CaseStudyLayout.module.css";
+
+interface PlaceholderSlot {
+  id: string;
+  caption: string;
+}
+
+const ANVIEO_PLACEHOLDER_SLOTS: PlaceholderSlot[] = [
+  {
+    id: "anvieo-dynamic-ui",
+    caption: "Track A & Track B — HR-First SaaS & Managed-Service Workspace",
+  },
+  {
+    id: "anvieo-garda-chat",
+    caption: "GARDA AI — Contextual Operations Chat & 1-Click Actions",
+  },
+  {
+    id: "anvieo-onboarding",
+    caption: "Simplified MSME Registration & Type Scale Refinement",
+  },
+];
+
+function PlaceholderFrame({ caption }: { caption: string }) {
+  return (
+    <figure className={styles.placeholderFigure}>
+      <div
+        className={styles.placeholderFrame}
+        data-testid="case-study-image-placeholder"
+      >
+        <span className={styles.placeholderLabel}>No image</span>
+      </div>
+      <figcaption className={styles.placeholderCaption}>{caption}</figcaption>
+    </figure>
+  );
+}
 
 const PALETTE_ORDER = ["yellow", "violet", "green", "blue"] as const;
 
@@ -52,10 +84,6 @@ export default function CaseStudyLayout({
   const accentStyle = {
     "--project-accent": `var(--color-${palette}-9)`,
   } as CSSProperties;
-
-  const whatsappDiscussUrl = `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(
-    `Hi Adam, I'm interested in discussing a project similar to ${item.title}`,
-  )}`;
 
   const tocItems = item.caseStudy ? ANVIEO_TOC : STANDARD_TOC;
 
@@ -256,7 +284,11 @@ export default function CaseStudyLayout({
                       <p className={styles.collabNote}>
                         {item.caseStudy.solution.engineeringCollaboration}
                       </p>
-                      <AnvieoProductMockups />
+                      <div className={styles.placeholderGrid}>
+                        {ANVIEO_PLACEHOLDER_SLOTS.map((slot) => (
+                          <PlaceholderFrame key={slot.id} caption={slot.caption} />
+                        ))}
+                      </div>
                     </section>
                   </ScrollReveal>
 
@@ -303,7 +335,7 @@ export default function CaseStudyLayout({
                   </ScrollReveal>
 
                   <ScrollReveal>
-                    <section id="takeaway" className={styles.section}>
+                    <section id="takeaway" className={`${styles.section} ${styles.sectionLast}`}>
                       <h2>11 — {item.caseStudy.keyTakeaway.heading}</h2>
                       <ResearchQuote
                         label="Product Reflection"
@@ -326,6 +358,11 @@ export default function CaseStudyLayout({
                     <section id="solution" className={styles.section}>
                       <h2>02 — Design Solution</h2>
                       <p>{item.solution}</p>
+                      <div className={styles.placeholderSingle}>
+                        <PlaceholderFrame
+                          caption={`${item.title} — Solution & Screen Preview`}
+                        />
+                      </div>
                     </section>
                   </ScrollReveal>
 
@@ -370,7 +407,7 @@ export default function CaseStudyLayout({
                   </ScrollReveal>
 
                   <ScrollReveal>
-                    <section id="deliverables" className={styles.section}>
+                    <section id="deliverables" className={`${styles.section} ${styles.sectionLast}`}>
                       <h2>05 — Deliverables</h2>
                       <ul className={styles.deliverablesList}>
                         {item.deliverables.map((deliv) => (
@@ -388,7 +425,7 @@ export default function CaseStudyLayout({
 
               <RevealSection ctaHeading="Interested in building calm, human-centered products?">
                 <div className={styles.actionsRow}>
-                  <QuickServiceCta href={whatsappDiscussUrl}>
+                  <QuickServiceCta href="/#contact">
                     Discuss a similar project
                   </QuickServiceCta>
                   {item.prototypeLink && (

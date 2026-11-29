@@ -86,9 +86,10 @@ export default function CaseStudyHero({
 
       <section
         className={styles.coverContainer}
+        data-cover-container
         aria-label={`${item.title} preview`}
       >
-        <div className={styles.coverImg}>
+        <div className={styles.coverImg} data-cover-img>
           {item.media.kind === "image" ? (
             <img src={item.media.ref} alt={item.title} />
           ) : item.media.kind === "video" ? (

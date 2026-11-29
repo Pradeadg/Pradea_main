@@ -268,7 +268,7 @@ const anvieoFiles = [
   "src/components/case-study/RevealSection.tsx",
   "src/components/case-study/QuickServiceCta.tsx",
   "src/components/case-study/NextProject.tsx",
-  "src/components/case-study/AnvieoProductMockups.tsx",
+  "src/components/motion/PageTransition.tsx",
 ];
 const anvieoForbiddenTerms = [
   "Senior",
@@ -311,14 +311,12 @@ check(
   "Anvieo data: includes /work/anvieo, Kemenkop UKM macro stat, PT Pixel Perdana Jaya, and HR-First SaaS",
 );
 
-const mockupsSrc = read("src/components/case-study/AnvieoProductMockups.tsx");
+const caseStudyLayoutSrc = read("src/components/case-study/CaseStudyLayout.tsx");
 check(
-  mockupsSrc.includes("TODO(verify)") &&
-    mockupsSrc.includes("HR-First SaaS Mode") &&
-    mockupsSrc.includes("Managed-Service Mode (PT Pixel)") &&
-    mockupsSrc.includes("GARDA AI") &&
-    mockupsSrc.includes("Simplified Registration"),
-  "Anvieo UI mockups: marked TODO(verify) and includes Dynamic UI switcher, GARDA AI, and Simplified Registration",
+  caseStudyLayoutSrc.includes("No image") &&
+    caseStudyLayoutSrc.includes("Simplified MSME Registration") &&
+    caseStudyLayoutSrc.includes("GARDA AI"),
+  "Anvieo Case Study: renders clean 4:3 No image placeholder slots instead of HTML mockups",
 );
 
 console.log(`\n=== Copy v2 Suite: ${passed} passed ===`);

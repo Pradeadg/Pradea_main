@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/nav/Nav";
 import Footer from "@/components/sections/Footer";
 import CaseStudyLayout from "@/components/case-study/CaseStudyLayout";
-import RetroAIBot from "@/components/RetroAIBot";
 import { getVisibleWork } from "@/data/work";
 
 export function generateStaticParams() {
@@ -52,7 +51,6 @@ export default async function WorkCaseStudyPage({
         </main>
         <Footer />
       </div>
-      <RetroAIBot />
     </>
   );
 }

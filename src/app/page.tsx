@@ -10,7 +10,6 @@ import Philosophy from "@/components/sections/Philosophy";
 import Services from "@/components/sections/Services";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
-import RetroAIBot from "@/components/RetroAIBot";
 import { FEATURES } from "@/data/site";
 
 export default function Home() {
@@ -32,7 +31,6 @@ export default function Home() {
         </main>
         <Footer />
       </div>
-      <RetroAIBot />
     </>
   );
 }

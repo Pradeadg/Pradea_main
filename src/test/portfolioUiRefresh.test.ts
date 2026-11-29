@@ -91,15 +91,29 @@ assert(
 
 const workTsx = read("src/components/sections/Work.tsx");
 const workCardTsx = read("src/components/sections/WorkCard.tsx");
+const workCss = read("src/components/sections/Work.module.css");
 const workPageTsx = read("src/app/work/[slug]/page.tsx");
 const caseStudyLayoutTsx = read("src/components/case-study/CaseStudyLayout.tsx");
+const caseStudyLayoutCss = read("src/components/case-study/CaseStudyLayout.module.css");
 const caseStudyHeroTsx = read("src/components/case-study/CaseStudyHero.tsx");
 const nextProjectTsx = read("src/components/case-study/NextProject.tsx");
 const tocTsx = read("src/components/case-study/TableOfContents.tsx");
+const pageTransitionTsx = read("src/components/motion/PageTransition.tsx");
+const lenisProviderTsx = read("src/components/motion/LenisProvider.tsx");
+const quickServiceCtaTsx = read("src/components/case-study/QuickServiceCta.tsx");
+const quickServiceCtaCss = read("src/components/case-study/QuickServiceCta.module.css");
+const proseCss = read("src/components/case-study/Prose.module.css");
+const retroBotTsx = read("src/components/RetroAIBot.tsx");
+const aiModalTsx = read("src/components/ai-bot/AIChatModal.tsx");
+
 assert(!workTsx.includes("ProjectModal"), "Req 12.10: Work section removes ProjectModal pop-up");
 assert(
-  workCardTsx.includes("work-cursor") && workCardTsx.includes("href={href}"),
-  "Req 13.5: WorkCard links via caseStudyHref and dispatches work-cursor"
+  workCardTsx.includes("work-cursor") &&
+    workCardTsx.includes("href={href}") &&
+    workCardTsx.includes("TransitionLink") &&
+    workCardTsx.includes("data-work-img") &&
+    workCss.includes("aspect-ratio: 16/9;"),
+  "Req 13.5 & 23.8: WorkCard uses TransitionLink, data-work-img, work-cursor, and keeps 16:9 on /"
 );
 assert(
   workPageTsx.includes("generateStaticParams") && workPageTsx.includes("<CaseStudyLayout"),
@@ -110,7 +124,13 @@ assert(
     !fs.existsSync(path.join(root, "src/components/sections/WorkDetail.module.css")),
   "Req 23.1: Legacy WorkDetail.tsx and WorkDetail.module.css are retired and removed"
 );
+assert(
+  !fs.existsSync(path.join(root, "src/components/case-study/AnvieoProductMockups.tsx")) &&
+    !fs.existsSync(path.join(root, "src/components/case-study/AnvieoProductMockups.module.css")),
+  "Req 23.6: AnvieoProductMockups is retired and removed from /work/anvieo"
+);
 for (const mod of [
+  "src/components/motion/PageTransition.tsx",
   "src/components/case-study/CaseStudyLayout.tsx",
   "src/components/case-study/CaseStudyHero.tsx",
   "src/components/case-study/TableOfContents.tsx",
@@ -119,21 +139,58 @@ for (const mod of [
   "src/components/case-study/QuickServiceCta.tsx",
   "src/components/case-study/NextProject.tsx",
   "src/components/case-study/Prose.module.css",
-  "src/components/case-study/AnvieoProductMockups.tsx",
 ]) {
-  assert(fs.existsSync(path.join(root, mod)), `Req 23.1: Maria Case Study module exists (${mod})`);
+  assert(fs.existsSync(path.join(root, mod)), `Req 23.1: Case Study / Transition module exists (${mod})`);
 }
 assert(
-  caseStudyHeroTsx.includes('href="/#work"') && nextProjectTsx.includes('href="/#work"'),
-  "Req 23.2: CaseStudyHero and NextProject provide Back to Selected Work link"
+  caseStudyHeroTsx.includes('href="/#work"') &&
+    caseStudyHeroTsx.includes("data-cover-img") &&
+    nextProjectTsx.includes('href="/#work"') &&
+    nextProjectTsx.includes("TransitionLink") &&
+    nextProjectTsx.includes("data-work-img"),
+  "Req 23.2 & 23.8: CaseStudyHero and NextProject expose data-cover-img / TransitionLink + data-work-img"
 );
 assert(
   tocTsx.includes("IntersectionObserver") && caseStudyLayoutTsx.includes("<TableOfContents"),
   "Req 23.3: CaseStudyLayout renders scroll-spy TableOfContents"
 );
-
+assert(
+  pageTransitionTsx.includes("TransitionProvider") &&
+    pageTransitionTsx.includes("usePageTransition") &&
+    pageTransitionTsx.includes("prefers-reduced-motion: reduce") &&
+    lenisProviderTsx.includes("window.__lenis") &&
+    layoutTsx.includes("<TransitionProvider>"),
+  "Req 23.8: PageTransition + LenisProvider synchronize scroll-to-top and reduced-motion"
+);
+assert(
+  caseStudyLayoutTsx.includes("No image") &&
+    caseStudyLayoutCss.includes("aspect-ratio: 4 / 3;") &&
+    !caseStudyLayoutCss.includes(".section:last-of-type"),
+  "Req 23.6: /work/[slug] renders 4:3 No image placeholders and preserves vertical spacing between sections"
+);
+assert(
+  caseStudyLayoutTsx.includes('href="/#contact"') &&
+    quickServiceCtaTsx.includes("btn-solid") &&
+    quickServiceCtaCss.includes("var(--color-surface-12)") &&
+    quickServiceCtaCss.includes("var(--color-violet-9)") &&
+    proseCss.includes("a:not(:global(.btn))"),
+  "Req 23.7: QuickServiceCta links to /#contact with active high-contrast solid styling"
+);
 const siteTs = read("src/data/site.ts");
 const pageTsx = read("src/app/page.tsx");
+assert(
+  layoutTsx.includes("<RetroAIBot />") &&
+    !pageTsx.includes("<RetroAIBot") &&
+    !workPageTsx.includes("<RetroAIBot") &&
+    retroBotTsx.includes("data-lenis-prevent") &&
+    retroBotTsx.includes("min-h-0") &&
+    retroBotTsx.includes("overscroll-contain") &&
+    aiModalTsx.includes("data-lenis-prevent") &&
+    aiModalTsx.includes("min-h-0") &&
+    aiModalTsx.includes("overscroll-contain"),
+  "Req 22.4: RetroAIBot is mounted globally in layout.tsx with data-lenis-prevent scrollable messages"
+);
+
 assert(siteTs.includes('NEXT_PUBLIC_SERVICES !== "false"'), "Req 21: FEATURES.services respects NEXT_PUBLIC_SERVICES=false");
 assert(pageTsx.includes("{FEATURES.services && <Services />}"), "Req 21: Home page gates Services behind FEATURES.services");
 

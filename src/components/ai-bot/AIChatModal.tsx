@@ -273,7 +273,11 @@ export default function AIChatModal({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-surface-card scrollbar-thin scrollbar-thumb-border-subtle scrollbar-track-transparent">
+        <div
+          data-lenis-prevent
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 space-y-3.5 bg-surface-card scrollbar-thin scrollbar-thumb-border-subtle scrollbar-track-transparent"
+          data-testid="ai-chat-modal-messages"
+        >
           {messages.map((msg) => (
             <div
               key={msg.id}
