@@ -194,6 +194,14 @@
 - [x] 12.9 Update test suite, jalankan `tsc --noEmit`, `npm test`, `npm run build`, `NEXT_PUBLIC_SERVICES=false npm run build`, Chrome QA (`375/768/978/1440px`, reduced-motion), & Lighthouse
   - _Requirements: 20.1–20.7, 21.3, 22.1–22.4_
 
+## Group 13 — Anvieo Flagship Case Study (`/work/anvieo`)
+
+- [x] 13.1 Copy aset Anvieo ke `public/projects/anvieo/` (`anvieo-mark-light.png`, `anvieo-mark-dark.png`, `anvieo-msme-couple.png`)
+- [x] 13.2 Tambah item `anvieo` (`verified: true`, `caseStudyHref: "/work/anvieo"`, struktur `01–11`, aturan Copy v2) ke `src/data/work.ts` dengan mempertahankan 4 card yang sudah ada
+- [x] 13.3 Tambah preview kartu `anvieo` di `WorkCard.tsx` dan komponen interaktif `AnvieoProductMockups.tsx` (HR-First SaaS vs Managed-Service PT Pixel Dynamic UI switcher, Embedded GARDA Chat, Before/After Simplified Registration & Type Scale; ditandai `TODO(verify)`)
+- [x] 13.4 Perluas `WorkDetail.tsx` & `WorkDetail.module.css` untuk merender 11 section terstruktur `/work/anvieo` sambil menjaga 4 route `/work/[slug]` lainnya tetap utuh
+- [x] 13.5 Perbarui test suite (`portfolioUiRefresh.test.ts`, `copyV2.test.ts`), jalankan `tsc --noEmit`, `npm test`, `npm run build`, verifikasi HTTP 200, Lighthouse (`/work/anvieo`), dan screenshot preview
+
 ---
 
 ## Template prompt (tempel ke agent, ganti `<G>`)

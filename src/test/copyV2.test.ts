@@ -257,4 +257,62 @@ check(
   "AI KB: refuses Ngelola/unproven metrics while Work is on hold",
 );
 
+// 8. Anvieo Case Study (/work/anvieo) assets, copy rules & forbidden terms check
+const anvieoFiles = [
+  "src/data/work.ts",
+  "src/components/sections/WorkCard.tsx",
+  "src/components/sections/WorkDetail.tsx",
+  "src/components/sections/AnvieoProductMockups.tsx",
+];
+const anvieoForbiddenTerms = [
+  "Senior",
+  "GT Wash",
+  "4+ hours/day",
+  "90%",
+  "two pilot partners",
+  "Kompost",
+  "ISO 27001",
+  "SOC 2",
+  "SLA 99.9%",
+  "builds Anvieo with Next.js",
+  "anvieo.com",
+];
+
+for (const file of anvieoFiles) {
+  const src = read(file);
+  for (const term of anvieoForbiddenTerms) {
+    check(
+      !src.toLowerCase().includes(term.toLowerCase()),
+      `Anvieo rules: ${file} does not contain "${term}"`,
+    );
+  }
+}
+
+for (const asset of [
+  "public/projects/anvieo/anvieo-mark-light.png",
+  "public/projects/anvieo/anvieo-mark-dark.png",
+  "public/projects/anvieo/anvieo-msme-couple.png",
+]) {
+  check(fs.existsSync(path.join(root, asset)), `Anvieo asset exists: ${asset}`);
+}
+
+const workTs = read("src/data/work.ts");
+check(
+  workTs.includes('slug: "anvieo"') &&
+    workTs.includes("64+ million") &&
+    workTs.includes("PT Pixel Perdana Jaya") &&
+    workTs.includes("HR-First SaaS"),
+  "Anvieo data: includes /work/anvieo, Kemenkop UKM macro stat, PT Pixel Perdana Jaya, and HR-First SaaS",
+);
+
+const mockupsSrc = read("src/components/sections/AnvieoProductMockups.tsx");
+check(
+  mockupsSrc.includes("TODO(verify)") &&
+    mockupsSrc.includes("HR-First SaaS Mode") &&
+    mockupsSrc.includes("Managed-Service Mode (PT Pixel)") &&
+    mockupsSrc.includes("GARDA AI") &&
+    mockupsSrc.includes("Simplified Registration"),
+  "Anvieo UI mockups: marked TODO(verify) and includes Dynamic UI switcher, GARDA AI, and Simplified Registration",
+);
+
 console.log(`\n=== Copy v2 Suite: ${passed} passed ===`);

@@ -4,6 +4,7 @@ import type { WorkItem } from "@/data/work";
 import { profile } from "@/data/profile";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
+import AnvieoProductMockups from "./AnvieoProductMockups";
 import styles from "./WorkDetail.module.css";
 
 const PALETTE_ORDER = ["yellow", "violet", "green", "blue"] as const;
@@ -56,21 +57,41 @@ export default function WorkDetail({
                 <p className={styles.summary}>{item.overview}</p>
               </div>
               <dl className={styles.meta}>
-                <div className={styles.metaItem}>
-                  <dt className={styles.metaLabel}>Client / Context</dt>
-                  <dd className={styles.metaValue}>{item.clientOrContext}</dd>
-                </div>
+                {item.role ? (
+                  <div className={styles.metaItem}>
+                    <dt className={styles.metaLabel}>Role</dt>
+                    <dd className={styles.metaValue}>
+                      {item.role}
+                      {item.roleScope ? (
+                        <span className={styles.metaSub}>{item.roleScope}</span>
+                      ) : null}
+                    </dd>
+                  </div>
+                ) : (
+                  <div className={styles.metaItem}>
+                    <dt className={styles.metaLabel}>Client / Context</dt>
+                    <dd className={styles.metaValue}>{item.clientOrContext}</dd>
+                  </div>
+                )}
                 <div className={styles.metaItem}>
                   <dt className={styles.metaLabel}>Timeline</dt>
                   <dd className={styles.metaValue}>{item.period}</dd>
                 </div>
                 <div className={styles.metaItem}>
-                  <dt className={styles.metaLabel}>Discipline</dt>
-                  <dd className={styles.metaValue}>{item.category}</dd>
+                  <dt className={styles.metaLabel}>
+                    {item.role ? "Context" : "Discipline"}
+                  </dt>
+                  <dd className={styles.metaValue}>
+                    {item.role ? item.clientOrContext : item.category}
+                  </dd>
                 </div>
                 <div className={styles.metaItem}>
-                  <dt className={styles.metaLabel}>Headline Outcome</dt>
-                  <dd className={styles.metaValue}>{item.outcome}</dd>
+                  <dt className={styles.metaLabel}>
+                    {item.status ? "Status" : "Headline Outcome"}
+                  </dt>
+                  <dd className={styles.metaValue}>
+                    {item.status ?? item.outcome}
+                  </dd>
                 </div>
               </dl>
             </div>
@@ -90,6 +111,67 @@ export default function WorkDetail({
                 )}
                 <source src={item.media.ref} />
               </video>
+            ) : item.media.ref === "anvieo" ? (
+              // TODO(verify): swap with final Figma exports when ready
+              <div className={styles.anvieoCover}>
+                <div className={styles.anvieoCoverLeft}>
+                  <div className={styles.anvieoCoverTop}>
+                    <span className={styles.anvieoCoverBrand}>
+                      <img
+                        src="/projects/anvieo/anvieo-mark-light.png"
+                        alt="Anvieo light brand mark on dark workspace header"
+                        width={28}
+                        height={28}
+                        className={styles.anvieoCoverLogo}
+                      />
+                      <span>Anvieo Workspace</span>
+                    </span>
+                    <span className={styles.anvieoLightChip}>
+                      <img
+                        src="/projects/anvieo/anvieo-mark-dark.png"
+                        alt="Anvieo dark brand mark on light badge"
+                        width={18}
+                        height={18}
+                        className={styles.anvieoCoverLogoSm}
+                      />
+                      <span>Dual-Track ERP + GARDA AI</span>
+                    </span>
+                  </div>
+
+                  <div className={styles.anvieoCoverCenter}>
+                    <span className={styles.mockupClient}>
+                      {item.clientOrContext}
+                    </span>
+                    <strong className={styles.anvieoCoverHeadline}>
+                      Calm operational visibility for Indonesian MSMEs—without
+                      ERP bloat.
+                    </strong>
+                  </div>
+
+                  <div className={styles.mockupMetrics}>
+                    {item.metrics.map((metric) => (
+                      <div key={metric.label} className={styles.mockupMetric}>
+                        <span className={styles.mockupMetricVal}>
+                          {metric.value}
+                        </span>
+                        <span className={styles.mockupMetricLbl}>
+                          {metric.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.anvieoCoverRight}>
+                  <img
+                    src="/projects/anvieo/anvieo-msme-couple.png"
+                    alt="Indonesian MSME business owners collaborating on a tablet using Anvieo"
+                    width={1281}
+                    height={1228}
+                    className={styles.anvieoCoverCouple}
+                  />
+                </div>
+              </div>
             ) : (
               <div className={styles.mockup}>
                 <div className={styles.mockupTop}>
@@ -130,7 +212,301 @@ export default function WorkDetail({
 
       <div className={styles.article}>
         <div className="container">
-          <div className={styles.articleLayout}>
+          {item.caseStudy ? (
+            <div className={styles.articleLayout}>
+              <aside className={styles.tocCol} aria-label="Case study sections">
+                <span className={styles.tocLabel}>Case Study 01–11</span>
+                <a href="#overview" className={styles.tocLink}>
+                  01. Overview
+                </a>
+                <a href="#challenge" className={styles.tocLink}>
+                  02. The Challenge
+                </a>
+                <a href="#discovery" className={styles.tocLink}>
+                  03. Discovery
+                </a>
+                <a href="#insight" className={styles.tocLink}>
+                  04. Core Insight
+                </a>
+                <a href="#findings-hypotheses" className={styles.tocLink}>
+                  05. Findings vs. Hypotheses
+                </a>
+                <a href="#exploration" className={styles.tocLink}>
+                  06. Exploration
+                </a>
+                <a href="#decisions" className={styles.tocLink}>
+                  07. Design Decisions
+                </a>
+                <a href="#solution" className={styles.tocLink}>
+                  08. The Solution
+                </a>
+                <a href="#status" className={styles.tocLink}>
+                  09. Current Status
+                </a>
+                <a href="#next-steps" className={styles.tocLink}>
+                  10. Next Steps
+                </a>
+                <a href="#takeaway" className={styles.tocLink}>
+                  11. Key Takeaway
+                </a>
+              </aside>
+
+              <div>
+                <ScrollReveal>
+                  <section id="overview" className={styles.section}>
+                    <span className={styles.sectionStep}>01 — Overview</span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.overview.heading}
+                    </h2>
+                    <p className={styles.sectionLead}>
+                      {item.caseStudy.overview.lead}
+                    </p>
+                    <p className={styles.sectionBody}>
+                      {item.caseStudy.overview.body}
+                    </p>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="challenge" className={styles.section}>
+                    <span className={styles.sectionStep}>
+                      02 — The Challenge
+                    </span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.challenge.heading}
+                    </h2>
+                    <p className={styles.sectionLead}>
+                      {item.caseStudy.challenge.lead}
+                    </p>
+                    <p className={styles.sectionBody}>
+                      {item.caseStudy.challenge.body}
+                    </p>
+                    <div className={styles.macroStatCard}>
+                      <strong className={styles.macroStatVal}>
+                        {item.caseStudy.challenge.macroStat.value}
+                      </strong>
+                      <span className={styles.macroStatLbl}>
+                        {item.caseStudy.challenge.macroStat.label}
+                      </span>
+                      <span className={styles.macroStatSrc}>
+                        Source: {item.caseStudy.challenge.macroStat.source}
+                      </span>
+                    </div>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="discovery" className={styles.section}>
+                    <span className={styles.sectionStep}>03 — Discovery</span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.discovery.heading}
+                    </h2>
+                    <div className={styles.numberedList}>
+                      {item.caseStudy.discovery.items.map((disc) => (
+                        <div key={disc.number} className={styles.numberedCard}>
+                          <span className={styles.cardNum}>{disc.number}</span>
+                          <div>
+                            <h3 className={styles.featureTitle}>{disc.title}</h3>
+                            <p className={styles.featureDesc}>
+                              {disc.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="insight" className={styles.section}>
+                    <span className={styles.sectionStep}>
+                      04 — {item.caseStudy.coreInsight.heading}
+                    </span>
+                    <blockquote className={styles.quoteBlock}>
+                      “{item.caseStudy.coreInsight.quote}”
+                    </blockquote>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="findings-hypotheses" className={styles.section}>
+                    <span className={styles.sectionStep}>
+                      05 — Findings vs. Hypotheses
+                    </span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.findingsVsHypotheses.heading}
+                    </h2>
+                    <div className={styles.compareGrid}>
+                      <div className={styles.compareCard}>
+                        <h3 className={styles.compareHeading}>
+                          Validated Findings
+                        </h3>
+                        <ul className={styles.bulletList}>
+                          {item.caseStudy.findingsVsHypotheses.findings.map(
+                            (finding) => (
+                              <li key={finding}>{finding}</li>
+                            ),
+                          )}
+                        </ul>
+                      </div>
+                      <div className={styles.compareCard}>
+                        <h3 className={styles.compareHeading}>
+                          Working Hypotheses
+                        </h3>
+                        <ul className={styles.bulletList}>
+                          {item.caseStudy.findingsVsHypotheses.hypotheses.map(
+                            (hyp) => (
+                              <li key={hyp}>{hyp}</li>
+                            ),
+                          )}
+                        </ul>
+                      </div>
+                    </div>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="exploration" className={styles.section}>
+                    <span className={styles.sectionStep}>06 — Exploration</span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.exploration.heading}
+                    </h2>
+                    <div className={styles.explorationGrid}>
+                      {item.caseStudy.exploration.items.map((exp) => (
+                        <div key={exp.number} className={styles.featureCard}>
+                          <span className={styles.cardNum}>{exp.number}</span>
+                          <h3 className={styles.featureTitle}>{exp.title}</h3>
+                          <p className={styles.featureDesc}>{exp.summary}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="decisions" className={styles.section}>
+                    <span className={styles.sectionStep}>
+                      07 — Design Decisions
+                    </span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.designDecisions.heading}
+                    </h2>
+                    <div className={styles.decisionsList}>
+                      {item.caseStudy.designDecisions.pairs.map((pair) => (
+                        <div key={pair.number} className={styles.decisionCard}>
+                          <span className={styles.cardNum}>{pair.number}</span>
+                          <div className={styles.decisionGrid}>
+                            <div>
+                              <span className={styles.decisionLbl}>Problem</span>
+                              <p className={styles.decisionText}>
+                                {pair.problem}
+                              </p>
+                            </div>
+                            <div>
+                              <span className={styles.decisionLblAccent}>
+                                Design Response
+                              </span>
+                              <p className={styles.decisionText}>
+                                {pair.response}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="solution" className={styles.section}>
+                    <span className={styles.sectionStep}>08 — The Solution</span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.solution.heading}
+                    </h2>
+                    <p className={styles.sectionLead}>
+                      {item.caseStudy.solution.lead}
+                    </p>
+                    <div className={styles.compareGrid}>
+                      {item.caseStudy.solution.tracks.map((track) => (
+                        <div key={track.title} className={styles.featureCard}>
+                          <span className={styles.trackTag}>{track.label}</span>
+                          <h3 className={styles.featureTitle}>{track.title}</h3>
+                          <p className={styles.featureDesc}>
+                            {track.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className={styles.collabNote}>
+                      {item.caseStudy.solution.engineeringCollaboration}
+                    </p>
+
+                    <AnvieoProductMockups />
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="status" className={styles.section}>
+                    <span className={styles.sectionStep}>
+                      09 — Current Status
+                    </span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.currentStatus.heading}
+                    </h2>
+                    <div className={styles.statusBox}>
+                      <span className={styles.statusPill}>
+                        {item.caseStudy.currentStatus.statusBadge}
+                      </span>
+                      <p className={styles.sectionBody}>
+                        {item.caseStudy.currentStatus.body}
+                      </p>
+                    </div>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="next-steps" className={styles.section}>
+                    <span className={styles.sectionStep}>
+                      10 — Next Steps to Validate
+                    </span>
+                    <h2 className={styles.sectionTitle}>
+                      {item.caseStudy.nextSteps.heading}
+                    </h2>
+                    <div className={styles.numberedList}>
+                      {item.caseStudy.nextSteps.items.map((step) => (
+                        <div key={step.number} className={styles.numberedCard}>
+                          <span className={styles.cardNum}>{step.number}</span>
+                          <div>
+                            <h3 className={styles.featureTitle}>{step.title}</h3>
+                            <p className={styles.featureDesc}>
+                              {step.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                </ScrollReveal>
+
+                <ScrollReveal>
+                  <section id="takeaway" className={styles.section}>
+                    <span className={styles.sectionStep}>
+                      11 — {item.caseStudy.keyTakeaway.heading}
+                    </span>
+                    <blockquote className={styles.quoteBlock}>
+                      “{item.caseStudy.keyTakeaway.quote}”
+                    </blockquote>
+                    <div className={styles.actionsRow}>
+                      <SmartBtn href={whatsappDiscussUrl} variant="solid">
+                        Discuss a similar project
+                      </SmartBtn>
+                    </div>
+                  </section>
+                </ScrollReveal>
+              </div>
+            </div>
+          ) : (
+            <div className={styles.articleLayout}>
             <aside className={styles.tocCol} aria-label="Case study sections">
               <span className={styles.tocLabel}>Contents</span>
               <a href="#problem" className={styles.tocLink}>
@@ -224,6 +600,7 @@ export default function WorkDetail({
               </ScrollReveal>
             </div>
           </div>
+          )}
         </div>
       </div>
 

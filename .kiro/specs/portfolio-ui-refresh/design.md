@@ -284,12 +284,14 @@ export const NAV = [
   { id: 'philosophy', label: 'Approach' },
   { id: 'services', label: 'Services', feature: 'services' }, { id: 'contact', label: 'Contact' },
 ]
-// data/work.ts (untouched in Copy v2 iteration)
+// data/work.ts (diperluas untuk mendukung structured 01-11 case study pada /work/anvieo)
 export interface WorkItem {
   slug: string; title: string; outcome: string; tags: string[]
   category?: string; verified: boolean
+  role?: string; roleScope?: string; status?: string
   media: { kind: 'mockup' | 'image' | 'video'; ref: string; mobileRef?: string }
   caseStudyHref?: string
+  caseStudy?: StructuredCaseStudy
 }
 // data/principles.ts
 export interface Principle { id: 1|2|3|4; title: string; body: string }

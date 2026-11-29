@@ -231,6 +231,166 @@
   color: var(--color-text-default-9);
 }
 
+/* Anvieo bespoke HTML Product UI + MSME visual preview */
+.anvieoMockup {
+  padding: clamp(18px, 3.5%, 36px);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: radial-gradient(
+    ellipse 85% 75% at 15% 15%,
+    color-mix(in srgb, var(--work-accent) 14%, transparent),
+    var(--color-surface-2) 65%
+  );
+  transition: transform 0.5s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+.anvieoBrandBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--work-accent);
+  font-weight: 600;
+}
+.anvieoMarkImg {
+  width: 22px !important;
+  height: 22px !important;
+  object-fit: contain !important;
+  flex-shrink: 0;
+}
+.anvieoStage {
+  display: grid;
+  grid-template-columns: 1.55fr 0.85fr;
+  gap: 18px;
+  align-items: end;
+  flex: 1;
+  min-height: 0;
+}
+.anvieoUiShell {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  border: 1px solid var(--color-wine-4);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  align-self: center;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.55);
+}
+.anvieoUiSidebar {
+  padding: 14px 12px;
+  border-right: 1px solid var(--color-wine-4);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--color-text-default-10);
+  background: color-mix(in srgb, var(--color-surface-2) 75%, transparent);
+}
+.anvieoUiNavActive {
+  color: var(--color-surface);
+  background: var(--work-accent);
+  font-weight: 600;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.anvieoUiSidebar > span:not(.anvieoUiNavActive) {
+  padding: 4px 8px;
+}
+.anvieoUiNavAi {
+  margin-top: auto;
+  color: var(--work-accent);
+  font-weight: 600;
+}
+.anvieoUiMain {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.anvieoUiHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-default-12);
+}
+.anvieoUiPill {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  border: 1px solid color-mix(in srgb, var(--work-accent) 45%, transparent);
+  color: var(--work-accent);
+}
+.anvieoUiKpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.anvieoUiKpis > div {
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-wine-4);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.anvieoUiKpis strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-default-12);
+}
+.anvieoUiKpis span {
+  font-size: 10px;
+  color: var(--color-text-default-10);
+}
+.anvieoGardaBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--work-accent) 9%, var(--color-surface-2));
+  border: 1px solid color-mix(in srgb, var(--work-accent) 32%, var(--color-wine-4));
+}
+.anvieoGardaTag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--work-accent);
+  white-space: nowrap;
+}
+.anvieoGardaPrompt {
+  font-size: 11px;
+  color: var(--color-text-default-11);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.anvieoPortraitWrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.anvieoCoupleImg {
+  width: 100% !important;
+  max-height: 100%;
+  height: auto !important;
+  object-fit: contain !important;
+  object-position: bottom right;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.45));
+}
+
 @media (hover: hover) and (pointer: fine) {
   .mediaLink:hover {
     transform: translateY(-4px) scale(1.015);
@@ -239,7 +399,14 @@
   .mediaLink:hover video {
     transform: scale(1.08);
   }
-  .mediaLink:hover .mockup {
+  .mediaLink:hover .mockup,
+  .mediaLink:hover .anvieoMockup {
+    transform: scale(1.02);
+  }
+  .mediaLink:hover .anvieoMarkImg {
+    transform: none;
+  }
+  .mediaLink:hover .anvieoCoupleImg {
     transform: scale(1.03);
   }
 }
@@ -268,6 +435,22 @@
   }
   .mockupMeta,
   .mockupMetrics {
+    display: none;
+  }
+  .anvieoStage {
+    grid-template-columns: 1fr;
+  }
+  .anvieoUiShell {
+    grid-template-columns: 1fr;
+  }
+  .anvieoUiSidebar,
+  .anvieoPortraitWrap {
+    display: none;
+  }
+  .anvieoUiKpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .anvieoUiKpis > div:last-child {
     display: none;
   }
   .mockupHeadline {

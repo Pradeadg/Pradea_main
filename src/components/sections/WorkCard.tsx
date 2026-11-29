@@ -39,6 +39,75 @@ export default function WorkCard({
           )}
           <source src={item.media.ref} />
         </video>
+      ) : item.media.ref === "anvieo" ? (
+        // TODO(verify): swap with final Figma exports when ready
+        <div className={styles.anvieoMockup}>
+          <div className={styles.mockupTop}>
+            <span className={styles.anvieoBrandBadge}>
+              <img
+                src="/projects/anvieo/anvieo-mark-light.png"
+                alt="Anvieo logo mark on dark surface"
+                width={22}
+                height={22}
+                className={styles.anvieoMarkImg}
+              />
+              <span>
+                {String(index + 1).padStart(2, "0")} / Anvieo · HR-First SaaS
+              </span>
+            </span>
+            <span className={styles.mockupMeta}>
+              {item.period} · Pilot Partner: PT Pixel
+            </span>
+          </div>
+
+          <div className={styles.anvieoStage}>
+            <div className={styles.anvieoUiShell} aria-hidden="true">
+              <div className={styles.anvieoUiSidebar}>
+                <span className={styles.anvieoUiNavActive}>Overview</span>
+                <span>Employees</span>
+                <span>Attendance / Shifts</span>
+                <span>Leave &amp; Requests</span>
+                <span className={styles.anvieoUiNavAi}>GARDA AI</span>
+              </div>
+              <div className={styles.anvieoUiMain}>
+                <div className={styles.anvieoUiHeader}>
+                  <span>Morning Operations · HR-First Mode</span>
+                  <span className={styles.anvieoUiPill}>Dynamic UI</span>
+                </div>
+                <div className={styles.anvieoUiKpis}>
+                  <div>
+                    <strong>24 / 26</strong>
+                    <span>Checked In</span>
+                  </div>
+                  <div>
+                    <strong>3 Pending</strong>
+                    <span>Leave Requests</span>
+                  </div>
+                  <div>
+                    <strong>PT Pixel</strong>
+                    <span>Pilot Mode Ready</span>
+                  </div>
+                </div>
+                <div className={styles.anvieoGardaBar}>
+                  <span className={styles.anvieoGardaTag}>GARDA AI</span>
+                  <span className={styles.anvieoGardaPrompt}>
+                    “2 morning shifts need coverage — notify standby staff?”
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.anvieoPortraitWrap}>
+              <img
+                src="/projects/anvieo/anvieo-msme-couple.png"
+                alt="Indonesian MSME business couple reviewing daily operations together on a tablet"
+                width={1281}
+                height={1228}
+                className={styles.anvieoCoupleImg}
+              />
+            </div>
+          </div>
+        </div>
       ) : (
         <div className={styles.mockup}>
           <div className={styles.mockupTop}>

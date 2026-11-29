@@ -79,7 +79,11 @@ assert(aboutTsx.includes("<AboutBioScroll"), "Req 19.4: About renders AboutBioSc
 
 // Req 12 & 13 Option A: /work/[slug] route & WorkCursor without ProjectModal on Work
 const visibleWork = getVisibleWork();
-assert(visibleWork.length === 4, "Req 12: getVisibleWork returns all 4 verified case studies");
+assert(visibleWork.length === 5, "Req 12: getVisibleWork returns all 5 verified case studies (Anvieo + existing 4)");
+assert(
+  visibleWork.some((item) => item.slug === "anvieo" && item.caseStudyHref === "/work/anvieo" && Boolean(item.caseStudy)),
+  "Req 12: Anvieo case study is verified with /work/anvieo href and 01-11 structured narrative"
+);
 assert(
   visibleWork.every((item) => item.caseStudyHref === `/work/${item.slug}`),
   "Req 12.10: All verified Work items point to /work/<slug>"

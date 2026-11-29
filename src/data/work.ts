@@ -15,6 +15,90 @@ export interface WorkFeature {
   iconName: string;
 }
 
+export interface CaseStudyDiscoveryItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface CaseStudyDecisionPair {
+  number: string;
+  problem: string;
+  response: string;
+}
+
+export interface CaseStudyExplorationCard {
+  number: string;
+  title: string;
+  summary: string;
+}
+
+export interface StructuredCaseStudy {
+  overview: {
+    heading: string;
+    lead: string;
+    body: string;
+  };
+  challenge: {
+    heading: string;
+    lead: string;
+    body: string;
+    macroStat: {
+      value: string;
+      label: string;
+      source: string;
+    };
+  };
+  discovery: {
+    heading: string;
+    items: CaseStudyDiscoveryItem[];
+  };
+  coreInsight: {
+    heading: string;
+    quote: string;
+  };
+  findingsVsHypotheses: {
+    heading: string;
+    findings: string[];
+    hypotheses: string[];
+  };
+  exploration: {
+    heading: string;
+    items: CaseStudyExplorationCard[];
+  };
+  designDecisions: {
+    heading: string;
+    pairs: CaseStudyDecisionPair[];
+  };
+  solution: {
+    heading: string;
+    lead: string;
+    tracks: {
+      label: string;
+      title: string;
+      description: string;
+    }[];
+    engineeringCollaboration: string;
+  };
+  currentStatus: {
+    heading: string;
+    statusBadge: string;
+    body: string;
+  };
+  nextSteps: {
+    heading: string;
+    items: {
+      number: string;
+      title: string;
+      description: string;
+    }[];
+  };
+  keyTakeaway: {
+    heading: string;
+    quote: string;
+  };
+}
+
 export interface WorkItem {
   id: string;
   slug: string;
@@ -24,6 +108,9 @@ export interface WorkItem {
   category: "Product Design" | "Design System" | "Mobile UX" | "Brand Identity";
   period: string;
   clientOrContext: string;
+  role?: string;
+  roleScope?: string;
+  status?: string;
   featured: boolean;
   verified: boolean;
   imageAccent: string;
@@ -38,11 +125,244 @@ export interface WorkItem {
   media: WorkMedia;
   caseStudyHref?: string;
   features: WorkFeature[];
+  caseStudy?: StructuredCaseStudy;
 }
 
 export type CaseStudy = WorkItem;
 
 export const WORK_ITEMS: WorkItem[] = [
+  {
+    id: "anvieo",
+    slug: "anvieo",
+    title: "Anvieo — Modular ERP + GARDA AI for MSMEs",
+    outcome: "HR-First SaaS & Pilot Prep",
+    tagline:
+      "Modular ERP + embedded GARDA AI workspace helping Indonesian MSMEs replace scattered chats and spreadsheets with one calm operational system.",
+    category: "Product Design",
+    period: "Apr 2026 – Present",
+    clientOrContext: "Digdaya x Bank Indonesia Hackathon → Active Product",
+    role: "Co-founder & Product Designer",
+    roleScope:
+      "Core Dashboard, Simplified Registration & Onboarding, Dynamic UI, GARDA Chat UX — working alongside our engineering lead",
+    status: "In Progress (HR-First SaaS & Pilot Preparation)",
+    featured: true,
+    verified: true,
+    imageAccent: "from-amber-400/20 via-yellow-500/10 to-transparent",
+    overview:
+      "Anvieo brings modular ERP workflows and GARDA, an embedded AI assistant, into one lightweight workspace so MSME owners can monitor operations and act without switching across scattered tools.",
+    problem:
+      "Indonesia's MSMEs account for roughly 64+ million businesses and over 60% of national GDP (Ministry of Cooperatives and SMEs / Kemenkop UKM), yet many growing teams still rely on disconnected WhatsApp threads, spreadsheets, and paper notes.",
+    solution:
+      "Designed a dual-track product architecture alongside engineering: a calm HR-first SaaS entry for general SMEs, a modular Managed-Service workspace for pilot partner PT Pixel Perdana Jaya, simplified registration and readable typography, and GARDA Chat embedded directly inside operational views.",
+    deliverables: [
+      "HR-First SaaS Core Dashboard",
+      "Dynamic Multi-Tenant UI System",
+      "Simplified Registration & Onboarding",
+      "Embedded GARDA AI Chat UX",
+    ],
+    metrics: [
+      { label: "Indonesian MSMEs (Kemenkop UKM)", value: "64M+ / >60% GDP" },
+      { label: "General SaaS Entry", value: "HR-First" },
+      { label: "Confirmed Pilot Partner", value: "PT Pixel" },
+    ],
+    tags: [
+      "Product Design",
+      "SaaS & ERP",
+      "GARDA AI UX",
+      "Dynamic UI",
+      "Onboarding",
+    ],
+    media: {
+      kind: "mockup",
+      ref: "anvieo",
+    },
+    caseStudyHref: "/work/anvieo",
+    features: [
+      {
+        title: "HR-First SaaS Entry",
+        description:
+          "Scoped general SME onboarding to Overview, Employees, Attendance / Shifts, Leave & Requests, and GARDA AI to remove early ERP overwhelm.",
+        iconName: "Users",
+      },
+      {
+        title: "Dynamic Managed-Service UI",
+        description:
+          "Adapts workspace modules per tenant so pilot partner PT Pixel Perdana Jaya can manage service workflows, inventory, and client updates in one place.",
+        iconName: "Layers",
+      },
+      {
+        title: "Embedded GARDA Chat",
+        description:
+          "Sits inside operational views with contextual prompts and 1-click action buttons instead of behaving like a detached chat box.",
+        iconName: "Sparkles",
+      },
+    ],
+    caseStudy: {
+      overview: {
+        heading: "Context before process.",
+        lead: "Anvieo started at the Digdaya x Bank Indonesia Hackathon and evolved into an active product built for growing Indonesian MSMEs.",
+        body: "Anvieo brings modular ERP workflows and GARDA, an embedded AI assistant, into one lightweight workspace so MSME owners can monitor operations and act without switching across scattered tools.",
+      },
+      challenge: {
+        heading: "Operational visibility breaks down across disconnected tools.",
+        lead: "Growing teams spend their day chasing context across separate apps instead of running the business.",
+        body: "Indonesia's MSMEs account for roughly 64+ million businesses and over 60% of national GDP (Ministry of Cooperatives and SMEs / Kemenkop UKM), yet many growing teams still rely on disconnected WhatsApp threads, spreadsheets, and paper notes. Once staff, shifts, inventory, and client updates scale beyond a few people, owners lose a clear view of what needs attention today.",
+        macroStat: {
+          value: "64M+ businesses · >60% GDP",
+          label: "Indonesian MSME footprint powering the national economy",
+          source: "Ministry of Cooperatives and SMEs (Kemenkop UKM)",
+        },
+      },
+      discovery: {
+        heading: "Grounding scope in real operations and engineering reality.",
+        items: [
+          {
+            number: "01",
+            title: "Managed-Service Pilot Discovery (PT Pixel Perdana Jaya)",
+            description:
+              "Mapped how inventory, service workflows, and client updates were scattered across multiple channels.",
+          },
+          {
+            number: "02",
+            title: "SaaS Scope Alignment with Engineering",
+            description:
+              "Reviewed early product complexity with our engineering lead and aligned on launching the general SaaS release with HR workflows first instead of exposing every ERP module at once.",
+          },
+          {
+            number: "03",
+            title: "Cross-Channel Workflow Mapping",
+            description:
+              "Traced how daily operational updates moved between WhatsApp threads, spreadsheets, and branch staff.",
+          },
+        ],
+      },
+      coreInsight: {
+        heading: "Core Insight",
+        quote:
+          "The bottleneck isn't effort—it's the lack of one calm system that connects daily data and surfaces what needs action now.",
+      },
+      findingsVsHypotheses: {
+        heading: "Separating what we observed from what we are testing next.",
+        findings: [
+          "Daily updates are fragmented across chat threads, ad-hoc spreadsheets, and manual notes.",
+          "Dense multi-field registration and full-suite ERP menus create immediate friction during first-time setup.",
+          "Small teams need a lighter entry point that delivers value in minutes rather than weeks of configuration.",
+        ],
+        hypotheses: [
+          "Launching general SaaS with an HR-first entry (employees, attendance, shifts, leave) reduces setup friction and gives owners an immediate daily habit.",
+          "Embedding GARDA directly inside operational screens helps non-technical owners ask plain questions and act faster.",
+        ],
+      },
+      exploration: {
+        heading: "Four exploration tracks shaping the product experience.",
+        items: [
+          {
+            number: "01",
+            title: "HR-First SaaS Entry",
+            summary:
+              "Focused navigation built around Overview, Employees, Attendance / Shifts, Leave & Requests, and GARDA AI as the first general SaaS milestone.",
+          },
+          {
+            number: "02",
+            title: "Managed-Service Mode (PT Pixel)",
+            summary:
+              "Modular tenant configuration layering service jobs, inventory, and client update tracking for confirmed pilot partner PT Pixel Perdana Jaya.",
+          },
+          {
+            number: "03",
+            title: "Simplified Registration & Onboarding",
+            summary:
+              "Trimmed early multi-step configuration down to essential fields with clearer hierarchy and readable typography.",
+          },
+          {
+            number: "04",
+            title: "Embedded GARDA Chat",
+            summary:
+              "Contextual assistant panel anchored beside operational tables with structured summaries and 1-click action prompts.",
+          },
+        ],
+      },
+      designDecisions: {
+        heading: "Key problem-to-design responses.",
+        pairs: [
+          {
+            number: "01",
+            problem:
+              "Exposing full ERP modules on day one overwhelmed first-time MSME owners and slowed engineering delivery.",
+            response:
+              "Scoped the general SaaS navigation to HR-first workflows while preserving modular expansion through tenant-driven Dynamic UI.",
+          },
+          {
+            number: "02",
+            problem:
+              "Engineering critique highlighted that the initial sign-up form was too dense and small helper labels hurt legibility.",
+            response:
+              "Redesigned registration around essential fields only, upgraded the body and label type scale, and streamlined onboarding spacing.",
+          },
+          {
+            number: "03",
+            problem:
+              "Detached AI chat sidebars forced owners to re-explain context before getting a useful operational answer.",
+            response:
+              "Embedded GARDA Chat directly inside operational views with pre-scoped context and 1-click follow-up actions.",
+          },
+        ],
+      },
+      solution: {
+        heading: "Two aligned product tracks, one calm interface system.",
+        lead: "Working closely with our engineering lead, we refined registration form simplicity, typography legibility, and modular navigation so the same core UI serves both general SaaS adopters and managed-service pilots.",
+        tracks: [
+          {
+            label: "Track A · General SaaS Release",
+            title: "HR-First SaaS Workspace",
+            description:
+              "A focused starting point centered on Overview, Employees, Attendance / Shifts, Leave & Requests, and GARDA AI—giving MSMEs an immediate operational pulse without ERP bloat.",
+          },
+          {
+            label: "Track B · Managed-Service Pilot",
+            title: "Modular Workspace for PT Pixel Perdana Jaya",
+            description:
+              "Dynamic UI adapts the sidebar and operational views to surface service workflows, inventory tracking, and client update queues tailored to PT Pixel's operations.",
+          },
+        ],
+        engineeringCollaboration:
+          "Alongside our engineering lead, we audited early screens and simplified the sign-up flow, raised label contrast and type scale across dense tables, and structured navigation around Dynamic UI rules per tenant.",
+      },
+      currentStatus: {
+        heading: "Where the product stands today.",
+        statusBadge: "In Progress — HR-First SaaS & Pilot Preparation",
+        body: "Post-hackathon development is underway across two tracks: preparing the HR-first SaaS release (refining form UX, typography, and SEO readiness alongside engineering) and onboarding confirmed managed-service pilot partner PT Pixel Perdana Jaya.",
+      },
+      nextSteps: {
+        heading: "Validation milestones ahead.",
+        items: [
+          {
+            number: "01",
+            title: "Test simplified sign-up & HR-first onboarding with SME users",
+            description:
+              "Observe whether business owners can register, add core staff, and review daily attendance without guided assistance.",
+          },
+          {
+            number: "02",
+            title: "Run live pilot deployment with PT Pixel's operational team",
+            description:
+              "Validate how Dynamic UI handles real service workflows, stock visibility, and client status handoffs in daily use.",
+          },
+          {
+            number: "03",
+            title: "Evaluate clarity & accuracy of GARDA's daily action prompts",
+            description:
+              "Measure whether owners trust and trigger GARDA's 1-click operational actions inside real shift and request scenarios.",
+          },
+        ],
+      },
+      keyTakeaway: {
+        heading: "Key Takeaway",
+        quote:
+          "AI becomes genuinely useful when it sits inside the real workflow—not as a detached chat box.",
+      },
+    },
+  },
   {
     id: "ngelola-document-platform",
     slug: "ngelola-document-platform",
