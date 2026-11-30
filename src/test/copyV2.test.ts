@@ -312,11 +312,13 @@ check(
 );
 
 const caseStudyLayoutSrc = read("src/components/case-study/CaseStudyLayout.tsx");
+const caseStudyHeroSrc = read("src/components/case-study/CaseStudyHero.tsx");
 check(
   caseStudyLayoutSrc.includes("No image") &&
     caseStudyLayoutSrc.includes("Simplified MSME Registration") &&
-    caseStudyLayoutSrc.includes("GARDA AI"),
-  "Anvieo Case Study: renders clean 4:3 No image placeholder slots instead of HTML mockups",
+    caseStudyLayoutSrc.includes("GARDA AI") &&
+    caseStudyHeroSrc.indexOf("data-cover-container") < caseStudyHeroSrc.indexOf("heroGrid"),
+  "Anvieo Case Study: places cover above heroGrid and renders clean 3:2 full-width No image placeholder slots",
 );
 
 // 9. Credit Risk Management Concept Case Study (/work/credit-risk-management) replacing Fintech Nexus

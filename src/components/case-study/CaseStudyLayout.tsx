@@ -55,7 +55,7 @@ function CaseStudyMediaFrame({ media }: { media: CaseStudyMediaItem }) {
 
   return (
     <figure className={styles.placeholderFigure}>
-      <div className={frameClass} data-testid="case-study-media-4x3">
+      <div className={frameClass} data-testid="case-study-media-3x2">
         <img
           src={media.src}
           alt={media.alt}

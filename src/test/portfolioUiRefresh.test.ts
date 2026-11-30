@@ -94,7 +94,7 @@ assert(
       Boolean(item.caseStudy?.solution.media?.length),
   ) &&
     !visibleWork.some((item) => item.slug === "fintech-nexus-app"),
-  "Req 12 & 23: Credit Risk Management Dashboard replaces fintech-nexus-app with /work/credit-risk-management, 01-11 logic, and real 4:3 UI assets"
+  "Req 12 & 23: Credit Risk Management Dashboard replaces fintech-nexus-app with /work/credit-risk-management, 01-11 logic, and real 3:2 UI assets"
 );
 assert(
   visibleWork.every((item) => item.caseStudyHref === `/work/${item.slug}`),
@@ -108,6 +108,7 @@ const workPageTsx = read("src/app/work/[slug]/page.tsx");
 const caseStudyLayoutTsx = read("src/components/case-study/CaseStudyLayout.tsx");
 const caseStudyLayoutCss = read("src/components/case-study/CaseStudyLayout.module.css");
 const caseStudyHeroTsx = read("src/components/case-study/CaseStudyHero.tsx");
+const caseStudyHeroCss = read("src/components/case-study/CaseStudyHero.module.css");
 const nextProjectTsx = read("src/components/case-study/NextProject.tsx");
 const tocTsx = read("src/components/case-study/TableOfContents.tsx");
 const pageTransitionTsx = read("src/components/motion/PageTransition.tsx");
@@ -157,10 +158,15 @@ for (const mod of [
 assert(
   caseStudyHeroTsx.includes('href="/#work"') &&
     caseStudyHeroTsx.includes("data-cover-img") &&
+    caseStudyHeroTsx.includes("data-case-study-cover") &&
+    caseStudyHeroTsx.indexOf("data-cover-container") < caseStudyHeroTsx.indexOf("heroGrid") &&
+    caseStudyHeroCss.includes("padding: clamp(96px, 10vw, 132px)") &&
+    caseStudyHeroCss.includes("aspect-ratio: 3 / 2;") &&
+    !caseStudyHeroCss.includes("350 / 338") &&
     nextProjectTsx.includes('href="/#work"') &&
     nextProjectTsx.includes("TransitionLink") &&
     nextProjectTsx.includes("data-work-img"),
-  "Req 23.2 & 23.8: CaseStudyHero and NextProject expose data-cover-img / TransitionLink + data-work-img"
+  "Req 23.2 & 23.8: CaseStudyHero places 3:2 cover above heroGrid with top padding clamp(96px, 10vw, 132px) and NextProject exposes TransitionLink + data-work-img"
 );
 assert(
   tocTsx.includes("IntersectionObserver") && caseStudyLayoutTsx.includes("<TableOfContents"),
@@ -170,16 +176,19 @@ assert(
   pageTransitionTsx.includes("TransitionProvider") &&
     pageTransitionTsx.includes("usePageTransition") &&
     pageTransitionTsx.includes("prefers-reduced-motion: reduce") &&
+    pageTransitionTsx.includes("(2 / 3) * width") &&
     lenisProviderTsx.includes("window.__lenis") &&
     layoutTsx.includes("<TransitionProvider>"),
-  "Req 23.8: PageTransition + LenisProvider synchronize scroll-to-top and reduced-motion"
+  "Req 23.8: PageTransition + LenisProvider target 3:2 top cover, synchronize scroll-to-top, and support reduced-motion"
 );
 assert(
   caseStudyLayoutTsx.includes("No image") &&
-    caseStudyLayoutTsx.includes("case-study-media-4x3") &&
-    caseStudyLayoutCss.includes("aspect-ratio: 4 / 3;") &&
+    caseStudyLayoutTsx.includes("case-study-media-3x2") &&
+    caseStudyLayoutCss.includes("aspect-ratio: 3 / 2;") &&
+    caseStudyLayoutCss.includes("grid-template-columns: 1fr;") &&
+    !caseStudyLayoutCss.includes("aspect-ratio: 4 / 3;") &&
     !caseStudyLayoutCss.includes(".section:last-of-type"),
-  "Req 23.6: /work/[slug] renders 4:3 No image placeholders and real 4:3 media frames while preserving vertical spacing between sections"
+  "Req 23.6: /work/[slug] renders full-width 3:2 No image placeholders and real 3:2 media frames while preserving vertical spacing between sections"
 );
 assert(
   caseStudyLayoutTsx.includes('href="/#contact"') &&

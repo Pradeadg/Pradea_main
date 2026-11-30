@@ -20,6 +20,10 @@
   align-items: start;
 }
 
+.articleLayout > * {
+  min-width: 0;
+}
+
 .tocCol {
   position: sticky;
   top: 250px;
@@ -42,24 +46,27 @@
 
 .placeholderGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-6);
+  grid-template-columns: 1fr;
+  gap: var(--space-10);
   margin-top: var(--space-10);
+  width: 100%;
 }
 
 .placeholderSingle {
   margin-top: var(--space-10);
+  width: 100%;
 }
 
 .placeholderFigure {
   margin: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
 }
 
 .placeholderFrame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   width: 100%;
   background: var(--color-surface-2);
   border: 1px dashed var(--color-wine-5);
@@ -84,7 +91,7 @@
 }
 
 .mediaFrame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   width: 100%;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-wine-4);

@@ -18,6 +18,131 @@ export default function CaseStudyHero({
           </Link>
         </div>
 
+        <section
+          className={styles.coverContainer}
+          data-cover-container
+          aria-label={`${item.title} preview`}
+        >
+          <div
+            className={styles.coverImg}
+            data-cover-img
+            data-case-study-cover
+          >
+            {item.media.kind === "image" ? (
+              <img
+                src={item.media.ref}
+                alt={
+                  item.slug === "credit-risk-management"
+                    ? "Credit Risk Management Dashboard Risk Overview UI showing Total Exposure, High Risk Cases, Risk Score, and AI Confidence"
+                    : item.title
+                }
+              />
+            ) : item.media.kind === "video" ? (
+              <video muted loop playsInline controls aria-label={item.title}>
+                {item.media.mobileRef && (
+                  <source
+                    src={item.media.mobileRef}
+                    media="(max-width:768px)"
+                  />
+                )}
+                <source src={item.media.ref} />
+              </video>
+            ) : item.media.ref === "anvieo" ? (
+              // TODO(verify): swap with final Figma exports when ready
+              <div className={styles.anvieoCover}>
+                <div className={styles.anvieoCoverLeft}>
+                  <div className={styles.anvieoCoverTop}>
+                    <span className={styles.anvieoCoverBrand}>
+                      <img
+                        src="/projects/anvieo/anvieo-mark-light.png"
+                        alt="Anvieo light brand mark on dark workspace header"
+                        width={28}
+                        height={28}
+                        className={styles.anvieoCoverLogo}
+                      />
+                      <span>Anvieo Workspace</span>
+                    </span>
+                    <span className={styles.anvieoLightChip}>
+                      <img
+                        src="/projects/anvieo/anvieo-mark-dark.png"
+                        alt="Anvieo dark brand mark on light badge"
+                        width={18}
+                        height={18}
+                        className={styles.anvieoCoverLogoSm}
+                      />
+                      <span>Dual-Track ERP + GARDA AI</span>
+                    </span>
+                  </div>
+
+                  <div className={styles.anvieoCoverCenter}>
+                    <span className={styles.mockupClient}>
+                      {item.clientOrContext}
+                    </span>
+                    <strong className={styles.anvieoCoverHeadline}>
+                      Calm operational visibility for Indonesian MSMEs—without
+                      ERP bloat.
+                    </strong>
+                  </div>
+
+                  <div className={styles.mockupMetrics}>
+                    {item.metrics.map((metric) => (
+                      <div key={metric.label} className={styles.mockupMetric}>
+                        <span className={styles.mockupMetricVal}>
+                          {metric.value}
+                        </span>
+                        <span className={styles.mockupMetricLbl}>
+                          {metric.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className={styles.anvieoCoverRight}>
+                  <img
+                    src="/projects/anvieo/anvieo-msme-couple.png"
+                    alt="Indonesian MSME business owners collaborating on a tablet using Anvieo"
+                    width={1281}
+                    height={1228}
+                    className={styles.anvieoCoverCouple}
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className={styles.mockup}>
+                <div className={styles.mockupTop}>
+                  <span className={styles.mockupIndex}>
+                    {String(index + 1).padStart(2, "0")} / {item.category}
+                  </span>
+                  <span className={styles.mockupMeta}>
+                    {item.period} · {item.deliverables.length} Deliverables
+                  </span>
+                </div>
+                <div className={styles.mockupCenter}>
+                  <span className={styles.mockupClient}>
+                    {item.clientOrContext}
+                  </span>
+                  <strong className={styles.mockupHeadline}>
+                    {item.overview}
+                  </strong>
+                </div>
+                <div className={styles.mockupMetrics}>
+                  {item.metrics.map((metric) => (
+                    <div key={metric.label} className={styles.mockupMetric}>
+                      <span className={styles.mockupMetricVal}>
+                        {metric.value}
+                      </span>
+                      <span className={styles.mockupMetricLbl}>
+                        {metric.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+
         <div className={styles.heroGrid}>
           <div className={styles.heroLeft}>
             <span className={styles.eyebrowMeta}>
@@ -86,125 +211,6 @@ export default function CaseStudyHero({
           </div>
         </div>
       </div>
-
-      <section
-        className={styles.coverContainer}
-        data-cover-container
-        aria-label={`${item.title} preview`}
-      >
-        <div className={styles.coverImg} data-cover-img>
-          {item.media.kind === "image" ? (
-            <img
-              src={item.media.ref}
-              alt={
-                item.slug === "credit-risk-management"
-                  ? "Credit Risk Management Dashboard Risk Overview UI showing Total Exposure, High Risk Cases, Risk Score, and AI Confidence"
-                  : item.title
-              }
-            />
-          ) : item.media.kind === "video" ? (
-            <video muted loop playsInline controls aria-label={item.title}>
-              {item.media.mobileRef && (
-                <source
-                  src={item.media.mobileRef}
-                  media="(max-width:768px)"
-                />
-              )}
-              <source src={item.media.ref} />
-            </video>
-          ) : item.media.ref === "anvieo" ? (
-            // TODO(verify): swap with final Figma exports when ready
-            <div className={styles.anvieoCover}>
-              <div className={styles.anvieoCoverLeft}>
-                <div className={styles.anvieoCoverTop}>
-                  <span className={styles.anvieoCoverBrand}>
-                    <img
-                      src="/projects/anvieo/anvieo-mark-light.png"
-                      alt="Anvieo light brand mark on dark workspace header"
-                      width={28}
-                      height={28}
-                      className={styles.anvieoCoverLogo}
-                    />
-                    <span>Anvieo Workspace</span>
-                  </span>
-                  <span className={styles.anvieoLightChip}>
-                    <img
-                      src="/projects/anvieo/anvieo-mark-dark.png"
-                      alt="Anvieo dark brand mark on light badge"
-                      width={18}
-                      height={18}
-                      className={styles.anvieoCoverLogoSm}
-                    />
-                    <span>Dual-Track ERP + GARDA AI</span>
-                  </span>
-                </div>
-
-                <div className={styles.anvieoCoverCenter}>
-                  <span className={styles.mockupClient}>
-                    {item.clientOrContext}
-                  </span>
-                  <strong className={styles.anvieoCoverHeadline}>
-                    Calm operational visibility for Indonesian MSMEs—without ERP
-                    bloat.
-                  </strong>
-                </div>
-
-                <div className={styles.mockupMetrics}>
-                  {item.metrics.map((metric) => (
-                    <div key={metric.label} className={styles.mockupMetric}>
-                      <span className={styles.mockupMetricVal}>
-                        {metric.value}
-                      </span>
-                      <span className={styles.mockupMetricLbl}>
-                        {metric.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className={styles.anvieoCoverRight}>
-                <img
-                  src="/projects/anvieo/anvieo-msme-couple.png"
-                  alt="Indonesian MSME business owners collaborating on a tablet using Anvieo"
-                  width={1281}
-                  height={1228}
-                  className={styles.anvieoCoverCouple}
-                />
-              </div>
-            </div>
-          ) : (
-            <div className={styles.mockup}>
-              <div className={styles.mockupTop}>
-                <span className={styles.mockupIndex}>
-                  {String(index + 1).padStart(2, "0")} / {item.category}
-                </span>
-                <span className={styles.mockupMeta}>
-                  {item.period} · {item.deliverables.length} Deliverables
-                </span>
-              </div>
-              <div className={styles.mockupCenter}>
-                <span className={styles.mockupClient}>
-                  {item.clientOrContext}
-                </span>
-                <strong className={styles.mockupHeadline}>{item.overview}</strong>
-              </div>
-              <div className={styles.mockupMetrics}>
-                {item.metrics.map((metric) => (
-                  <div key={metric.label} className={styles.mockupMetric}>
-                    <span className={styles.mockupMetricVal}>
-                      {metric.value}
-                    </span>
-                    <span className={styles.mockupMetricLbl}>
-                      {metric.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
     </header>
   );
 }

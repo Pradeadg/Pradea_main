@@ -73,8 +73,10 @@ function getTargetCoverBox() {
   const containerW = Math.min(1280, vw);
   const width = Math.max(280, containerW - 2 * pad);
   const left = (vw - width) / 2;
-  const top = vw <= 768 ? 140 : Math.min(340, Math.max(160, vw * 0.25));
-  const height = vw <= 480 ? (338 / 350) * width : (9 / 16) * width;
+  const coverPadTop = vw <= 768 ? 48 : Math.min(132, Math.max(96, vw * 0.1));
+  const backRowOffset = vw <= 768 ? 64 : 68;
+  const top = coverPadTop + backRowOffset;
+  const height = (2 / 3) * width;
   const borderRadius = vw <= 768 ? "8px" : "12px";
   return { top, left, width, height, borderRadius };
 }
