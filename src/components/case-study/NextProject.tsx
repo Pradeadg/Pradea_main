@@ -4,6 +4,17 @@ import { TransitionLink } from "../motion/PageTransition";
 import styles from "./NextProject.module.css";
 
 function ProjectThumb({ item }: { item: WorkItem }) {
+  if (item.media.kind === "image") {
+    return (
+      <img
+        src={item.media.ref}
+        alt={item.title}
+        className={styles.thumbImg}
+        loading="lazy"
+      />
+    );
+  }
+
   if (item.media.ref === "anvieo") {
     return (
       <div className={styles.thumbInner}>

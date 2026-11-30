@@ -319,4 +319,33 @@ check(
   "Anvieo Case Study: renders clean 4:3 No image placeholder slots instead of HTML mockups",
 );
 
+// 9. Credit Risk Management Concept Case Study (/work/credit-risk-management) replacing Fintech Nexus
+for (const asset of [
+  "public/projects/credit-risk/credit-risk-overview.png",
+  "public/projects/credit-risk/credit-risk-queue-decision-log.jpg",
+  "public/projects/credit-risk/credit-risk-decision-tree.jpg",
+  "public/projects/credit-risk/credit-risk-information-architecture.jpg",
+]) {
+  check(fs.existsSync(path.join(root, asset)), `Credit Risk asset exists: ${asset}`);
+}
+
+check(
+  workTs.includes('slug: "credit-risk-management"') &&
+    workTs.includes('caseStudyHref: "/work/credit-risk-management"') &&
+    workTs.includes("Concept Case Study · Self-Initiated") &&
+    workTs.includes("In Exploration") &&
+    workTs.includes("Design Goal") &&
+    workTs.includes("~30s") &&
+    !workTs.includes("Fintech Nexus") &&
+    !workTs.includes("fintech-nexus-app") &&
+    !workTs.includes("wealth-management"),
+  "Credit Risk data: replaces Fintech Nexus with Concept Case Study (Self-Initiated), In Exploration, and ~30s Design Goal",
+);
+
+const kbSrc = read("src/components/ai-bot/knowledgeBase.ts");
+check(
+  !kbSrc.includes("Fintech Nexus") && !kbSrc.includes("fintech-nexus") && !kbSrc.includes("wealth-management"),
+  "AI KB: contains zero references to removed Fintech Nexus / wealth-management",
+);
+
 console.log(`\n=== Copy v2 Suite: ${passed} passed ===`);

@@ -85,6 +85,18 @@ assert(
   "Req 12: Anvieo case study is verified with /work/anvieo href and 01-11 structured narrative"
 );
 assert(
+  visibleWork.some(
+    (item) =>
+      item.slug === "credit-risk-management" &&
+      item.caseStudyHref === "/work/credit-risk-management" &&
+      item.media.kind === "image" &&
+      Boolean(item.caseStudy?.solution.decisionArchitecture) &&
+      Boolean(item.caseStudy?.solution.media?.length),
+  ) &&
+    !visibleWork.some((item) => item.slug === "fintech-nexus-app"),
+  "Req 12 & 23: Credit Risk Management Dashboard replaces fintech-nexus-app with /work/credit-risk-management, 01-11 logic, and real 4:3 UI assets"
+);
+assert(
   visibleWork.every((item) => item.caseStudyHref === `/work/${item.slug}`),
   "Req 12.10: All verified Work items point to /work/<slug>"
 );
@@ -164,9 +176,10 @@ assert(
 );
 assert(
   caseStudyLayoutTsx.includes("No image") &&
+    caseStudyLayoutTsx.includes("case-study-media-4x3") &&
     caseStudyLayoutCss.includes("aspect-ratio: 4 / 3;") &&
     !caseStudyLayoutCss.includes(".section:last-of-type"),
-  "Req 23.6: /work/[slug] renders 4:3 No image placeholders and preserves vertical spacing between sections"
+  "Req 23.6: /work/[slug] renders 4:3 No image placeholders and real 4:3 media frames while preserving vertical spacing between sections"
 );
 assert(
   caseStudyLayoutTsx.includes('href="/#contact"') &&

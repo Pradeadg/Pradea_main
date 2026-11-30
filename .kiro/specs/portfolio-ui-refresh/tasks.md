@@ -240,15 +240,15 @@
 
 ## Group 16 — Replace Fintech Nexus with Credit Risk Management Dashboard (`/work/credit-risk-management`)
 
-- [ ] 16.1 Inspeksi dan salin aset UI & diagram Credit Risk yang paling jernih dan terbaca (Risk Overview, Queue Management, Decision Log, Decision Tree, serta Information Architecture) ke `public/projects/credit-risk/` dengan nama file deskriptif
+- [x] 16.1 Inspeksi dan salin aset UI & diagram Credit Risk yang paling jernih dan terbaca (Risk Overview, Queue Management, Decision Log, Decision Tree, serta Information Architecture) ke `public/projects/credit-risk/` dengan nama file deskriptif
   - _Requirements: 1.6, 23.6_
-- [ ] 16.2 Ganti `fintech-nexus-app` (`Fintech Nexus` / `wealth-management`) di `src/data/work.ts` dengan `credit-risk-management` (`Credit Risk Management Dashboard`, `verified: true`, `caseStudyHref: "/work/credit-risk-management"`), berlabel eksplisit **`Concept Case Study · Self-Initiated`** (`In Exploration`), narasi `01–11` berbahasa Inggris sesuai Copy v2 (`~30s` dibingkai ketat sebagai **Design Goal**, `09–10` jujur bahwa validasi risk analyst menyusul, nol `"Senior"`), serta data sistem (Risk Score 0–100 dari 6 sumber, Confidence Threshold, 4-Quadrant Matrix, Automation Guardrails, Manual Review & Override Rules, Role Permission Matrix 4 peran, 5-Branch Decision Tree, 5-Level IA)
+- [x] 16.2 Ganti `fintech-nexus-app` (`Fintech Nexus` / `wealth-management`) di `src/data/work.ts` dengan `credit-risk-management` (`Credit Risk Management Dashboard`, `verified: true`, `caseStudyHref: "/work/credit-risk-management"`), berlabel eksplisit **`Concept Case Study · Self-Initiated`** (`In Exploration`), narasi `01–11` berbahasa Inggris sesuai Copy v2 (`~30s` dibingkai ketat sebagai **Design Goal**, `09–10` jujur bahwa validasi risk analyst menyusul, nol `"Senior"`), serta data sistem (Risk Score 0–100 dari 6 sumber, Confidence Threshold, 4-Quadrant Matrix, Automation Guardrails, Manual Review & Override Rules, Role Permission Matrix 4 peran, 5-Branch Decision Tree, 5-Level IA)
   - _Requirements: 1.6, 23.1, 23.6_
-- [ ] 16.3 Perbarui `WorkCard.tsx`, `CaseStudyHero.tsx`, `NextProject.tsx`, dan `CaseStudyLayout.tsx` (+ CSS) untuk merender thumbnail UI Credit Risk (`16:9` di `#work`) serta seluruh modul `01–11` dan gambar UI/diagram `4:3` nyata dari `public/projects/credit-risk/` di `/work/credit-risk-management`, sambil tetap mempertahankan frame `4:3` `"No image"` untuk proyek tanpa aset unggahan (seperti `anvieo`)
+- [x] 16.3 Perbarui `WorkCard.tsx`, `CaseStudyHero.tsx`, `NextProject.tsx`, dan `CaseStudyLayout.tsx` (+ CSS) untuk merender thumbnail UI Credit Risk (`16:9` di `#work`) serta seluruh modul `01–11` dan gambar UI/diagram `4:3` nyata dari `public/projects/credit-risk/` di `/work/credit-risk-management`, sambil tetap mempertahankan frame `4:3` `"No image"` untuk proyek tanpa aset unggahan (seperti `anvieo`)
   - _Requirements: 12.2, 23.2, 23.6_
-- [ ] 16.4 Pastikan `knowledgeBase.ts` / `RetroAIBot` bebas dari referensi `Fintech Nexus` atau metrik tak terbukti, lalu perbarui `src/test/portfolioUiRefresh.test.ts` dan `src/test/copyV2.test.ts`
+- [x] 16.4 Pastikan `knowledgeBase.ts` / `RetroAIBot` bebas dari referensi `Fintech Nexus` atau metrik tak terbukti, lalu perbarui `src/test/portfolioUiRefresh.test.ts` dan `src/test/copyV2.test.ts`
   - _Requirements: 22.4, 23.6_
-- [ ] 16.5 Jalankan `npx tsc --noEmit`, `npm test`, `npm run build`, verifikasi HTTP 200 di `/` dan seluruh route `/work/[slug]`, Chrome QA (`1440px` & `375px`, `PageTransition`, frame `4:3`, nol `Fintech Nexus`), Lighthouse pada `/work/credit-risk-management` (`Accessibility ≥ 95`, `CLS ≈ 0`), tangkap screenshot di `scratch/`, dan restart preview port `3002`
+- [x] 16.5 Jalankan `npx tsc --noEmit`, `npm test`, `npm run build`, verifikasi HTTP 200 di `/` dan seluruh route `/work/[slug]`, Chrome QA (`1440px` & `375px`, `PageTransition`, frame `4:3`, nol `Fintech Nexus`), Lighthouse pada `/work/credit-risk-management` (`Accessibility ≥ 95`, `CLS ≈ 0`), tangkap screenshot di `scratch/`, dan restart preview port `3002`
   - _Requirements: 20.1–20.7, 23.6–23.8_
 
 ---

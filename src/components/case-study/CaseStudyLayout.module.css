@@ -83,6 +83,151 @@
   line-height: var(--leading-normal);
 }
 
+.mediaFrame {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-wine-4);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mediaFrameDark {
+  background: var(--color-surface-2);
+}
+
+.mediaFrameLight {
+  background: #ffffff;
+}
+
+.mediaImgCover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mediaImgContain {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--space-3);
+  display: block;
+}
+
+.designGoalBadge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--project-accent) 14%, var(--color-surface));
+  border: 1px solid color-mix(in srgb, var(--project-accent) 40%, var(--color-wine-4));
+  color: var(--project-accent);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.archStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-10);
+}
+
+.archBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.archBlockTitle {
+  margin: 0 !important;
+  font-size: var(--text-lg) !important;
+  font-weight: var(--weight-semibold) !important;
+  color: var(--color-text-default-12) !important;
+}
+
+.archPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.archPill {
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-wine-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-default-11);
+}
+
+.tierGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.quadrantGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+.overrideBanner {
+  margin: var(--space-2) 0 0 !important;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-wine-4);
+  font-size: var(--text-xs) !important;
+  line-height: var(--leading-relaxed) !important;
+  color: var(--color-text-default-10) !important;
+  max-width: none !important;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-wine-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+
+.tableWrap table {
+  margin-bottom: 0 !important;
+}
+
+.branchList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.branchRow {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-wine-4);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.branchPath {
+  font-size: var(--text-sm);
+  color: var(--color-text-default-11);
+  line-height: var(--leading-relaxed);
+}
+
+.iaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
 .lead {
   font-size: var(--text-xl) !important;
   line-height: var(--leading-relaxed) !important;
@@ -383,7 +528,10 @@
   .compareGrid,
   .explorationGrid,
   .decisionGrid,
-  .placeholderGrid {
+  .placeholderGrid,
+  .tierGrid,
+  .quadrantGrid,
+  .iaGrid {
     grid-template-columns: 1fr;
   }
   .numberedCard,

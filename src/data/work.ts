@@ -33,6 +33,57 @@ export interface CaseStudyExplorationCard {
   summary: string;
 }
 
+export interface CaseStudyMediaItem {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  fit?: "cover" | "contain";
+  tone?: "dark" | "light";
+}
+
+export interface DecisionArchitectureSpec {
+  riskScore: {
+    heading: string;
+    summary: string;
+    sources: string[];
+    tiers: { range: string; label: string; meaning: string }[];
+  };
+  confidenceThreshold: {
+    heading: string;
+    summary: string;
+    tiers: { range: string; label: string; meaning: string }[];
+  };
+  quadrantMatrix: {
+    heading: string;
+    summary: string;
+    quadrants: { condition: string; action: string; rationale: string }[];
+  };
+  automationGuardrails: {
+    heading: string;
+    rules: string[];
+  };
+  manualReviewRules: {
+    heading: string;
+    actions: string[];
+    overrideRule: string;
+  };
+  rolePermissions: {
+    heading: string;
+    roles: { role: string; focus: string; can: string; cannot: string }[];
+  };
+  decisionTree: {
+    heading: string;
+    summary: string;
+    branches: { branch: string; path: string }[];
+  };
+  informationArchitecture: {
+    heading: string;
+    levels: { level: string; title: string; items: string[] }[];
+  };
+}
+
 export interface StructuredCaseStudy {
   overview: {
     heading: string;
@@ -43,10 +94,15 @@ export interface StructuredCaseStudy {
     heading: string;
     lead: string;
     body: string;
-    macroStat: {
+    macroStat?: {
       value: string;
       label: string;
       source: string;
+    };
+    designGoal?: {
+      value: string;
+      label: string;
+      note: string;
     };
   };
   discovery: {
@@ -56,9 +112,12 @@ export interface StructuredCaseStudy {
   coreInsight: {
     heading: string;
     quote: string;
+    label?: string;
+    attribution?: string;
   };
   findingsVsHypotheses: {
     heading: string;
+    findingsLabel?: string;
     findings: string[];
     hypotheses: string[];
   };
@@ -73,12 +132,14 @@ export interface StructuredCaseStudy {
   solution: {
     heading: string;
     lead: string;
-    tracks: {
+    tracks?: {
       label: string;
       title: string;
       description: string;
     }[];
-    engineeringCollaboration: string;
+    engineeringCollaboration?: string;
+    decisionArchitecture?: DecisionArchitectureSpec;
+    media?: CaseStudyMediaItem[];
   };
   currentStatus: {
     heading: string;
@@ -96,6 +157,8 @@ export interface StructuredCaseStudy {
   keyTakeaway: {
     heading: string;
     quote: string;
+    label?: string;
+    attribution?: string;
   };
 }
 
@@ -485,67 +548,448 @@ export const WORK_ITEMS: WorkItem[] = [
     ],
   },
   {
-    id: "fintech-nexus-app",
-    slug: "fintech-nexus-app",
-    title: "Fintech Nexus — Wealth & Micro-Investment",
-    outcome: "+42% onboarding conversion",
+    id: "credit-risk-management",
+    slug: "credit-risk-management",
+    title: "Credit Risk Management Dashboard",
+    outcome: "Concept Case Study · In Exploration",
     tagline:
-      "Frictionless financial dashboard with accessible data visualization and micro-investment triggers.",
-    category: "Mobile UX",
-    period: "2023 - 2024",
-    clientOrContext: "Freelance Client / Fintech Product",
+      "Self-initiated enterprise risk decision engine translating risk score, AI confidence, role permissions, and audit trail into an explainable review workflow.",
+    category: "Product Design",
+    period: "2026 · Concept Exploration",
+    clientOrContext: "Concept Case Study · Self-Initiated",
+    role: "UI/UX & Design System (Self-Initiated Concept)",
+    roleScope:
+      "Risk Decision Logic, Confidence Thresholds, Role Permission Matrix, 5-Branch Decision Tree & Dashboard UI System",
+    status: "In Exploration (Logic & UI System)",
     featured: true,
     verified: true,
     imageAccent: "from-sky-500/20 via-blue-600/10 to-transparent",
     overview:
-      "Architected a next-generation mobile interface for young urban professionals to automate spare-change investing, asset allocation, and real-time portfolio analytics.",
+      "An explainable enterprise risk decision engine translating risk score, AI confidence, role permissions, and audit trail into one structured approval workflow.",
     problem:
-      "Traditional investment apps presented overwhelming financial jargon and dense tables, causing high onboarding churn among first-time millennial investors.",
+      "Enterprise finance and risk teams face inconsistent approve/reject decisions without clear rules on when to trust AI, when human review is mandatory, and who is authorized to override. The design goal is to give risk analysts decision clarity within ~30 seconds without sacrificing accuracy or compliance.",
     solution:
-      "Constructed a progressive onboarding flow with personalized risk slider quizzes, digestible donut charts, biometric authorization, and goal-tracking milestones.",
+      "Designed a rule-based decision system pairing a 0–100 Risk Score (6 data sources) with a 0–100% AI Confidence Threshold inside a 4-quadrant matrix, governed by explicit automation guardrails, mandatory override justification, a 4-role permission matrix, a 5-branch decision tree, and a 5-level information architecture.",
     deliverables: [
-      "Mobile iOS/Android Design System",
-      "Interactive Prototype in Figma",
-      "Micro-interactions & Lottie Handoff",
-      "Design Tokens",
+      "Risk Score & Confidence Matrix",
+      "5-Branch Decision Tree & Guardrails",
+      "4-Role Permission & Override Governance",
+      "5-Level IA & Dashboard UI System",
     ],
     metrics: [
-      { label: "Onboarding Conversion", value: "+42%" },
-      { label: "Daily Active Engagement", value: "18 mins/day" },
-      { label: "Error Rate Reduction", value: "54%" },
+      { label: "Case Study Type", value: "Self-Initiated" },
+      { label: "Decision Clarity Target", value: "~30s Design Goal" },
+      { label: "Current Stage", value: "In Exploration" },
     ],
     tags: [
-      "Mobile UX",
-      "Fintech",
+      "Concept Case Study",
+      "Enterprise UX",
       "Design System",
+      "AI Guardrails",
       "Figma",
-      "Micro-interactions",
     ],
     media: {
-      kind: "mockup",
-      ref: "fintech-nexus-app",
+      kind: "image",
+      ref: "/projects/credit-risk/credit-risk-overview.png",
     },
-    caseStudyHref: "/work/fintech-nexus-app",
+    caseStudyHref: "/work/credit-risk-management",
     features: [
       {
-        title: "Visual Asset Breakdown",
+        title: "Risk Score × AI Confidence Matrix",
         description:
-          "Live interactive charts with responsive tooltips and currency switches.",
+          "Pairs a 0–100 multi-source risk score with a 0–100% AI confidence threshold so uncertainty is never hidden behind a single number.",
         iconName: "PieChart",
       },
       {
-        title: "Smart Auto-Roundup",
+        title: "Automation Guardrails & Override Audit",
         description:
-          "Automated spare change savings rules with customizable multipliers.",
-        iconName: "Zap",
+          "Routes gray-area cases to manual review and enforces role boundaries plus written justification whenever a recommendation is overridden.",
+        iconName: "ShieldCheck",
       },
       {
-        title: "WCAG AA Contrast",
+        title: "5-Branch Decision Tree & 5-Level IA",
         description:
-          "Dark mode optimized palette compliant with accessibility standards.",
-        iconName: "Eye",
+          "Maps every incoming transaction path from risk scoring through escalation, decision logging, and post-decision monitoring.",
+        iconName: "GitBranch",
       },
     ],
+    caseStudy: {
+      overview: {
+        heading: "Logic before interface.",
+        lead: "A self-initiated concept case study exploring how enterprise finance and risk teams can make high-stakes approval decisions with AI transparency.",
+        body: "Credit Risk Management Dashboard is a risk decision engine translating risk score, AI confidence, role permissions, and audit trail into an explainable workflow. Rather than treating AI scoring as a black box, every UI state surfaces why a case was flagged, how certain the model is, and who holds authority to act.",
+      },
+      challenge: {
+        heading: "Inconsistent decisions when AI certainty and override rules are unclear.",
+        lead: "Without explicit decision rules, teams struggle to balance automation speed against compliance and human accountability.",
+        body: "Finance and risk teams face inconsistent approve/reject decisions when interfaces hide how a risk score was formed or leave no clear boundary between when to trust AI, when to require human review, and who can override a recommendation. The design goal for this concept is to give risk analysts decision clarity within ~30 seconds without sacrificing accuracy or compliance.",
+        designGoal: {
+          value: "~30s Design Goal",
+          label: "Target decision clarity per case without sacrificing accuracy or compliance",
+          note: "Framed strictly as an unvalidated design goal — direct testing with practicing risk analysts is planned next.",
+        },
+      },
+      discovery: {
+        heading: "Structuring decision rules before designing visual components.",
+        items: [
+          {
+            number: "01",
+            title: "Deconstructing risk score factors",
+            description:
+              "Identified five core risk contributors—debt-to-income ratio, cash flow volatility, vendor history compliance, fraud flag signals, and document inconsistency—aggregated across six data sources.",
+          },
+          {
+            number: "02",
+            title: "Mapping risk vs. AI confidence",
+            description:
+              "Separated risk severity from AI model certainty so low-confidence predictions in gray areas are never treated the same as high-confidence signals.",
+          },
+          {
+            number: "03",
+            title: "Defining role permissions & edge cases",
+            description:
+              "Established strict can/cannot boundaries across four enterprise roles and walked through edge-case branches where manual review, escalation, or override justification applies.",
+          },
+        ],
+      },
+      coreInsight: {
+        heading: "Core Insight",
+        label: "Core Synthesis",
+        quote:
+          "A risk score alone isn't enough to act. AI confidence and human authority must be visible at the moment of decision.",
+        attribution:
+          "Synthesized from self-initiated enterprise risk logic & role-governance modeling",
+      },
+      findingsVsHypotheses: {
+        heading: "Separating mapped system logic from hypotheses still awaiting user testing.",
+        findingsLabel: "Mapped System Findings",
+        findings: [
+          "Five core risk contributors mapped across financial metrics, behavioral signals, vendor compliance history, fraud indicators, and document inconsistency.",
+          "Five-branch decision tree tested conceptually against edge-case scenarios so ambiguous transactions do not fall into silent automation.",
+          "Role and override rules defined across four roles with mandatory written justification to keep every exception auditable.",
+        ],
+        hypotheses: [
+          "A two-axis matrix pairing Risk Score with AI Confidence speeds up analyst interpretation toward the ~30s decision clarity design goal.",
+          "Mandatory written justification and secondary approval preserve override accountability without blocking legitimate escalations.",
+        ],
+      },
+      exploration: {
+        heading: "Four structural mechanisms explored before high-fidelity UI.",
+        items: [
+          {
+            number: "01",
+            title: "Four-Quadrant Matrix",
+            summary:
+              "Maps Low/High Risk against Low/High AI Confidence so analysts immediately distinguish routine low-risk approvals from ambiguous anomalies.",
+          },
+          {
+            number: "02",
+            title: "Confidence Thresholds",
+            summary:
+              "Classifies AI certainty into Low (<60%), Moderate (60–84%), and High (≥85%) confidence bands to expose model ambiguity at a glance.",
+          },
+          {
+            number: "03",
+            title: "Automation Guardrails",
+            summary:
+              "Limits auto-approval and auto-rejection to clear high-confidence zones while routing every gray area to human investigation.",
+          },
+          {
+            number: "04",
+            title: "Audit Decision Log",
+            summary:
+              "Captures every recommendation, analyst action, optional override, and written justification inside an immutable decision timeline.",
+          },
+        ],
+      },
+      designDecisions: {
+        heading: "Every interface rule responds to a concrete decision risk.",
+        pairs: [
+          {
+            number: "01",
+            problem: "Single score hides uncertainty.",
+            response:
+              "Pair risk score with AI confidence in a decision matrix so analysts see both risk severity and model certainty before acting.",
+          },
+          {
+            number: "02",
+            problem: "Automation is risky on ambiguous cases.",
+            response:
+              "Add explicit guardrails routing gray areas—such as low risk with low confidence or medium risk—directly to manual review.",
+          },
+          {
+            number: "03",
+            problem: "Overrides are hard to audit.",
+            response:
+              "Restrict actions by role and require written justification with secondary Finance Manager approval whenever an AI recommendation is overridden.",
+          },
+        ],
+      },
+      solution: {
+        heading: "From decision logic and guardrails to an explainable dashboard system.",
+        lead: "Every UI view—Risk Overview, Queue Management, Case Detail, and Decision Log—is anchored directly to the underlying scoring structure, confidence thresholds, role matrix, and five-branch decision tree.",
+        decisionArchitecture: {
+          riskScore: {
+            heading: "01 · Risk Score Structure (0–100 from 6 Data Sources)",
+            summary:
+              "Aggregates risk signals across six input sources into three operational bands so analysts immediately see both the score and the contributing drivers.",
+            sources: [
+              "Financial metrics",
+              "Behavioral signals",
+              "Vendor history compliance",
+              "Fraud indicators",
+              "Document consistency",
+              "External data validation",
+            ],
+            tiers: [
+              {
+                range: "0–39",
+                label: "Low Risk",
+                meaning: "Stable profile with low default signals; eligible for automated approval only when AI confidence is high.",
+              },
+              {
+                range: "40–69",
+                label: "Medium Risk",
+                meaning: "Mixed signals requiring manual review by a Risk Analyst and supporting document verification.",
+              },
+              {
+                range: "70–100",
+                label: "High Risk",
+                meaning: "Elevated risk or fraud anomaly indicators; routed to flag or fraud investigation and escalated review.",
+              },
+            ],
+          },
+          confidenceThreshold: {
+            heading: "02 · AI Confidence Threshold (0–100%)",
+            summary:
+              "Separates model certainty from risk severity so uncertain AI outputs cannot trigger automated execution.",
+            tiers: [
+              {
+                range: "<60%",
+                label: "Low Confidence",
+                meaning: "Inconclusive or conflicting data signals; blocked from automation and routed to analyst investigation.",
+              },
+              {
+                range: "60–84%",
+                label: "Moderate Confidence",
+                meaning: "Partial pattern alignment; requires human verification of supporting records before decision.",
+              },
+              {
+                range: "≥85%",
+                label: "High Confidence",
+                meaning: "Strong signal consistency; eligible for guardrail-governed execution or fast-tracked analyst review.",
+              },
+            ],
+          },
+          quadrantMatrix: {
+            heading: "03 · Business Interpretation 4-Quadrant Matrix",
+            summary:
+              "Combines Risk Score and AI Confidence into four explicit operational outcomes.",
+            quadrants: [
+              {
+                condition: "Low Risk + High Confidence",
+                action: "Auto-Approve (Guardrail-Eligible)",
+                rationale: "Clear low-risk profile with high model certainty; logged automatically to the audit trail.",
+              },
+              {
+                condition: "Low Risk + Low Confidence",
+                action: "Manual Review Required",
+                rationale: "Even a low score cannot auto-clear when data is incomplete or conflicting.",
+              },
+              {
+                condition: "Medium Risk / Moderate Confidence",
+                action: "Analyst Review & Verification",
+                rationale: "Gray-area zone where analysts inspect transaction context, documents, and similar cases.",
+              },
+              {
+                condition: "High Risk + Low or High Confidence",
+                action: "Investigation & Escalated Review",
+                rationale: "Routes to Flag Investigation (low confidence) or Fraud Investigation (high confidence) before escalated sign-off.",
+              },
+            ],
+          },
+          automationGuardrails: {
+            heading: "04 · Explicit Automation Guardrails",
+            rules: [
+              "Auto-approve is permitted only for Low Risk cases paired with High Confidence (≥85%) and zero active fraud flags.",
+              "Any Medium Risk case or Low Confidence (<60%) prediction is automatically blocked from unassisted execution and routed to manual review.",
+              "High Risk transactions enter structured Flag or Fraud Investigation with escalated review before final logging.",
+            ],
+          },
+          manualReviewRules: {
+            heading: "05 · Manual Review & Action Rules",
+            actions: [
+              "Approve — Clear transaction with full audit log entry",
+              "Reject — Decline transaction with documented risk reason",
+              "Escalate — Route to Finance Manager for secondary review",
+              "Hold — Pause case and request additional supporting data",
+            ],
+            overrideRule:
+              "Mandatory Override Justification: Whenever a recommendation is overridden, the system requires a written rationale and locks final sign-off to secondary Finance Manager authorization (4-eyes principle) stored permanently in the Decision Log.",
+          },
+          rolePermissions: {
+            heading: "06 · Role Permission Matrix (4 Roles)",
+            roles: [
+              {
+                role: "Finance Officer",
+                focus: "Data Intake & Submission",
+                can: "View intake queue, submit transactions, attach supporting documents",
+                cannot: "Execute approve, reject, or override decisions",
+              },
+              {
+                role: "Risk Analyst",
+                focus: "Case Investigation & Review",
+                can: "Investigate queue, approve, reject, escalate, hold / request data",
+                cannot: "Finalize a policy override without manager approval",
+              },
+              {
+                role: "Finance Manager",
+                focus: "Supervision & 4-Eyes Approval",
+                can: "Perform all analyst actions plus secondary approval on escalations and overrides",
+                cannot: "Modify system-wide scoring weights or confidence thresholds",
+              },
+              {
+                role: "System Admin",
+                focus: "Model & Threshold Governance",
+                can: "Configure confidence thresholds, guardrail rules, and user roles",
+                cannot: "Approve, reject, or override live customer transactions",
+              },
+            ],
+          },
+          decisionTree: {
+            heading: "07 · 5-Branch Decision Tree",
+            summary:
+              "Traces every transaction from intake and AI scoring across five deterministic branches into decision logging, optional override, and permanent audit storage.",
+            branches: [
+              {
+                branch: "Branch 01 · Low Risk Score",
+                path: "Auto Approval → Decision Logged → Audit Trail Stored",
+              },
+              {
+                branch: "Branch 02 · Low Risk + Low Confidence",
+                path: "Manual Review → Analyst Approve / Reject → Decision Logged → Override (Optional)",
+              },
+              {
+                branch: "Branch 03 · Medium Risk Score",
+                path: "Manual Review by Analyst → Approve / Reject → Decision Logged → Override (Optional)",
+              },
+              {
+                branch: "Branch 04 · High Risk + Low Confidence",
+                path: "Flag Investigation → Analyst Investigation → Escalated Review → Approve / Reject → Decision Logged",
+              },
+              {
+                branch: "Branch 05 · High Risk + High Confidence",
+                path: "Fraud Investigation → Escalated Review → Approve / Reject → Decision Logged → Override (Optional)",
+              },
+            ],
+          },
+          informationArchitecture: {
+            heading: "08 · 5-Level Information Architecture",
+            levels: [
+              {
+                level: "Level 01",
+                title: "Authentication",
+                items: ["Role-scoped sign-in and permission enforcement"],
+              },
+              {
+                level: "Level 02",
+                title: "Dashboard (Risk Overview)",
+                items: ["Queue Summary", "SLA & Breach Alerts", "Today Performance", "Risk Distribution Snapshot"],
+              },
+              {
+                level: "Level 03",
+                title: "Queue Management",
+                items: ["Urgency & SLA Filters", "Risk & Timer Sorting", "Open Case Action"],
+              },
+              {
+                level: "Level 04",
+                title: "Case Detail",
+                items: ["Summary", "Transaction Detail", "Customer Profile", "Similar Case", "Risk Analysis", "Document"],
+              },
+              {
+                level: "Level 05",
+                title: "Decision & Post-Decision Monitoring",
+                items: ["Approve / Reject / Escalate / Hold", "Decision Log & Audit Trail", "Escalated & Hold Monitoring", "Reminders & Overdue Status"],
+              },
+            ],
+          },
+        },
+        media: [
+          {
+            src: "/projects/credit-risk/credit-risk-overview.png",
+            alt: "Credit Risk Management Dashboard Risk Overview UI showing Total Exposure, High Risk Cases, Manual Review Rate, and Pending Cases with Risk Score and AI Confidence",
+            caption: "Risk Overview — High-priority SLA cards pairing Risk Score (0–100) with AI Confidence (%) and key risk factors.",
+            width: 1448,
+            height: 1086,
+            fit: "cover",
+            tone: "dark",
+          },
+          {
+            src: "/projects/credit-risk/credit-risk-queue-decision-log.jpg",
+            alt: "Credit Risk UI system screens displaying Queue Management table, Risk Overview KPIs, and Decision Log audit trail",
+            caption: "Queue Management, Dashboard & Decision Log — SLA priority queue, accuracy snapshot, and traceable audit trail.",
+            width: 1920,
+            height: 1080,
+            fit: "contain",
+            tone: "dark",
+          },
+          {
+            src: "/projects/credit-risk/credit-risk-decision-tree.jpg",
+            alt: "5-Branch Risk Decision Logic flowchart mapping Low Risk, Low Risk plus Low Confidence, Medium Risk, High Risk plus Low Confidence, and High Risk plus High Confidence to Decision Logged and Audit Trail Stored",
+            caption: "5-Branch Decision Tree — Deterministic routing from AI risk scoring through manual review, escalation, optional override, and audit trail storage.",
+            width: 8608,
+            height: 6304,
+            fit: "contain",
+            tone: "light",
+          },
+          {
+            src: "/projects/credit-risk/credit-risk-information-architecture.jpg",
+            alt: "5-Level Information Architecture diagram from Authentication and Dashboard to Queue Management, Case Detail, Decision, and Post-Decision Monitoring",
+            caption: "5-Level Information Architecture — Full system flow from Authentication and Risk Overview down to Case Detail and Post-Decision Monitoring.",
+            width: 9152,
+            height: 9088,
+            fit: "contain",
+            tone: "light",
+          },
+        ],
+      },
+      currentStatus: {
+        heading: "Where the concept stands today.",
+        statusBadge: "Concept Case Study · In Exploration (Logic & UI System)",
+        body: "The core decision logic system—risk score segmentation, AI confidence thresholds, four-quadrant matrix, automation guardrails, role permission matrix, five-branch decision tree, and five-level information architecture—has been designed and stress-tested against edge-case branches. The dashboard visual system and remaining UI states are progressing iteratively.",
+      },
+      nextSteps: {
+        heading: "Validation milestones needed next.",
+        items: [
+          {
+            number: "01",
+            title: "Validate directly with risk analysts",
+            description:
+              "Review the Risk Overview, Queue Management, and Decision Log workflows with practicing enterprise risk analysts to verify mental-model alignment and edge-case coverage.",
+          },
+          {
+            number: "02",
+            title: "Test readability against the ~30s decision goal",
+            description:
+              "Run structured comprehension sessions to test whether analysts can interpret Risk Score, AI Confidence, and required action within the ~30s design goal.",
+          },
+          {
+            number: "03",
+            title: "Complete remaining dashboard visual states",
+            description:
+              "Finish high-fidelity Case Detail tabs, override justification modals, and post-decision monitoring views in Figma.",
+          },
+        ],
+      },
+      keyTakeaway: {
+        heading: "Key Takeaway",
+        label: "Concept Reflection",
+        quote:
+          "For high-stakes products, good design isn't oversimplifying the logic—it's making the complexity explainable.",
+        attribution:
+          "Credit Risk Management Dashboard · Concept Case Study (Self-Initiated)",
+      },
+    },
   },
   {
     id: "creator-asset-marketplace",

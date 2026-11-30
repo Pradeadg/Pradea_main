@@ -24,7 +24,15 @@ export default function WorkCard({
   const media = (
     <div className={styles.media} data-work-img data-palette={palette}>
       {item.media.kind === "image" ? (
-        <img src={item.media.ref} alt={item.title} loading="lazy" />
+        <img
+          src={item.media.ref}
+          alt={
+            item.slug === "credit-risk-management"
+              ? "Credit Risk Management Dashboard Risk Overview UI showing exposure KPIs, risk score, and AI confidence"
+              : item.title
+          }
+          loading="lazy"
+        />
       ) : item.media.kind === "video" ? (
         <video
           muted

@@ -21,7 +21,10 @@ export default function CaseStudyHero({
         <div className={styles.heroGrid}>
           <div className={styles.heroLeft}>
             <span className={styles.eyebrowMeta}>
-              Case Study {String(index + 1).padStart(2, "0")} · {item.category}
+              {item.slug === "credit-risk-management"
+                ? "Concept Case Study"
+                : "Case Study"}{" "}
+              {String(index + 1).padStart(2, "0")} · {item.category}
             </span>
             <h1 className={styles.title}>{item.title}</h1>
             <div className={styles.tags}>
@@ -91,7 +94,14 @@ export default function CaseStudyHero({
       >
         <div className={styles.coverImg} data-cover-img>
           {item.media.kind === "image" ? (
-            <img src={item.media.ref} alt={item.title} />
+            <img
+              src={item.media.ref}
+              alt={
+                item.slug === "credit-risk-management"
+                  ? "Credit Risk Management Dashboard Risk Overview UI showing Total Exposure, High Risk Cases, Risk Score, and AI Confidence"
+                  : item.title
+              }
+            />
           ) : item.media.kind === "video" ? (
             <video muted loop playsInline controls aria-label={item.title}>
               {item.media.mobileRef && (

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { WorkItem } from "@/data/work";
+import type { CaseStudyMediaItem, DecisionArchitectureSpec, WorkItem } from "@/data/work";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
 import CaseStudyHero from "./CaseStudyHero";
@@ -45,6 +45,182 @@ function PlaceholderFrame({ caption }: { caption: string }) {
   );
 }
 
+function CaseStudyMediaFrame({ media }: { media: CaseStudyMediaItem }) {
+  const frameClass =
+    media.tone === "light"
+      ? `${styles.mediaFrame} ${styles.mediaFrameLight}`
+      : `${styles.mediaFrame} ${styles.mediaFrameDark}`;
+  const imgClass =
+    media.fit === "contain" ? styles.mediaImgContain : styles.mediaImgCover;
+
+  return (
+    <figure className={styles.placeholderFigure}>
+      <div className={frameClass} data-testid="case-study-media-4x3">
+        <img
+          src={media.src}
+          alt={media.alt}
+          width={media.width}
+          height={media.height}
+          loading="lazy"
+          className={imgClass}
+        />
+      </div>
+      <figcaption className={styles.placeholderCaption}>
+        {media.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+function DecisionArchitectureBlock({
+  arch,
+}: {
+  arch: DecisionArchitectureSpec;
+}) {
+  return (
+    <div className={styles.archStack}>
+      <div className={styles.archBlock}>
+        <h4 className={styles.archBlockTitle}>{arch.riskScore.heading}</h4>
+        <p className={styles.cardBody}>{arch.riskScore.summary}</p>
+        <div className={styles.archPills}>
+          {arch.riskScore.sources.map((src) => (
+            <span key={src} className={styles.archPill}>
+              {src}
+            </span>
+          ))}
+        </div>
+        <div className={styles.tierGrid}>
+          {arch.riskScore.tiers.map((tier) => (
+            <div key={tier.label} className={styles.surfaceCard}>
+              <span className={styles.trackTag}>{tier.range}</span>
+              <h5 className={styles.cardHeading}>{tier.label}</h5>
+              <p className={styles.cardBody}>{tier.meaning}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.archBlock}>
+        <h4 className={styles.archBlockTitle}>
+          {arch.confidenceThreshold.heading}
+        </h4>
+        <p className={styles.cardBody}>{arch.confidenceThreshold.summary}</p>
+        <div className={styles.tierGrid}>
+          {arch.confidenceThreshold.tiers.map((tier) => (
+            <div key={tier.label} className={styles.surfaceCard}>
+              <span className={styles.trackTag}>{tier.range}</span>
+              <h5 className={styles.cardHeading}>{tier.label}</h5>
+              <p className={styles.cardBody}>{tier.meaning}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.archBlock}>
+        <h4 className={styles.archBlockTitle}>{arch.quadrantMatrix.heading}</h4>
+        <p className={styles.cardBody}>{arch.quadrantMatrix.summary}</p>
+        <div className={styles.quadrantGrid}>
+          {arch.quadrantMatrix.quadrants.map((q) => (
+            <div key={q.condition} className={styles.surfaceCard}>
+              <span className={styles.trackTag}>{q.condition}</span>
+              <h5 className={styles.cardHeading}>{q.action}</h5>
+              <p className={styles.cardBody}>{q.rationale}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.compareGrid}>
+        <div className={styles.compareCard}>
+          <h4 className={styles.compareHeading}>
+            {arch.automationGuardrails.heading}
+          </h4>
+          <ul className={styles.compareList}>
+            {arch.automationGuardrails.rules.map((rule) => (
+              <li key={rule}>{rule}</li>
+            ))}
+          </ul>
+        </div>
+        <div className={styles.compareCard}>
+          <h4 className={styles.compareHeading}>
+            {arch.manualReviewRules.heading}
+          </h4>
+          <ul className={styles.compareList}>
+            {arch.manualReviewRules.actions.map((act) => (
+              <li key={act}>{act}</li>
+            ))}
+          </ul>
+          <p className={styles.overrideBanner}>
+            {arch.manualReviewRules.overrideRule}
+          </p>
+        </div>
+      </div>
+
+      <div className={styles.archBlock}>
+        <h4 className={styles.archBlockTitle}>
+          {arch.rolePermissions.heading}
+        </h4>
+        <div className={styles.tableWrap}>
+          <table>
+            <thead>
+              <tr>
+                <th>Role</th>
+                <th>Focus</th>
+                <th>Can Do</th>
+                <th>Cannot Do</th>
+              </tr>
+            </thead>
+            <tbody>
+              {arch.rolePermissions.roles.map((r) => (
+                <tr key={r.role}>
+                  <td>
+                    <strong>{r.role}</strong>
+                  </td>
+                  <td>{r.focus}</td>
+                  <td>{r.can}</td>
+                  <td>{r.cannot}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className={styles.archBlock}>
+        <h4 className={styles.archBlockTitle}>{arch.decisionTree.heading}</h4>
+        <p className={styles.cardBody}>{arch.decisionTree.summary}</p>
+        <div className={styles.branchList}>
+          {arch.decisionTree.branches.map((b) => (
+            <div key={b.branch} className={styles.branchRow}>
+              <span className={styles.trackTag}>{b.branch}</span>
+              <span className={styles.branchPath}>{b.path}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.archBlock}>
+        <h4 className={styles.archBlockTitle}>
+          {arch.informationArchitecture.heading}
+        </h4>
+        <div className={styles.iaGrid}>
+          {arch.informationArchitecture.levels.map((lvl) => (
+            <div key={lvl.level} className={styles.surfaceCard}>
+              <span className={styles.trackTag}>{lvl.level}</span>
+              <h5 className={styles.cardHeading}>{lvl.title}</h5>
+              <ul className={styles.compareList}>
+                {lvl.items.map((it) => (
+                  <li key={it}>{it}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 const PALETTE_ORDER = ["yellow", "violet", "green", "blue"] as const;
 
 const ANVIEO_TOC: TocItem[] = [
@@ -85,7 +261,13 @@ export default function CaseStudyLayout({
     "--project-accent": `var(--color-${palette}-9)`,
   } as CSSProperties;
 
-  const tocItems = item.caseStudy ? ANVIEO_TOC : STANDARD_TOC;
+  const tocItems: TocItem[] = item.caseStudy
+    ? ANVIEO_TOC.map((entry) =>
+        entry.id === "discovery" && item.slug === "credit-risk-management"
+          ? { ...entry, label: "03. Research" }
+          : entry,
+      )
+    : STANDARD_TOC;
 
   return (
     <article className={styles.page} style={accentStyle}>
@@ -125,23 +307,41 @@ export default function CaseStudyLayout({
                         {item.caseStudy.challenge.lead}
                       </p>
                       <p>{item.caseStudy.challenge.body}</p>
-                      <div className={styles.macroStatCard}>
-                        <strong className={styles.macroStatVal}>
-                          {item.caseStudy.challenge.macroStat.value}
-                        </strong>
-                        <span className={styles.macroStatLbl}>
-                          {item.caseStudy.challenge.macroStat.label}
-                        </span>
-                        <span className={styles.macroStatSrc}>
-                          Source: {item.caseStudy.challenge.macroStat.source}
-                        </span>
-                      </div>
+                      {item.caseStudy.challenge.macroStat ? (
+                        <div className={styles.macroStatCard}>
+                          <strong className={styles.macroStatVal}>
+                            {item.caseStudy.challenge.macroStat.value}
+                          </strong>
+                          <span className={styles.macroStatLbl}>
+                            {item.caseStudy.challenge.macroStat.label}
+                          </span>
+                          <span className={styles.macroStatSrc}>
+                            Source: {item.caseStudy.challenge.macroStat.source}
+                          </span>
+                        </div>
+                      ) : null}
+                      {item.caseStudy.challenge.designGoal ? (
+                        <div className={styles.macroStatCard}>
+                          <span className={styles.designGoalBadge}>
+                            Design Goal · Unvalidated Target
+                          </span>
+                          <strong className={styles.macroStatVal}>
+                            {item.caseStudy.challenge.designGoal.value}
+                          </strong>
+                          <span className={styles.macroStatLbl}>
+                            {item.caseStudy.challenge.designGoal.label}
+                          </span>
+                          <span className={styles.macroStatSrc}>
+                            {item.caseStudy.challenge.designGoal.note}
+                          </span>
+                        </div>
+                      ) : null}
                     </section>
                   </ScrollReveal>
 
                   <ScrollReveal>
                     <section id="discovery" className={styles.section}>
-                      <h2>03 — Discovery</h2>
+                      <h2>03 — {item.slug === "credit-risk-management" ? "Research" : "Discovery"}</h2>
                       <h3>{item.caseStudy.discovery.heading}</h3>
                       <div className={styles.numberedList}>
                         {item.caseStudy.discovery.items.map((disc) => (
@@ -165,9 +365,15 @@ export default function CaseStudyLayout({
                     <section id="insight" className={styles.section}>
                       <h2>04 — {item.caseStudy.coreInsight.heading}</h2>
                       <ResearchQuote
-                        label="Core Research Synthesis"
+                        label={
+                          item.caseStudy.coreInsight.label ??
+                          "Core Research Synthesis"
+                        }
                         quote={item.caseStudy.coreInsight.quote}
-                        attribution="Synthesized from PT Pixel Perdana Jaya operational mapping & engineering scope reviews"
+                        attribution={
+                          item.caseStudy.coreInsight.attribution ??
+                          "Synthesized from PT Pixel Perdana Jaya operational mapping & engineering scope reviews"
+                        }
                       />
                     </section>
                   </ScrollReveal>
@@ -182,7 +388,8 @@ export default function CaseStudyLayout({
                       <div className={styles.compareGrid}>
                         <div className={styles.compareCard}>
                           <h4 className={styles.compareHeading}>
-                            Validated Findings
+                            {item.caseStudy.findingsVsHypotheses.findingsLabel ??
+                              "Validated Findings"}
                           </h4>
                           <ul className={styles.compareList}>
                             {item.caseStudy.findingsVsHypotheses.findings.map(
@@ -263,32 +470,52 @@ export default function CaseStudyLayout({
                       <p className={styles.lead}>
                         {item.caseStudy.solution.lead}
                       </p>
-                      <div className={styles.compareGrid}>
-                        {item.caseStudy.solution.tracks.map((track) => (
-                          <div
-                            key={track.title}
-                            className={styles.surfaceCard}
-                          >
-                            <span className={styles.trackTag}>
-                              {track.label}
-                            </span>
-                            <h4 className={styles.cardHeading}>
-                              {track.title}
-                            </h4>
-                            <p className={styles.cardBody}>
-                              {track.description}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                      <p className={styles.collabNote}>
-                        {item.caseStudy.solution.engineeringCollaboration}
-                      </p>
-                      <div className={styles.placeholderGrid}>
-                        {ANVIEO_PLACEHOLDER_SLOTS.map((slot) => (
-                          <PlaceholderFrame key={slot.id} caption={slot.caption} />
-                        ))}
-                      </div>
+                      {item.caseStudy.solution.tracks?.length ? (
+                        <div className={styles.compareGrid}>
+                          {item.caseStudy.solution.tracks.map((track) => (
+                            <div
+                              key={track.title}
+                              className={styles.surfaceCard}
+                            >
+                              <span className={styles.trackTag}>
+                                {track.label}
+                              </span>
+                              <h4 className={styles.cardHeading}>
+                                {track.title}
+                              </h4>
+                              <p className={styles.cardBody}>
+                                {track.description}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
+                      {item.caseStudy.solution.engineeringCollaboration ? (
+                        <p className={styles.collabNote}>
+                          {item.caseStudy.solution.engineeringCollaboration}
+                        </p>
+                      ) : null}
+                      {item.caseStudy.solution.decisionArchitecture ? (
+                        <DecisionArchitectureBlock
+                          arch={item.caseStudy.solution.decisionArchitecture}
+                        />
+                      ) : null}
+                      {item.caseStudy.solution.media?.length ? (
+                        <div className={styles.placeholderGrid}>
+                          {item.caseStudy.solution.media.map((m) => (
+                            <CaseStudyMediaFrame key={m.src} media={m} />
+                          ))}
+                        </div>
+                      ) : (
+                        <div className={styles.placeholderGrid}>
+                          {ANVIEO_PLACEHOLDER_SLOTS.map((slot) => (
+                            <PlaceholderFrame
+                              key={slot.id}
+                              caption={slot.caption}
+                            />
+                          ))}
+                        </div>
+                      )}
                     </section>
                   </ScrollReveal>
 
@@ -338,9 +565,15 @@ export default function CaseStudyLayout({
                     <section id="takeaway" className={`${styles.section} ${styles.sectionLast}`}>
                       <h2>11 — {item.caseStudy.keyTakeaway.heading}</h2>
                       <ResearchQuote
-                        label="Product Reflection"
+                        label={
+                          item.caseStudy.keyTakeaway.label ??
+                          "Product Reflection"
+                        }
                         quote={item.caseStudy.keyTakeaway.quote}
-                        attribution="Anvieo — HR-First SaaS & Pilot Preparation"
+                        attribution={
+                          item.caseStudy.keyTakeaway.attribution ??
+                          "Anvieo — HR-First SaaS & Pilot Preparation"
+                        }
                       />
                     </section>
                   </ScrollReveal>
