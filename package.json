@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "node --no-warnings src/test/colorContrast.test.ts && jiti src/test/useCursorGlow.test.ts && jiti src/test/educationCertifications.test.ts && jiti src/test/skillsSection.test.ts && jiti src/test/contactForm.test.ts && jiti src/test/editorialTokens.test.ts && jiti src/test/navbarScrollDynamics.test.ts && jiti src/test/directionalBlobButton.test.ts && jiti src/test/particlePhysics.test.ts && jiti src/test/scrollVelocity.test.ts && jiti src/test/heroSectionRestructure.test.ts && jiti src/test/portfolioUiRefresh.test.ts && jiti src/test/copyV2.test.ts"
   },
   "dependencies": {
@@ -20,10 +20,13 @@
     "tailwind-merge": "^3.0.2"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "3.3.7",
     "@types/node": "^22.13.5",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.20",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.25",
     "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3"
