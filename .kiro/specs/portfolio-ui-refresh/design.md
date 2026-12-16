@@ -1,6 +1,6 @@
 # Design Document — Portfolio UI Refresh (v2: Maria full reference)
 
-> **Desain aktif untuk Group 18 ada di §13.** §1–12 merekam desain Copy v2 dan menjadi acuan untuk bagian yang tidak digantikan oleh tabel di `requirements.md`.
+> **Desain aktif Group 18 ada di bagian “Relokasi section”.** Desain screening di §13.1–13.4 disimpan sebagai riwayat.
 
 > Simpan di: `.kiro/specs/portfolio-ui-refresh/design.md` (ganti v1)
 > Tag sumber sama dengan `requirements.md`: `[REF-CSS]` `[REF-HTML]` `[REF-INFER]` `[OWN]` `[DECISION]` `[DEFAULT]` `[OPEN]` `[VERIFY]`.
@@ -431,10 +431,15 @@ Pertahankan kontrak `FEATURES.services = process.env.NEXT_PUBLIC_SERVICES !== "f
 - Audit koordinasi `QuickServiceCta` (Next `Link`), `LenisProvider` dan `PageTransition`. Saat ini link lokal ditangani melalui delegasi `a[href^="#"]`, sedangkan lintas route mengandalkan perubahan pathname dan satu frame untuk mencari target. Pastikan hash tujuan diselesaikan setelah route dan target siap, memakai offset nav yang sesuai. Sinkronkan reset scroll dan pemulihan history agar keduanya tidak menimpa pendaratan hash. Hindari mengandalkan URL atau timer tetap sebagai bukti scroll selesai.
 - Pastikan scroll memindahkan viewport dan navigasi keyboard dapat meneruskan fokus dari target. Pertahankan tautan nyata untuk open-in-new-tab, reload, dan akses langsung. Reduced motion memakai pendaratan instan. Navigasi ke cover studi kasus tanpa hash tetap mendarat di atas. Cek tombol nav mobile, skip link, fokus terlihat, serta chatbot agar kontrolnya tidak menutupi CTA, form, atau menu.
 
-### Koreksi Group 18 — visual parity
+### Relokasi section Group 18
 
-Audit `c91f27f..23aec70c` menemukan perubahan konfigurasi font, ukuran/markup/urutan dan reveal Hero, heading/grid/media/copy kartu Work, bio/caption About dan motion, gaya ringkasan, isi Contact, cover dan blok isi studi kasus, thumbnail/transition Prev/Next, nav/footer, serta offset/fokus anchor. Kembalikan bagian visual ke baseline sesuai Req 30.
+Gunakan shell baseline `c91f27f` dengan Nav, `.scroll-layer`, `main#main-content`, dan Footer. Render komponen sebagai anak langsung dari main dengan wrapper internal, heading, copy, media, spacing dan reveal asli. Provider dan chatbot tetap di root layout. Route baru memakai metadata dan entri sitemap.
 
-Home memakai Hero, Work, timeline dan blok kontak asli dengan data dan komposisi yang diperlukan. About dan Services memakai shell Nav, scroll layer, main dan Footer yang ada. Gunakan heading semantik dengan gaya asli. Tambahkan tautan ke karya sekunder dengan gaya bersama. Approach memakai komponen asli di About dengan pemetaan bookmark lama.
+| Route | Komposisi |
+|---|---|
+| `/` | Hero — Marquee — Work (kelima kartu baseline) — Experience — Philosophy (Approach dan Current Workflow). |
+| `/about` | About (termasuk bio) — Skills (termasuk Tool Stack) — Education/Certifications. |
+| `/services` | Services (Also available for freelance, ketika flag aktif) — Contact utuh. |
+| `/work/[slug]` | Semua studi kasus baseline dengan href CTA kontak sesuai relokasi. |
 
-Tujuan dan flag di §13.3 tetap berlaku untuk pemindahan. Anchor `/services#contact` mengarah ke form dan fallback menuju `/#contact`. Pertahankan cover, frame, TOC, Prev/Next, copy dan motion dengan pengecualian tujuan CTA serta klaim Ngelola yang belum tervalidasi. Target viewport Hero dari Req 24.2 bersifat historis. Ukur dan dokumentasikan viewport baseline.
+Nav dan Footer memakai label, urutan, markup dan gaya baseline. Tujuan Work, Experience, dan Approach tetap di Home. About, Skills, Credentials, Services dan Contact menuju route serta fragmen masing-masing. Fragmen Home lama untuk section yang pindah mengarah ke lokasi baru tanpa menambah entri history. State aktif mengikuti route dan scroll-spy. Contact tetap tersedia ketika flag Services off, sesuai cakupan flag baseline. Bookmark Services lama menuju Contact pada varian ini. Kartu Services memakai fragmen lokal dan event preselect yang sudah ada. Pertahankan scroll, keyboard, reduced motion dan transisi studi kasus.

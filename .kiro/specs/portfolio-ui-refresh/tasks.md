@@ -1,6 +1,6 @@
 # Implementation Plan — Portfolio UI Refresh (v2: Maria full reference)
 
-> **Group 18 adalah group aktif untuk screening HR.** Group 0–17 menyimpan riwayat checklist dan statusnya. Gunakan tabel penggantian di `requirements.md` dan desain aktif di `design.md` §13 untuk Group 18.
+> **Group 18 aktif hanya untuk relokasi section sesuai Req 30.** Checklist screening sebelumnya dan Group 0–17 adalah riwayat.
 
 > Simpan di: `.kiro/specs/portfolio-ui-refresh/tasks.md` (ganti v1)
 > **Satu group per iterasi.** Tiap task menunjuk requirement-nya. P0 wajib, P1 polish, P2 opsional.
@@ -294,12 +294,13 @@ Bukti 18.6 tercatat dalam laporan audit dan QA Group 18 untuk revisi `4692321c49
 
 Catat perintah dan hasil `PASS`, `FAIL`, atau `NOT RUN` per cek, disertai konfigurasi flag, browser/viewport, path screenshot, dan masalah yang tersisa. Bukti lintas route membutuhkan URL **dan** posisi scroll/fokus aktual. Commit kode hanya berisi perubahan build yang terkait dengan group ini.
 
-### Koreksi scope Group 18 — Req 30
+### Checklist aktif Group 18 — relokasi section
 
-- [x] Audit perubahan baseline hingga `23aec70c` dan commit spec visual parity sebelum implementasi.
-- [ ] Pakai komponen dan CSS baseline sambil menjaga relokasi, kurasi, state/anchor/CTA, lint dan patch dependensi. Catat alasan tiap pengecualian visual.
-- [ ] Simpan screenshot perbandingan Hero, kartu, nav dan bagian yang pindah pada `1440x900` dan `375x812`. Jalankan baseline dari staging terisolasi tanpa mengubah main. Catat konflik viewport Hero.
-- [ ] Jalankan lint, typecheck, tests, build, dan uji route/anchor/form/flag desktop/mobile. Setelah lulus, ganti preview `3002` hanya jika proses lama terverifikasi milik kita. Catat SHA, URL, HTTP 200 untuk Home/About/Services dan case study, serta lokasi bukti. Jangan push atau merge.
+- Catat pembatalan scope pada tiga dokumen Kiro dalam commit terpisah sebelum implementasi.
+- Pindahkan About/bio, Skills/Tool Stack dan Education/Certifications ke About; pindahkan Services dan Contact ke Services. Gunakan komponen dan struktur baseline. Pertahankan sisa Home, seluruh case study, nav/footer, form, flag, motion dan chatbot.
+- Audit diff terhadap `c91f27f`, petakan perubahan, dan bandingkan seluruh section yang pindah serta contoh section yang tetap di `1440x900` dan `375x812`. Simpan tangkapan layar dan pengukuran struktur.
+- Jalankan lint, typecheck, test dan build default serta flag off secara terisolasi. Verifikasi route, fragmen, menu, CTA dan form dengan intersepsi draft WhatsApp.
+- Setelah lulus, verifikasi kepemilikan preview `3002` sebelum menggantinya. Gunakan terminal keep-open. Cek HTTP dan konten Home, About, Services serta case study. Catat bukti, SHA, perubahan fungsional dan URL. Pekerjaan berakhir di preview lokal.
 
 ## Template prompt (tempel ke agent, ganti `<G>`)
 

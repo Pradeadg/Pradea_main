@@ -1,6 +1,6 @@
 # Requirements Document — Portfolio UI Refresh (v2: Maria full reference)
 
-> **Fase screening HR (Group 18).** Requirement 24–29 berlaku untuk perubahan ini. Lihat tabel penggantian sebelum mengikuti requirement v2 di bawah.
+> **Group 18 hanya memindahkan section.** Req 30 menggantikan keputusan Group 18 pada Req 24–29 yang bertentangan. Baseline UI/UX adalah main `c91f27f`.
 
 > Simpan di: `.kiro/specs/portfolio-ui-refresh/requirements.md` (ganti v1)
 > Referensi: mariajoaoabrantes.work (HTML + CSS yang di-upload) · Target: portfolio Adam Teja (Pradea), Next.js + Tailwind, single page.
@@ -371,13 +371,13 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 2. Rekam QA browser desktop dan mobile termasuk `375x812`, screenshot viewport pertama, seluruh route dan anchor prioritas, akses CV, state/off fallback, keyboard, reduced motion, dan form dengan data uji sampai draft WhatsApp (tanpa mengirim pesan nyata).
 3. Commit spesifikasi terpisah dari commit kode. Push pada fase akhir menunggu konfirmasi target GitHub karena label `pradeaiklan` belum terverifikasi.
 
-### Requirement 30 — Visual parity pada koreksi Group 18 `P0` `[DECISION]`
+### Requirement 30 — Relokasi section Group 18 `P0` `[DECISION]`
 
-1. Instruksi terakhir Adam membatasi Group 18 pada halaman baru dan pemindahan bagian. Acuan UI/UX adalah `main` pada `c91f27f`. Pertahankan copy, markup visual, font, warna, spacing, grid, kartu dan media, motion, header/footer, dan chatbot.
-2. Pengecualian hanya untuk routing, anchor/fokus, state navigasi, dan komposisi yang mutlak diperlukan. Pertahankan Hero, tiga proyek terpilih dengan kartu asli, ringkasan Experience dan kontak recruiter di Home. Pindahkan profil, Skills/Tool Stack, timeline lengkap, Education/Credentials dan Approach ke About. Pindahkan Services dan form ke Services. Approach keluar dari menu utama. Gunakan section dan shell yang ada.
-3. Requirement 24.2 sebelumnya meminta role, headline dan CTA Work utuh dalam viewport awal `375x812`. Jika baseline tidak memenuhi target, instruksi visual parity berlaku. Rekam viewport asli tanpa mengubah Hero. Izin perubahan urutan dan label Hero di Req 24.3 digantikan.
-4. Tampilan dan copy kartu serta studi kasus mengikuti baseline. Kurasi, urutan, link tambahan, dan integritas klaim tetap berlaku. Hilangkan metrik Ngelola yang belum terverifikasi hanya pada field yang memuatnya. Pertahankan frame, cover, narasi dan navigasi studi kasus.
-5. Bandingkan Hero, kartu, nav dan section yang dipindah pada `1440x900` dan `375x812`. Uji build default dan Services off, termasuk pendaratan CTA lintas route. Pertahankan lint dan patch dependensi. Koreksi ini lokal tanpa push atau merge.
+1. Adam membatalkan scope redesign dan screening khusus. Baseline untuk seluruh layar, copy, data, komponen, wrapper, CSS, media, dan motion adalah main `c91f27f`. Req 24–29 dan koreksi Group 18 sebelumnya adalah riwayat di mana bertentangan dengan keputusan ini.
+2. Home mempertahankan Hero, Marquee, Selected Work (lima kartu dengan urutan, copy, dan media baseline), Experience lengkap, Approach, dan Current Workflow dalam urutan baseline. Target viewport Hero mengikuti baseline.
+3. `/about` menampilkan About beserta bio, Skills beserta Tool Stack, lalu Education/Certifications. `/services` menampilkan “Also available for freelance” lalu Contact. Gunakan komponen dan shell baseline untuk semua route.
+4. Pertahankan semua case study dan data katalog baseline, termasuk konten Ngelola. Pertahankan nav dan footer termasuk Approach, form, motion dan chatbot. Sesuaikan href, fragmen lama, dan state aktif sesuai relokasi. Flag Services mengontrol kartu layanan dan entri Services sesuai baseline. Contact tersedia di `/services#contact` dalam kedua konfigurasi.
+5. Pembatalan ini mencakup layout recruiter, kurasi tiga kartu, ringkasan Experience, blok kontak recruiter, How I Work dan Additional Work, penghapusan Approach dari menu, perubahan viewport Hero, suntingan konten/media case study, serta fallback Contact di Home. Ketentuan verifikasi dan commit terpisah dari Req 29 tetap berlaku. Isolasi build QA. Ganti hanya preview lokal yang terverifikasi milik pekerjaan ini setelah QA lulus.
 
 ## Open Items (riwayat v2)
 
