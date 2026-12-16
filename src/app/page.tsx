@@ -4,6 +4,7 @@ import Marquee from "@/components/ui/Marquee";
 import Work from "@/components/sections/Work";
 import Experience from "@/components/sections/Experience";
 import Philosophy from "@/components/sections/Philosophy";
+import ContactInvitation from "@/components/sections/ContactInvitation";
 import Footer from "@/components/sections/Footer";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
           <Work />
           <Experience />
           <Philosophy />
+          <ContactInvitation />
         </main>
         <Footer />
       </div>

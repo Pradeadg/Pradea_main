@@ -128,7 +128,10 @@
   transform: rotate(45deg);
 }
 .lifecycle {
-  padding-top: 120px;
+  padding-top: var(--section-gap);
+}
+.lifecycle :global(.eyebrow) {
+  margin-bottom: var(--section-label-gap);
 }
 .honestNote {
   margin-top: 14px;
@@ -217,9 +220,6 @@
   }
   .card p {
     font-size: 16px;
-  }
-  .lifecycle {
-    padding-top: 80px;
   }
   .lifecycleGrid {
     grid-template-columns: 1fr;

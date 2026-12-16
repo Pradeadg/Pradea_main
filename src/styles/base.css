@@ -127,8 +127,16 @@ html[data-hero-exit] [data-site-nav] {
 }
 
 .section {
-  padding: 210px 0 105px;
+  padding-block: var(--section-half-gap);
   scroll-margin-top: 104px;
+}
+
+main > .section:first-child {
+  padding-block-start: var(--section-page-start);
+}
+
+main > .section > .container > .eyebrow {
+  margin-bottom: var(--section-label-gap);
 }
 
 .eyebrow {
@@ -472,12 +480,10 @@ body[data-fast-entry] .reveal {
 }
 
 @media (max-width: 768px) {
-  html {
-    scroll-padding-top: 24px;
-  }
-  .section {
-    padding: 80px 0;
-    scroll-margin-top: 24px;
+  :root {
+    --section-half-gap: var(--space-9);
+    --section-gap: var(--space-12);
+    --section-label-gap: var(--space-5);
   }
   .eyebrow {
     margin-bottom: 48px;
@@ -524,6 +530,19 @@ body[data-fast-entry] .reveal {
   }
   .particleText canvas {
     pointer-events: none;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait), (max-width: 599px) {
+  :root {
+    --section-page-start: var(--space-12);
+  }
+  html {
+    scroll-padding-top: 24px;
+    scroll-padding-bottom: calc(var(--space-20) + env(safe-area-inset-bottom));
+  }
+  .section {
+    scroll-margin-top: 24px;
   }
 }
 

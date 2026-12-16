@@ -13,7 +13,6 @@ export const MOVED_SECTION_LINKS: Readonly<Record<string, string>> = {
 export const NAV = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
-  { id: "philosophy", label: "Approach" },
   ...(FEATURES.services ? [{ id: "services", label: "Services" }] : []),
   { id: "contact", label: "Contact" },
 ];

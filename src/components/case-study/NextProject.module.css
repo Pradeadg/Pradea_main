@@ -1,6 +1,6 @@
 /* Maria reference: page-module__V1Eyiq backSection & projectNav */
 .backSection {
-  padding: var(--space-20) 0;
+  padding-block: var(--section-half-gap);
 }
 
 .projectNav {
@@ -144,9 +144,6 @@
 }
 
 @media (max-width: 768px) {
-  .backSection {
-    padding: clamp(40px, 10vw, 80px) 0;
-  }
   .projectNav {
     grid-template-columns: 1fr;
   }

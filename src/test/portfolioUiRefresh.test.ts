@@ -23,8 +23,8 @@ const root = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf-8");
 
 const baseCss = read("src/styles/base.css");
-assert(baseCss.includes("padding: 210px 0 105px;"), "Req 4.1: .section uses 210px top / 105px bottom on desktop");
-assert(baseCss.includes("padding: 80px 0;"), "Req 4.1: .section uses 80px vertical padding on mobile");
+assert(baseCss.includes("padding-block: var(--section-half-gap);"), "Req 31: .section shares the responsive vertical padding token");
+assert(baseCss.includes("--section-half-gap: var(--space-9);"), "Req 31: mobile reduces the shared padding");
 assert(baseCss.includes("html[data-hero-exit]"), "Req 19.2: base.css defines html[data-hero-exit] state");
 assert(baseCss.includes("body[data-fast-entry] .reveal"), "Req 19.2: base.css defines body[data-fast-entry] reveal");
 
@@ -216,7 +216,7 @@ assert(
 assert(siteTs.includes('NEXT_PUBLIC_SERVICES !== "false"'), "Req 21: FEATURES.services respects NEXT_PUBLIC_SERVICES=false");
 const servicesPage = read("src/app/services/page.tsx");
 assert(
-  !pageTsx.includes("<Services") && !pageTsx.includes("<Contact") &&
+  !pageTsx.includes("<Services />") && !pageTsx.includes("<Contact />") &&
     servicesPage.includes("{FEATURES.services && <Services />}") && servicesPage.includes("<Contact />") &&
     siteTs.includes('contact: "/services#contact"'),
   "Req 30: both sections move to Services while Contact remains independent of the Services flag",

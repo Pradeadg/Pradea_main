@@ -21,13 +21,13 @@ export default function Services() {
   return (
     <section
       id="services"
-      className={styles.services}
+      className="section"
       aria-labelledby="services-heading"
     >
       <div className="container">
-        <p className="eyebrow" id="services-heading">
+        <h1 className={`largeHeading ${styles.heading}`} id="services-heading">
           Also available for freelance
-        </p>
+        </h1>
         <div className={styles.grid}>
           {services.map((service) => (
             <ScrollReveal key={service.id}>

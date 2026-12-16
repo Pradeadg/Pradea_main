@@ -1,5 +1,5 @@
-.services {
-  padding: 0 0 140px;
+.heading {
+  margin-bottom: var(--section-label-gap);
 }
 .grid {
   display: grid;
@@ -102,11 +102,6 @@
   }
 }
 @media (max-width: 768px) {
-  .services {
-    padding-top: 80px;
-    padding-bottom: 64px;
-    min-height: 0;
-  }
   .grid {
     gap: 24px;
   }

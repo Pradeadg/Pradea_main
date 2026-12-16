@@ -18,7 +18,7 @@
 }
 
 .prose > h2:first-child,
-.prose > :first-child h2:first-child {
+.prose section > h2:first-child {
   margin-top: 0;
 }
 

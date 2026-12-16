@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { profile } from "@/data/profile";
+import { FEATURES } from "@/data/site";
 import {
   budgetOptions,
   contactOptions,
@@ -11,6 +12,7 @@ import {
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
 import { Arrow } from "../ui/Icons";
+import ContactLead from "./ContactLead";
 import styles from "./Contact.module.css";
 
 type Fields = {
@@ -122,14 +124,7 @@ export default function Contact() {
       <div className="container">
         <p className="eyebrow">Contact</p>
         <div className={styles.grid}>
-          <ScrollReveal>
-            <h2 id="contact-heading">
-              Open to remote <span>Product &amp; UI/UX</span> roles.
-            </h2>
-            <p className={styles.intro}>
-              Also available for select freelance projects. Tell me about the
-              role or product and I’ll reply by WhatsApp or email.
-            </p>
+          <ContactLead headingId="contact-heading" pageHeading={!FEATURES.services}>
             <div className={styles.contactList}>
               <a
                 href={`https://wa.me/${profile.whatsapp}`}
@@ -186,7 +181,7 @@ export default function Contact() {
             <p className={styles.location}>
               {profile.location} · {profile.timezone}
             </p>
-          </ScrollReveal>
+          </ContactLead>
           <ScrollReveal delay={1}>
             <form className={styles.form} onSubmit={submit} noValidate>
               <h3>Send a message</h3>

@@ -10,7 +10,7 @@
 }
 
 .article {
-  padding: calc(var(--space-28) + var(--space-2)) 0 150px;
+  padding-block: var(--section-half-gap);
 }
 
 .articleLayout {
@@ -32,11 +32,11 @@
 .articleDivider {
   border: none;
   border-top: 1px solid var(--color-wine-3);
-  margin: 150px 0;
+  margin: var(--section-gap) 0;
 }
 
 .section {
-  margin-bottom: var(--space-24);
+  margin-bottom: var(--section-gap);
   scroll-margin-top: 120px;
 }
 
@@ -510,24 +510,12 @@
 }
 
 @media (max-width: 768px) {
-  .article {
-    padding: clamp(48px, 12vw, 120px) 0 clamp(48px, 12vw, 100px);
-  }
-  .section {
-    margin-bottom: var(--space-16);
-  }
-  .sectionLast {
-    margin-bottom: 0;
-  }
   .articleLayout {
     grid-template-columns: 1fr;
     gap: 0;
   }
   .tocCol {
     display: none;
-  }
-  .articleDivider {
-    margin: clamp(48px, 12vw, 100px) 0;
   }
   .outcomesStack,
   .featuresGrid,

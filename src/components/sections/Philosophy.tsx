@@ -124,7 +124,7 @@ export default function Philosophy() {
             ))}
           </div>
         </div>
-        <div className={styles.lifecycle}>
+        <div id="workflow" className={styles.lifecycle}>
           <ScrollReveal>
             <p className="eyebrow">{workflowMeta.eyebrow}</p>
             <div className="sectionHeading">

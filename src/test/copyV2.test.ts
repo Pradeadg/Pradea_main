@@ -124,9 +124,9 @@ check(
 check(
   NAV.map((n) => n.label).join(",") ===
     (process.env.NEXT_PUBLIC_SERVICES === "false"
-      ? "Work,About,Approach,Contact"
-      : "Work,About,Approach,Services,Contact"),
-  "Nav: retains baseline order and conditionally includes Services",
+      ? "Work,About,Contact"
+      : "Work,About,Services,Contact"),
+  "Nav: omits Approach and conditionally includes Services",
 );
 check(
   profile.availabilityText === "Open to remote Product & UI/UX roles",

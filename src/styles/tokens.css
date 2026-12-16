@@ -205,6 +205,10 @@
   --space-28: 112px;
   --space-40: 160px;
   --space-section: 105px;
+  --section-half-gap: var(--space-14);
+  --section-gap: var(--space-20);
+  --section-page-start: var(--space-28);
+  --section-label-gap: var(--space-8);
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
