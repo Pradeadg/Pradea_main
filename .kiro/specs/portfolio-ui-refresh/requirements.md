@@ -79,6 +79,8 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 5. WHEN `(hover: none)` THEN `a:active, button:active` SHALL `filter: brightness(.9)`.
 6. WHEN `prefers-reduced-motion: reduce` THEN semua `transition-duration` dan `animation-duration` SHALL `0.01ms` dan animasi berulang 1×.
 7. THE `.container` SHALL `max-width 1280px`, padding horizontal **52px**, **32px** pada `≤978px`, **20px** pada `≤480px`.
+
+   Verifikasi setelah Group 19: `.container` umum berukuran `min(lebar viewport, 1280px)` pada border box dan terpusat dengan margin kiri dan kanan sama. Padding dihitung di dalam border box. Padding lokal Hero mengikuti Req 9.1 dan breakpoint mobile yang berlaku. Aturan ukuran cover, gambar, grid dan kolom internal tetap mengikuti spesifikasi komponennya.
 8. THE `.eyebrow` SHALL 12px, bold, tracking `.14em`, uppercase, warna `surface-9`.
 
 ### Requirement 4 — Irama section  `P0`  `[REF-CSS]`

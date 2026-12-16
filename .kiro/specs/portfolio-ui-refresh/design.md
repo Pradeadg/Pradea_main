@@ -205,6 +205,8 @@ Client: `Nav`, `ScrollReveal`, `SmartBtn`, `LenisProvider`, `LoadingScreen`, `Wo
 ### 6.1 Base (`base.css`) `[REF-CSS]`
 `*{box-sizing:border-box;margin:0;padding:0}`; `html{background:var(--background);overflow-x:hidden;max-width:100vw;height:100%}`; `body{min-height:100%;display:flex;flex-direction:column;overflow-x:clip;font-family:var(--font-body);color:var(--foreground);-webkit-font-smoothing:antialiased}`; `a,button{color:inherit;text-decoration:none;cursor:pointer}`; `img,video{max-width:100%;display:block}`; `.scroll-layer{position:relative;z-index:1;background:var(--color-surface)}`. Sisanya sesuai Requirement 3.
 
+`styles/base.css` dan `styles/tokens.css` mengatur `.container` bersama. Nonaktifkan plugin `container` Tailwind yang menghasilkan selector global sama dengan `max-width` responsif. Pada build `5d4d9fa`, aturan tersebut membatasi lebar menjadi `768px` pada `978px` dan `979px`, serta `1024px` pada `1024px`. CSS produksi harus mempertahankan satu batas `1280px` dan token padding `52/32/20px`. Hero memakai aturan padding lokal `26px` dan `20px` pada `≤768px`. Uji tepi horizontal dan rasio cover terhadap target PageTransition setelah koreksi.
+
 ### 6.2 ScrollReveal `[REF-CSS]` `[REF-INFER]`
 Komponen client dengan `IntersectionObserver` (`once`, threshold ±0.15 `[DEFAULT]`). Class: `reveal` (`opacity:0; transform:translateY(56px); transition: opacity .9s, transform .9s var(--ease-out-expo)`), `visible`, `slow` (1.2s), `fromLeft/fromRight` (±40px), `d1…d4`. Aturan `≤768px`, `data-fast-entry`, dan reduced-motion mengikuti Requirement 5.
 
