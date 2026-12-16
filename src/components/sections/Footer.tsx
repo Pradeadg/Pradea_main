@@ -1,10 +1,16 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { profile } from "@/data/profile";
-import { FEATURES, LINKS } from "@/data/site";
+import { FEATURES, MOVED_SECTION_LINKS } from "@/data/site";
 import ScrollReveal from "../motion/ScrollReveal";
 import WordReveal from "../motion/WordReveal";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
+  const pathname = usePathname();
+  const prefix = pathname === "/" ? "" : "/";
+
   return (
     <footer className={styles.footer}>
       <div className="container">
@@ -32,18 +38,17 @@ export default function Footer() {
             <span>{profile.locationShort}</span>
           </p>
           <nav aria-label="Footer navigation">
-            <a href={LINKS.work}>Work</a>
-            <a href={LINKS.about}>About</a>
-            <a href={LINKS.skills}>Skills</a>
-            <a href={LINKS.education}>Credentials</a>
-            <a href={LINKS.career}>Experience</a>
-            {FEATURES.services && <a href={LINKS.services}>Services</a>}
-            <a href={LINKS.contact}>Contact</a>
+            <a href={`${prefix}#work`}>Work</a>
+            <a href={MOVED_SECTION_LINKS.about}>About</a>
+            <a href={MOVED_SECTION_LINKS.skills}>Skills</a>
+            <a href={`${prefix}#experience`}>Experience</a>
+            {FEATURES.services && <a href={MOVED_SECTION_LINKS.services}>Services</a>}
+            <a href={MOVED_SECTION_LINKS.contact}>Contact</a>
           </nav>
         </div>
         <div className={styles.bottom}>
           <p>© 2026 {profile.name}. All rights reserved.</p>
-          <a href="#main-content">Back to Top ↑</a>
+          <a href={`${prefix}#hero`}>Back to Top ↑</a>
         </div>
       </div>
     </footer>

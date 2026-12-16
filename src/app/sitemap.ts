@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 import { getVisibleWork } from "@/data/work";
-import { FEATURES, LINKS } from "@/data/site";
 
 export const dynamic = "force-static";
 
@@ -23,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...[LINKS.about, ...(FEATURES.services ? [LINKS.services] : [])].map((path) => ({
+    ...["/about", "/services"].map((path) => ({
       url: `${SITE_URL}${path}`,
     })),
     ...workEntries,

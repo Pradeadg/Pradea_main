@@ -21,7 +21,7 @@ type Fields = {
   brief: string;
 };
 
-export default function Contact({ recruiter = false }: { recruiter?: boolean }) {
+export default function Contact() {
   const [service, setService] = useState(""),
     [budget, setBudget] = useState(""),
     [errors, setErrors] = useState<Partial<Fields>>({}),
@@ -118,7 +118,7 @@ export default function Contact({ recruiter = false }: { recruiter?: boolean }) 
     );
 
   return (
-    <section id={recruiter ? "contact" : undefined} className="section" aria-labelledby="contact-heading">
+    <section id="contact" className="section" aria-labelledby="contact-heading">
       <div className="container">
         <p className="eyebrow">Contact</p>
         <div className={styles.grid}>
@@ -131,19 +131,17 @@ export default function Contact({ recruiter = false }: { recruiter?: boolean }) 
               role or product and I’ll reply by WhatsApp or email.
             </p>
             <div className={styles.contactList}>
-              {!recruiter && (
-                <a
-                  href={`https://wa.me/${profile.whatsapp}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>
-                    <small>WhatsApp</small>
-                    <strong>{profile.whatsappLabel}</strong>
-                  </span>
-                  <Arrow />
-                </a>
-              )}
+              <a
+                href={`https://wa.me/${profile.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  <small>WhatsApp</small>
+                  <strong>{profile.whatsappLabel}</strong>
+                </span>
+                <Arrow />
+              </a>
               <div className={styles.emailRow}>
                 <a href={`mailto:${profile.email}`}>
                   <small>Email</small>
@@ -177,169 +175,165 @@ export default function Contact({ recruiter = false }: { recruiter?: boolean }) 
               >
                 LinkedIn <Arrow />
               </a>
-              {!recruiter && (
-                <a
-                  href={profile.behance}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Behance <Arrow />
-                </a>
-              )}
+              <a
+                href={profile.behance}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Behance <Arrow />
+              </a>
             </div>
             <p className={styles.location}>
               {profile.location} · {profile.timezone}
             </p>
           </ScrollReveal>
-          {!recruiter && (
-            <ScrollReveal delay={1}>
-              <form id="contact" className={styles.form} aria-labelledby="contact-form-heading" onSubmit={submit} noValidate>
-                <h3 id="contact-form-heading">Send a message</h3>
-                <p className={styles.formIntro}>
-                  Share a few details below to start a conversation on WhatsApp.
-                </p>
-                {Object.values(errors).some(Boolean) && (
-                  <div
-                    className={styles.errorSummary}
-                    tabIndex={-1}
-                    ref={summary}
-                    role="alert"
-                  >
-                    <p>Please check the following fields:</p>
-                    <ul>
-                      {Object.entries(errors)
-                        .filter(([, message]) => message)
-                        .map(([key, message]) => (
-                          <li key={key}>
-                            <a
-                              href={`#${key}`}
-                              onClick={(e) => {
-                                e.preventDefault();
-                                document.getElementById(key)?.focus();
-                              }}
-                            >
-                              {message}
-                            </a>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                )}
-                <div className={styles.field}>
-                  <label htmlFor="name">
-                    Name / Company <span>*</span>
-                  </label>
-                  <input
-                    id="name"
-                    name="name"
-                    autoComplete="name"
-                    maxLength={120}
-                    required
-                    placeholder="Your name or company"
-                    {...errorProps("name")}
-                  />
-                  {error("name")}
+          <ScrollReveal delay={1}>
+            <form className={styles.form} onSubmit={submit} noValidate>
+              <h3>Send a message</h3>
+              <p className={styles.formIntro}>
+                Share a few details below to start a conversation on WhatsApp.
+              </p>
+              {Object.values(errors).some(Boolean) && (
+                <div
+                  className={styles.errorSummary}
+                  tabIndex={-1}
+                  ref={summary}
+                  role="alert"
+                >
+                  <p>Please check the following fields:</p>
+                  <ul>
+                    {Object.entries(errors)
+                      .filter(([, message]) => message)
+                      .map(([key, message]) => (
+                        <li key={key}>
+                          <a
+                            href={`#${key}`}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              document.getElementById(key)?.focus();
+                            }}
+                          >
+                            {message}
+                          </a>
+                        </li>
+                      ))}
+                  </ul>
                 </div>
-                <div className={styles.field}>
-                  <label htmlFor="email">
-                    Email <span>*</span>
-                  </label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    maxLength={254}
-                    required
-                    placeholder="you@company.com"
-                    {...errorProps("email")}
-                  />
-                  {error("email")}
-                </div>
-                <div className={styles.field}>
-                  <label htmlFor="service">
-                    I’m reaching out about <span>*</span>
-                  </label>
-                  <select
-                    id="service"
-                    name="service"
-                    value={service}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      setService(val);
-                      if (!isFreelanceContactOption(val)) setBudget("");
-                      setErrors((current) => ({ ...current, service: undefined }));
-                    }}
-                    required
-                    {...errorProps("service")}
-                  >
-                    <option value="" disabled>
-                      Choose an option
+              )}
+              <div className={styles.field}>
+                <label htmlFor="name">
+                  Name / Company <span>*</span>
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  autoComplete="name"
+                  maxLength={120}
+                  required
+                  placeholder="Your name or company"
+                  {...errorProps("name")}
+                />
+                {error("name")}
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="email">
+                  Email <span>*</span>
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  required
+                  placeholder="you@company.com"
+                  {...errorProps("email")}
+                />
+                {error("email")}
+              </div>
+              <div className={styles.field}>
+                <label htmlFor="service">
+                  I’m reaching out about <span>*</span>
+                </label>
+                <select
+                  id="service"
+                  name="service"
+                  value={service}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setService(val);
+                    if (!isFreelanceContactOption(val)) setBudget("");
+                    setErrors((current) => ({ ...current, service: undefined }));
+                  }}
+                  required
+                  {...errorProps("service")}
+                >
+                  <option value="" disabled>
+                    Choose an option
+                  </option>
+                  {contactOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
                     </option>
-                    {contactOptions.map((option) => (
+                  ))}
+                </select>
+                {error("service")}
+              </div>
+              {showBudget && (
+                <div className={styles.field}>
+                  <label htmlFor="budget">Budget (optional)</label>
+                  <select
+                    id="budget"
+                    name="budget"
+                    value={budget}
+                    onChange={(e) => setBudget(e.target.value)}
+                    {...errorProps("budget")}
+                  >
+                    <option value="">Select a budget (optional)</option>
+                    {budgetOptions.map((option) => (
                       <option key={option} value={option}>
                         {option}
                       </option>
                     ))}
                   </select>
-                  {error("service")}
+                  {error("budget")}
                 </div>
-                {showBudget && (
-                  <div className={styles.field}>
-                    <label htmlFor="budget">Budget (optional)</label>
-                    <select
-                      id="budget"
-                      name="budget"
-                      value={budget}
-                      onChange={(e) => setBudget(e.target.value)}
-                      {...errorProps("budget")}
-                    >
-                      <option value="">Select a budget (optional)</option>
-                      {budgetOptions.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
-                        </option>
-                      ))}
-                    </select>
-                    {error("budget")}
-                  </div>
-                )}
-                <div className={styles.field}>
-                  <label htmlFor="brief">
-                    Message <span>*</span>
-                  </label>
-                  <textarea
-                    id="brief"
-                    name="brief"
-                    rows={5}
-                    maxLength={4000}
-                    required
-                    placeholder="Tell me about the role or project"
-                    {...errorProps("brief")}
-                  />
-                  {error("brief")}
-                </div>
-                <SmartBtn type="submit" size="lg" className={styles.submit}>
-                  Send via WhatsApp
-                </SmartBtn>
-                <p className={styles.formHelper}>
-                  This opens WhatsApp with your message prefilled.
+              )}
+              <div className={styles.field}>
+                <label htmlFor="brief">
+                  Message <span>*</span>
+                </label>
+                <textarea
+                  id="brief"
+                  name="brief"
+                  rows={5}
+                  maxLength={4000}
+                  required
+                  placeholder="Tell me about the role or project"
+                  {...errorProps("brief")}
+                />
+                {error("brief")}
+              </div>
+              <SmartBtn type="submit" size="lg" className={styles.submit}>
+                Send via WhatsApp
+              </SmartBtn>
+              <p className={styles.formHelper}>
+                This opens WhatsApp with your message prefilled.
+              </p>
+              {submission && (
+                <p role="status" className={styles.sent}>
+                  Your message is ready. Review it in WhatsApp before sending.{" "}
+                  <a
+                    href={submission}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open WhatsApp
+                  </a>
                 </p>
-                {submission && (
-                  <p role="status" className={styles.sent}>
-                    Your message is ready. Review it in WhatsApp before sending.{" "}
-                    <a
-                      href={submission}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Open WhatsApp
-                    </a>
-                  </p>
-                )}
-              </form>
-            </ScrollReveal>
-          )}
+              )}
+            </form>
+          </ScrollReveal>
         </div>
       </div>
     </section>

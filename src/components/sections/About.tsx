@@ -1,5 +1,5 @@
-import { LINKS } from "@/data/site";
 import { profile } from "@/data/profile";
+import { MOVED_SECTION_LINKS } from "@/data/site";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
 import AboutBioScroll from "./AboutBioScroll";
@@ -12,12 +12,12 @@ export default function About() {
         <p className="eyebrow">About</p>
         <div className={styles.aboutGrid}>
           <ScrollReveal>
-            <h1 id="about-heading" className={styles.aboutTitle}>
+            <h2 id="about-heading" className={styles.aboutTitle}>
               {profile.aboutTitle}
-            </h1>
+            </h2>
             <p className={styles.quote}>{profile.aboutClosingCta}</p>
             <div className={styles.aboutActions}>
-              <SmartBtn href={LINKS.contact} variant="soft">
+              <SmartBtn href={MOVED_SECTION_LINKS.contact} variant="soft">
                 Let’s Connect
               </SmartBtn>
               {profile.resume && (

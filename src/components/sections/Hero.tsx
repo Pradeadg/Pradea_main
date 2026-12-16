@@ -1,4 +1,5 @@
 import { profile } from "@/data/profile";
+import { MOVED_SECTION_LINKS } from "@/data/site";
 import WordReveal from "../motion/WordReveal";
 import SmartBtn from "../ui/SmartBtn";
 import ParticleText from "./ParticleText";
@@ -39,7 +40,7 @@ export default function Hero() {
             <SmartBtn href="#work" size="lg">
               View Selected Work
             </SmartBtn>
-            <a className={styles.textLink} href="#contact">
+            <a className={styles.textLink} href={MOVED_SECTION_LINKS.contact}>
               Get in Touch
             </a>
             <a

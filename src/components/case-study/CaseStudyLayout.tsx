@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
+import { MOVED_SECTION_LINKS } from "@/data/site";
 import type { CaseStudyMediaItem, DecisionArchitectureSpec, WorkItem } from "@/data/work";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
-import { FEATURES, LINKS } from "@/data/site";
 import CaseStudyHero from "./CaseStudyHero";
 import NextProject from "./NextProject";
 import QuickServiceCta from "./QuickServiceCta";
@@ -268,7 +268,7 @@ export default function CaseStudyLayout({
           ? { ...entry, label: "03. Research" }
           : entry,
       )
-    : STANDARD_TOC.filter(({ id }) => id !== "outcomes" || item.metrics.length > 0);
+    : STANDARD_TOC;
 
   return (
     <article className={styles.page} style={accentStyle}>
@@ -600,28 +600,26 @@ export default function CaseStudyLayout({
                     </section>
                   </ScrollReveal>
 
-                  {item.metrics.length > 0 && (
-                    <ScrollReveal>
-                      <section id="outcomes" className={styles.section}>
-                        <h2>03 — Measurable Impact</h2>
-                        <div className={styles.outcomesStack}>
-                          {item.metrics.map((metric) => (
-                            <div
-                              key={metric.label}
-                              className={styles.outcomeItem}
-                            >
-                              <span className={styles.kpiMetric}>
-                                {metric.value}
-                              </span>
-                              <span className={styles.outcomeLabel}>
-                                {metric.label}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </section>
-                    </ScrollReveal>
-                  )}
+                  <ScrollReveal>
+                    <section id="outcomes" className={styles.section}>
+                      <h2>03 — Measurable Impact</h2>
+                      <div className={styles.outcomesStack}>
+                        {item.metrics.map((metric) => (
+                          <div
+                            key={metric.label}
+                            className={styles.outcomeItem}
+                          >
+                            <span className={styles.kpiMetric}>
+                              {metric.value}
+                            </span>
+                            <span className={styles.outcomeLabel}>
+                              {metric.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  </ScrollReveal>
 
                   <ScrollReveal>
                     <section id="capabilities" className={styles.section}>
@@ -661,8 +659,8 @@ export default function CaseStudyLayout({
 
               <RevealSection ctaHeading="Interested in building calm, human-centered products?">
                 <div className={styles.actionsRow}>
-                  <QuickServiceCta href={LINKS.projectInquiry}>
-                    {FEATURES.services ? "Discuss a similar project" : "Get in Touch"}
+                  <QuickServiceCta href={MOVED_SECTION_LINKS.contact}>
+                    Discuss a similar project
                   </QuickServiceCta>
                   {item.prototypeLink && (
                     <SmartBtn href={item.prototypeLink} variant="soft">

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
-import { LEGACY_HOME_HASHES } from "@/data/site";
+import { MOVED_SECTION_LINKS } from "@/data/site";
 
 declare global {
   interface Window {
@@ -11,25 +11,25 @@ declare global {
   }
 }
 
+function landOn(target: HTMLElement, lenis: Lenis | undefined, immediate = false) {
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const top = target.getBoundingClientRect().top + window.scrollY - padding;
+  const focus = () => {
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  };
+
+  if (lenis) {
+    lenis.scrollTo(top, { immediate, onComplete: focus });
+  } else {
+    window.scrollTo({ top, behavior: "instant" });
+    focus();
+  }
+}
+
 export default function LenisProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | undefined>(undefined);
-
-  function landOn(target: HTMLElement, immediate: boolean) {
-    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    const top = target.getBoundingClientRect().top + window.scrollY - padding;
-    const focus = () => {
-      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-      target.focus({ preventScroll: true });
-    };
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(top, { immediate, onComplete: focus });
-      if (immediate) focus();
-    } else {
-      window.scrollTo({ top, behavior: "instant" });
-      focus();
-    }
-  }
 
   useEffect(() => {
     const query = matchMedia("(prefers-reduced-motion: reduce)");
@@ -65,8 +65,8 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
       const target = document.getElementById(hash.slice(1));
       if (!target) return;
       event.preventDefault();
-      if (location.hash !== hash) history.pushState(null, "", hash);
-      landOn(target, false);
+      if (hash !== location.hash) history.pushState(null, "", hash);
+      landOn(target, lenisRef.current);
     };
 
     document.addEventListener("click", handler);
@@ -79,42 +79,35 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Reconcile the browser's hash landing once the destination has rendered.
+  // Resolve legacy Home fragments and land on the destination after a route change.
   useEffect(() => {
     let frame = 0;
-    const observer = new MutationObserver(() => {
-      if (document.getElementById(location.hash.slice(1))) resolve();
-    });
-    const resolve = () => {
-      observer.disconnect();
+    const land = () => {
       cancelAnimationFrame(frame);
-      const { hash } = location;
-      if (!hash) return;
-      const legacy = pathname === "/" && LEGACY_HOME_HASHES[hash];
-      if (legacy) {
-        location.replace(legacy);
+      const { hash } = window.location;
+      const id = hash.slice(1);
+      if (!id) return;
+      if (window.location.pathname === "/" && Object.hasOwn(MOVED_SECTION_LINKS, id)) {
+        window.location.replace(MOVED_SECTION_LINKS[id]);
         return;
       }
-      const target = document.getElementById(hash.slice(1));
-      if (!target) {
-        if (document.readyState === "loading") observer.observe(document.body, { childList: true, subtree: true });
-        return;
-      }
-      frame = requestAnimationFrame(() => landOn(target, true));
+      frame = requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (target) landOn(target, lenisRef.current, true);
+      });
     };
-    if (location.hash) {
-      resolve();
+    if (window.location.hash) {
+      land();
     } else {
       lenisRef.current?.scrollTo(0, { immediate: true });
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
-    window.addEventListener("hashchange", resolve);
-    window.addEventListener("pageshow", resolve);
+    window.addEventListener("hashchange", land);
+    window.addEventListener("pageshow", land);
     return () => {
-      observer.disconnect();
       cancelAnimationFrame(frame);
-      window.removeEventListener("hashchange", resolve);
-      window.removeEventListener("pageshow", resolve);
+      window.removeEventListener("hashchange", land);
+      window.removeEventListener("pageshow", land);
     };
   }, [pathname]);
 

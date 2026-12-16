@@ -1060,30 +1060,5 @@ export const WORK_ITEMS: WorkItem[] = [
  * Returns only verified work items for production rendering.
  */
 export function getVisibleWork(): WorkItem[] {
-  return WORK_ITEMS.filter((item) => item.verified).map((item) => {
-    if (item.slug !== "ngelola-document-platform") return item;
-    // Retain the source record while the quantitative claims await evidence.
-    return {
-      ...item,
-      outcome: item.clientOrContext,
-      problem: "Users struggled with fragmented document storage across chat apps, cloud drives, and email attachments.",
-      metrics: [],
-      features: item.features.map((feature) => feature.iconName === "Search" ? {
-        ...feature,
-        description: "OCR and fuzzy search using document metadata.",
-      } : feature),
-    };
-  });
-}
-
-// Anvieo can lead when an original design export is approved.
-const SELECTED_WORK = ["credit-risk-management", "anvieo", "ngelola-document-platform"];
-
-export function getSelectedWork(): WorkItem[] {
-  const items = getVisibleWork();
-  return SELECTED_WORK.flatMap((slug) => items.filter((item) => item.slug === slug));
-}
-
-export function getAdditionalWork(): WorkItem[] {
-  return getVisibleWork().filter((item) => !SELECTED_WORK.includes(item.slug));
+  return WORK_ITEMS.filter((item) => item.verified);
 }

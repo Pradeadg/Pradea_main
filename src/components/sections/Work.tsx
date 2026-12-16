@@ -1,4 +1,5 @@
-import { getSelectedWork, getVisibleWork } from "@/data/work";
+import { getVisibleWork } from "@/data/work";
+import { MOVED_SECTION_LINKS } from "@/data/site";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
 import WorkCard from "./WorkCard";
@@ -6,8 +7,7 @@ import WorkCursor from "./WorkCursor";
 import styles from "./Work.module.css";
 
 export default function Work() {
-  const work = getSelectedWork();
-  const catalog = getVisibleWork();
+  const work = getVisibleWork();
 
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
@@ -28,9 +28,9 @@ export default function Work() {
         </ScrollReveal>
         {work.length ? (
           <div className={styles.list}>
-            {work.map((item) => (
+            {work.map((item, index) => (
               <ScrollReveal slow key={item.slug}>
-                <WorkCard item={item} index={catalog.findIndex(({ slug }) => slug === item.slug)} />
+                <WorkCard item={item} index={index} />
               </ScrollReveal>
             ))}
           </div>
@@ -51,7 +51,7 @@ export default function Work() {
                   Extraordinary Together
                 </h3>
                 <p>For project inquiries, get in touch.</p>
-                <SmartBtn href="#contact" variant="soft">
+                <SmartBtn href={MOVED_SECTION_LINKS.contact} variant="soft">
                   Get in Touch
                 </SmartBtn>
               </div>

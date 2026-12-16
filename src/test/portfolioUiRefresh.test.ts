@@ -4,8 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { getAdditionalWork, getSelectedWork, getVisibleWork } from "../data/work.ts";
-import { FEATURES, LINKS, LEGACY_HOME_HASHES, NAV } from "../data/site.ts";
+import { getVisibleWork } from "../data/work.ts";
 
 let passed = 0;
 let failed = 0;
@@ -33,7 +32,7 @@ const heroTsx = read("src/components/sections/Hero.tsx");
 const heroCss = read("src/components/sections/Hero.module.css");
 assert(
   heroTsx.includes("<WordReveal text={profile.intro} />") && heroTsx.includes("aria-label={profile.headline}"),
-  "Req 30: Hero uses the baseline motion and accessible heading"
+  "Req 9.4: Hero subtitle uses WordReveal and H1 exposes single accessible label"
 );
 assert(
   heroCss.includes("padding: clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px);"),
@@ -76,20 +75,11 @@ assert(
   bioTsx.includes("TODO(verify)") && bioTsx.includes("useReducedMotion") && bioTsx.includes("translate3d(0, ${translateY}px, 0)"),
   "Req 19.4: AboutBioScroll translates .bioInner on scroll and respects reduced-motion"
 );
-assert(aboutTsx.includes("<AboutBioScroll"), "Req 30: About retains its baseline bio motion");
+assert(aboutTsx.includes("<AboutBioScroll"), "Req 19.4: About renders AboutBioScroll");
 
 // Req 12 & 13 Option A: /work/[slug] route & WorkCursor without ProjectModal on Work
 const visibleWork = getVisibleWork();
 assert(visibleWork.length === 5, "Req 12: getVisibleWork returns all 5 verified case studies (Anvieo + existing 4)");
-assert(
-  getSelectedWork().map(({ slug }) => slug).join(",") === "credit-risk-management,anvieo,ngelola-document-platform" &&
-    getAdditionalWork().map(({ slug }) => slug).join(",") === "shin-touchless-ecosystem,creator-asset-marketplace",
-  "Req 25: curated Home and secondary About links retain all five studies",
-);
-assert(
-  visibleWork.some((item) => item.slug === "ngelola-document-platform" && item.metrics.length === 0 && !item.outcome.includes("94.2")),
-  "Req 25: Ngelola public data withholds unverified metrics",
-);
 assert(
   visibleWork.some((item) => item.slug === "anvieo" && item.caseStudyHref === "/work/anvieo" && Boolean(item.caseStudy)),
   "Req 12: Anvieo case study is verified with /work/anvieo href and 01-11 structured narrative"
@@ -198,15 +188,15 @@ assert(
     caseStudyLayoutCss.includes("grid-template-columns: 1fr;") &&
     !caseStudyLayoutCss.includes("aspect-ratio: 4 / 3;") &&
     !caseStudyLayoutCss.includes(".section:last-of-type"),
-  "Req 30: /work/[slug] retains baseline real and placeholder 3:2 frames"
+  "Req 23.6: /work/[slug] renders full-width 3:2 No image placeholders and real 3:2 media frames while preserving vertical spacing between sections"
 );
 assert(
-  caseStudyLayoutTsx.includes('href={LINKS.projectInquiry}') &&
+  caseStudyLayoutTsx.includes('href={MOVED_SECTION_LINKS.contact}') &&
     quickServiceCtaTsx.includes("btn-solid") &&
     quickServiceCtaCss.includes("var(--color-surface-12)") &&
     quickServiceCtaCss.includes("var(--color-violet-9)") &&
     proseCss.includes("a:not(:global(.btn))"),
-  "Req 28: QuickServiceCta uses the project inquiry destination and retains high contrast"
+  "Req 30: QuickServiceCta links to relocated Contact with baseline contrast"
 );
 const siteTs = read("src/data/site.ts");
 const pageTsx = read("src/app/page.tsx");
@@ -226,15 +216,10 @@ assert(
 assert(siteTs.includes('NEXT_PUBLIC_SERVICES !== "false"'), "Req 21: FEATURES.services respects NEXT_PUBLIC_SERVICES=false");
 const servicesPage = read("src/app/services/page.tsx");
 assert(
-  !pageTsx.includes("<Services") && pageTsx.includes("<Contact recruiter />") &&
-    servicesPage.includes("if (!FEATURES.services) redirect(LINKS.contact)") && servicesPage.includes("<Contact />"),
-  "Req 27: only Services renders the form and disabled Services redirects to recruiter contact",
-);
-assert(
-  NAV.some(({ id }) => id === "services") === FEATURES.services &&
-    LINKS.projectInquiry === (FEATURES.services ? "/services#contact" : "/#contact") &&
-    LEGACY_HOME_HASHES["#services"] === (FEATURES.services ? "/services#services" : "/#contact"),
-  "Req 28: Services flag is shared by navigation, CTA and legacy bookmark",
+  !pageTsx.includes("<Services") && !pageTsx.includes("<Contact") &&
+    servicesPage.includes("{FEATURES.services && <Services />}") && servicesPage.includes("<Contact />") &&
+    siteTs.includes('contact: "/services#contact"'),
+  "Req 30: both sections move to Services while Contact remains independent of the Services flag",
 );
 
 console.log(`\n=== Portfolio UI Refresh Suite: ${passed} passed, ${failed} failed ===`);

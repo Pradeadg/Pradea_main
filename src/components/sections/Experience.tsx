@@ -1,13 +1,10 @@
-import { LINKS } from "@/data/site";
 import { experience } from "@/data/experience";
 import { PROFILE_EXPERIENCE } from "@/data/profile";
 import ScrollReveal from "../motion/ScrollReveal";
-import SmartBtn from "../ui/SmartBtn";
 import { Spark } from "../ui/Icons";
 import styles from "./Sections.module.css";
 
-export default function Experience({ summary = false }: { summary?: boolean }) {
-  const jobs = summary ? experience.slice(0, 2) : experience;
+export default function Experience() {
   return (
     <section
       id="experience"
@@ -28,7 +25,7 @@ export default function Experience({ summary = false }: { summary?: boolean }) {
           </div>
         </ScrollReveal>
         <div className={styles.experienceList}>
-          {jobs.map((job, i) => (
+          {experience.map((job, i) => (
             <ScrollReveal key={`${job.company}-${job.dates}`}>
               <article className={styles.experienceCard}>
                 <div className={styles.jobMeta}>
@@ -49,7 +46,7 @@ export default function Experience({ summary = false }: { summary?: boolean }) {
                       <li key={tool}>{tool}</li>
                     ))}
                   </ul>
-                  <details open={!summary && i === 0}>
+                  <details open={i === 0}>
                     <summary>
                       Key Responsibilities &amp; Outcomes
                       <span aria-hidden="true">+</span>
@@ -65,11 +62,6 @@ export default function Experience({ summary = false }: { summary?: boolean }) {
             </ScrollReveal>
           ))}
         </div>
-        {summary && (
-          <ScrollReveal>
-            <SmartBtn href={LINKS.career} variant="soft">View full experience</SmartBtn>
-          </ScrollReveal>
-        )}
       </div>
     </section>
   );

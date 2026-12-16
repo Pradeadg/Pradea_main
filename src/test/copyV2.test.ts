@@ -123,8 +123,10 @@ check(
 // 3. Hero, Nav, Marquee, About
 check(
   NAV.map((n) => n.label).join(",") ===
-    (process.env.NEXT_PUBLIC_SERVICES === "false" ? "Work,About,Contact" : "Work,About,Services,Contact"),
-  "Nav: matches Work · About · Services (conditional) · Contact",
+    (process.env.NEXT_PUBLIC_SERVICES === "false"
+      ? "Work,About,Approach,Contact"
+      : "Work,About,Approach,Services,Contact"),
+  "Nav: retains baseline order and conditionally includes Services",
 );
 check(
   profile.availabilityText === "Open to remote Product & UI/UX roles",
@@ -317,9 +319,9 @@ const caseStudyHeroSrc = read("src/components/case-study/CaseStudyHero.tsx");
 check(
   caseStudyLayoutSrc.includes("No image") &&
     caseStudyLayoutSrc.includes("Simplified MSME Registration") &&
-    workTs.includes("GARDA AI") &&
+    caseStudyLayoutSrc.includes("GARDA AI") &&
     caseStudyHeroSrc.indexOf("data-cover-container") < caseStudyHeroSrc.indexOf("heroGrid"),
-  "Anvieo Case Study: places its cover above heroGrid and retains the baseline 3:2 frames",
+  "Anvieo Case Study: places cover above heroGrid and renders clean 3:2 full-width No image placeholder slots",
 );
 
 // 9. Credit Risk Management Concept Case Study (/work/credit-risk-management) replacing Fintech Nexus

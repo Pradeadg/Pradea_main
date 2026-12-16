@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, type PointerEvent, type ReactNode } from "react";
 import { Arrow } from "../ui/Icons";
 import styles from "./QuickServiceCta.module.css";
@@ -50,6 +51,19 @@ export default function QuickServiceCta({
       <span ref={blob} className={styles.blob} aria-hidden="true" />
     </>
   );
+
+  if (href.startsWith("/")) {
+    return (
+      <Link
+        href={href}
+        className={classes}
+        onPointerEnter={(e) => handlePointer(e, true)}
+        onPointerLeave={(e) => handlePointer(e, false)}
+      >
+        {content}
+      </Link>
+    );
+  }
 
   return (
     <a
