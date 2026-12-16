@@ -1,5 +1,3 @@
-"use client";
-
 import { profile } from "@/data/profile";
 import { FEATURES, LINKS } from "@/data/site";
 import ScrollReveal from "../motion/ScrollReveal";
@@ -38,7 +36,7 @@ export default function Footer() {
             <a href={LINKS.about}>About</a>
             <a href={LINKS.skills}>Skills</a>
             <a href={LINKS.education}>Credentials</a>
-            <a href={LINKS.experience}>Experience</a>
+            <a href={LINKS.career}>Experience</a>
             {FEATURES.services && <a href={LINKS.services}>Services</a>}
             <a href={LINKS.contact}>Contact</a>
           </nav>

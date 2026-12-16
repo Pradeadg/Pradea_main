@@ -315,11 +315,11 @@ check(
 const caseStudyLayoutSrc = read("src/components/case-study/CaseStudyLayout.tsx");
 const caseStudyHeroSrc = read("src/components/case-study/CaseStudyHero.tsx");
 check(
-  !caseStudyLayoutSrc.includes("No image") &&
-    workTs.includes("Simplified Registration & Onboarding") &&
+  caseStudyLayoutSrc.includes("No image") &&
+    caseStudyLayoutSrc.includes("Simplified MSME Registration") &&
     workTs.includes("GARDA AI") &&
-    caseStudyHeroSrc.includes('item.media.kind !== "mockup"'),
-  "Anvieo Case Study: retains sourced story without a simulated cover or empty artifact frames",
+    caseStudyHeroSrc.indexOf("data-cover-container") < caseStudyHeroSrc.indexOf("heroGrid"),
+  "Anvieo Case Study: places its cover above heroGrid and retains the baseline 3:2 frames",
 );
 
 // 9. Credit Risk Management Concept Case Study (/work/credit-risk-management) replacing Fintech Nexus

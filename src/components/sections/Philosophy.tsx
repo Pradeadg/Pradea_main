@@ -64,7 +64,7 @@ export default function Philosophy() {
   }, [reduced]);
   return (
     <section
-      id="philosophy"
+      id="how-i-work"
       className="section"
       aria-labelledby="philosophy-heading"
     >

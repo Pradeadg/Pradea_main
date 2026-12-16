@@ -5,10 +5,10 @@ import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
 import Education from "@/components/sections/Education";
 import Footer from "@/components/sections/Footer";
-import { approachClosingNote, lifecycle, principles, workflowMeta } from "@/data/principles";
+import Philosophy from "@/components/sections/Philosophy";
+import ScrollReveal from "@/components/motion/ScrollReveal";
 import { getAdditionalWork } from "@/data/work";
 import { profile } from "@/data/profile";
-import styles from "@/components/sections/Sections.module.css";
 
 export const metadata: Metadata = {
   title: `About | ${profile.name}`,
@@ -27,29 +27,19 @@ export default function AboutPage() {
           <Skills />
           <Experience />
           <Education />
-          <section id="how-i-work" className="section" aria-labelledby="how-i-work-heading">
-            <div className="container">
-              <h2 id="how-i-work-heading" className={styles.aboutTitle}>How I work</h2>
-              <ul className={styles.compactList}>
-                {principles.map(({ id, title, body }) => (
-                  <li key={id}><strong>{title}</strong> <span>{body}</span></li>
-                ))}
-              </ul>
-              <p>{approachClosingNote}</p>
-              <h3 className={styles.workflowHeading}>{workflowMeta.eyebrow}</h3>
-              <ol className={styles.compactList}>
-                {lifecycle.map(({ title }) => <li key={title}>{title}</li>)}
-              </ol>
-            </div>
-          </section>
+          <Philosophy />
           <section id="additional-work" className="section" aria-labelledby="additional-work-heading">
             <div className="container">
-              <h2 id="additional-work-heading" className={styles.aboutTitle}>Additional work</h2>
-              <ul className={styles.compactList}>
-                {getAdditionalWork().map((item) => (
-                  <li key={item.slug}><a href={item.caseStudyHref}>{item.title}</a></li>
-                ))}
-              </ul>
+              <ScrollReveal>
+                <div className="sectionHeading">
+                  <h2 id="additional-work-heading">Additional work</h2>
+                  <ul>
+                    {getAdditionalWork().map((item) => (
+                      <li key={item.slug}><a href={item.caseStudyHref}>{item.title}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              </ScrollReveal>
             </div>
           </section>
         </main>

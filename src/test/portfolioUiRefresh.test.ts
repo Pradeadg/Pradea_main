@@ -32,8 +32,8 @@ assert(baseCss.includes("body[data-fast-entry] .reveal"), "Req 19.2: base.css de
 const heroTsx = read("src/components/sections/Hero.tsx");
 const heroCss = read("src/components/sections/Hero.module.css");
 assert(
-  heroTsx.includes("{profile.intro}</p>") && heroTsx.includes("aria-label={profile.headline}"),
-  "Req 24: Hero subtitle is immediately visible and H1 exposes a single accessible label"
+  heroTsx.includes("<WordReveal text={profile.intro} />") && heroTsx.includes("aria-label={profile.headline}"),
+  "Req 30: Hero uses the baseline motion and accessible heading"
 );
 assert(
   heroCss.includes("padding: clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px);"),
@@ -76,7 +76,7 @@ assert(
   bioTsx.includes("TODO(verify)") && bioTsx.includes("useReducedMotion") && bioTsx.includes("translate3d(0, ${translateY}px, 0)"),
   "Req 19.4: AboutBioScroll translates .bioInner on scroll and respects reduced-motion"
 );
-assert(aboutTsx.includes("profile.bioParagraphs.map"), "Req 26: About renders all approved bio paragraphs directly");
+assert(aboutTsx.includes("<AboutBioScroll"), "Req 30: About retains its baseline bio motion");
 
 // Req 12 & 13 Option A: /work/[slug] route & WorkCursor without ProjectModal on Work
 const visibleWork = getVisibleWork();
@@ -132,7 +132,7 @@ const aiModalTsx = read("src/components/ai-bot/AIChatModal.tsx");
 assert(!workTsx.includes("ProjectModal"), "Req 12.10: Work section removes ProjectModal pop-up");
 assert(
   workCardTsx.includes("work-cursor") &&
-    workCardTsx.includes("href={item.caseStudyHref") &&
+    workCardTsx.includes("href={href}") &&
     workCardTsx.includes("TransitionLink") &&
     workCardTsx.includes("data-work-img") &&
     workCss.includes("aspect-ratio: 16/9;"),
@@ -166,14 +166,14 @@ for (const mod of [
   assert(fs.existsSync(path.join(root, mod)), `Req 23.1: Case Study / Transition module exists (${mod})`);
 }
 assert(
-  caseStudyHeroTsx.includes('href={LINKS.work}') &&
+  caseStudyHeroTsx.includes('href="/#work"') &&
     caseStudyHeroTsx.includes("data-cover-img") &&
     caseStudyHeroTsx.includes("data-case-study-cover") &&
     caseStudyHeroTsx.indexOf("data-cover-container") < caseStudyHeroTsx.indexOf("heroGrid") &&
     caseStudyHeroCss.includes("padding: clamp(96px, 10vw, 132px)") &&
     caseStudyHeroCss.includes("aspect-ratio: 3 / 2;") &&
     !caseStudyHeroCss.includes("350 / 338") &&
-    nextProjectTsx.includes('href={LINKS.work}') &&
+    nextProjectTsx.includes('href="/#work"') &&
     nextProjectTsx.includes("TransitionLink") &&
     nextProjectTsx.includes("data-work-img"),
   "Req 23.2 & 23.8: CaseStudyHero places 3:2 cover above heroGrid with top padding clamp(96px, 10vw, 132px) and NextProject exposes TransitionLink + data-work-img"
@@ -192,13 +192,13 @@ assert(
   "Req 23.8: PageTransition + LenisProvider target 3:2 top cover, synchronize scroll-to-top, and support reduced-motion"
 );
 assert(
-  !caseStudyLayoutTsx.includes("No image") &&
+  caseStudyLayoutTsx.includes("No image") &&
     caseStudyLayoutTsx.includes("case-study-media-3x2") &&
     caseStudyLayoutCss.includes("aspect-ratio: 3 / 2;") &&
     caseStudyLayoutCss.includes("grid-template-columns: 1fr;") &&
     !caseStudyLayoutCss.includes("aspect-ratio: 4 / 3;") &&
     !caseStudyLayoutCss.includes(".section:last-of-type"),
-  "Req 25: /work/[slug] renders real 3:2 media frames without blank media placeholders"
+  "Req 30: /work/[slug] retains baseline real and placeholder 3:2 frames"
 );
 assert(
   caseStudyLayoutTsx.includes('href={LINKS.projectInquiry}') &&
@@ -226,7 +226,7 @@ assert(
 assert(siteTs.includes('NEXT_PUBLIC_SERVICES !== "false"'), "Req 21: FEATURES.services respects NEXT_PUBLIC_SERVICES=false");
 const servicesPage = read("src/app/services/page.tsx");
 assert(
-  !pageTsx.includes("<Services") && !pageTsx.includes("<Contact />") &&
+  !pageTsx.includes("<Services") && pageTsx.includes("<Contact recruiter />") &&
     servicesPage.includes("if (!FEATURES.services) redirect(LINKS.contact)") && servicesPage.includes("<Contact />"),
   "Req 27: only Services renders the form and disabled Services redirects to recruiter contact",
 );

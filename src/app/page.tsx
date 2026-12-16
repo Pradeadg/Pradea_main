@@ -1,8 +1,8 @@
 import Nav from "@/components/nav/Nav";
 import Hero from "@/components/sections/Hero";
 import Work from "@/components/sections/Work";
-import { ExperienceSummary } from "@/components/sections/Experience";
-import { RecruiterContact } from "@/components/sections/ContactDetails";
+import Experience from "@/components/sections/Experience";
+import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 
 export default function Home() {
@@ -13,8 +13,8 @@ export default function Home() {
         <main id="main-content">
           <Hero />
           <Work />
-          <ExperienceSummary />
-          <RecruiterContact />
+          <Experience summary />
+          <Contact recruiter />
         </main>
         <Footer />
       </div>

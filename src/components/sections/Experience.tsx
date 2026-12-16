@@ -1,31 +1,13 @@
+import { LINKS } from "@/data/site";
 import { experience } from "@/data/experience";
 import { PROFILE_EXPERIENCE } from "@/data/profile";
-import { LINKS } from "@/data/site";
 import ScrollReveal from "../motion/ScrollReveal";
+import SmartBtn from "../ui/SmartBtn";
 import { Spark } from "../ui/Icons";
 import styles from "./Sections.module.css";
 
-export function ExperienceSummary() {
-  return (
-    <section id="experience" className={`section ${styles.scanSection}`} aria-labelledby="experience-heading">
-      <div className="container">
-        <p className="eyebrow">Experience</p>
-        <h2 id="experience-heading" className={styles.aboutTitle}>7+ years in creative design</h2>
-        <p className={styles.bio}>From print production to product design, with a focus on UI/UX since 2024.</p>
-        <ul className={styles.compactList}>
-          {experience.slice(0, 2).map((job) => (
-            <li key={job.company}>
-              <strong>{job.role} · {job.company}</strong> <span>{job.dates}</span>
-            </li>
-          ))}
-        </ul>
-        <a href={LINKS.career} className={styles.resumeLink}>View full experience</a>
-      </div>
-    </section>
-  );
-}
-
-export default function Experience() {
+export default function Experience({ summary = false }: { summary?: boolean }) {
+  const jobs = summary ? experience.slice(0, 2) : experience;
   return (
     <section
       id="experience"
@@ -46,7 +28,7 @@ export default function Experience() {
           </div>
         </ScrollReveal>
         <div className={styles.experienceList}>
-          {experience.map((job, i) => (
+          {jobs.map((job, i) => (
             <ScrollReveal key={`${job.company}-${job.dates}`}>
               <article className={styles.experienceCard}>
                 <div className={styles.jobMeta}>
@@ -67,7 +49,7 @@ export default function Experience() {
                       <li key={tool}>{tool}</li>
                     ))}
                   </ul>
-                  <details open={i === 0}>
+                  <details open={!summary && i === 0}>
                     <summary>
                       Key Responsibilities &amp; Outcomes
                       <span aria-hidden="true">+</span>
@@ -83,6 +65,11 @@ export default function Experience() {
             </ScrollReveal>
           ))}
         </div>
+        {summary && (
+          <ScrollReveal>
+            <SmartBtn href={LINKS.career} variant="soft">View full experience</SmartBtn>
+          </ScrollReveal>
+        )}
       </div>
     </section>
   );

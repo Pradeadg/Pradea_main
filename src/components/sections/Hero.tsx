@@ -20,7 +20,7 @@ export default function Hero() {
           className={styles.headline}
           aria-label={profile.headline}
         >
-          <span className={styles.desktopHeadline} aria-hidden="true">
+          <span aria-hidden="true">
             <span className={styles.line}>
               <WordReveal text="From user research" decorative />
             </span>{" "}
@@ -30,23 +30,24 @@ export default function Hero() {
               <WordReveal text="products." decorative />
             </span>
           </span>
-          <span className={styles.mobileHeadline} aria-hidden="true">{profile.headline}</span>
         </h1>
         <div className={styles.bottom}>
-          <p className={styles.sub}>{profile.intro}</p>
+          <p className={styles.sub}>
+            <WordReveal text={profile.intro} />
+          </p>
           <div className={styles.actions}>
             <SmartBtn href="#work" size="lg">
               View Selected Work
             </SmartBtn>
+            <a className={styles.textLink} href="#contact">
+              Get in Touch
+            </a>
             <a
               className={styles.textLink}
               href={profile.resume}
               download="Adam_Teja_CV_2026.pdf"
             >
               Download CV
-            </a>
-            <a className={styles.textLink} href="#contact">
-              Get in Touch
             </a>
           </div>
         </div>

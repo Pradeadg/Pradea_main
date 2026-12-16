@@ -1067,7 +1067,6 @@ export function getVisibleWork(): WorkItem[] {
       ...item,
       outcome: item.clientOrContext,
       problem: "Users struggled with fragmented document storage across chat apps, cloud drives, and email attachments.",
-      solution: "Designed a categorization system with smart tag suggestions, version history, and legal approval flows.",
       metrics: [],
       features: item.features.map((feature) => feature.iconName === "Search" ? {
         ...feature,

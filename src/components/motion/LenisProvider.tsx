@@ -102,7 +102,12 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
       }
       frame = requestAnimationFrame(() => landOn(target, true));
     };
-    resolve();
+    if (location.hash) {
+      resolve();
+    } else {
+      lenisRef.current?.scrollTo(0, { immediate: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
     window.addEventListener("hashchange", resolve);
     window.addEventListener("pageshow", resolve);
     return () => {

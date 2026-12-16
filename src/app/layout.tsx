@@ -13,9 +13,9 @@ import "./globals.css";
 const plusJakartaSans = Plus_Jakarta_Sans({
   // next/font/google exposes "cyrillic-ext" (U+0460-052F) for Plus Jakarta Sans rather than "cyrillic"
   subsets: ["latin", "latin-ext", "vietnamese", "cyrillic-ext"],
-  weight: "variable",
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-sans",
-  display: "optional",
+  display: "swap",
   fallback: ["Plus Jakarta Sans Fallback", "Arial"],
   adjustFontFallback: false,
 });

@@ -1,7 +1,8 @@
-import { profile } from "@/data/profile";
 import { LINKS } from "@/data/site";
+import { profile } from "@/data/profile";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
+import AboutBioScroll from "./AboutBioScroll";
 import styles from "./Sections.module.css";
 
 export default function About() {
@@ -43,14 +44,11 @@ export default function About() {
               </div>
             </div>
             <p className={styles.photoCaption}>
-              {profile.name} · {profile.location} · {profile.timezone}
+              {profile.name} · {profile.location}
             </p>
           </ScrollReveal>
         </div>
-        <div className={`${styles.bio} ${styles.profileBio}`}>
-          {profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <a href={profile.behance}>Behance</a>
-        </div>
+        <AboutBioScroll paragraphs={profile.bioParagraphs} />
         <ScrollReveal>
           <div className={styles.stats}>
             {profile.stats.map((stat) => (

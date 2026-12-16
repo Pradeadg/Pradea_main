@@ -1,8 +1,8 @@
-import { FEATURES, LINKS } from "@/data/site";
 import type { CSSProperties } from "react";
 import type { CaseStudyMediaItem, DecisionArchitectureSpec, WorkItem } from "@/data/work";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
+import { FEATURES, LINKS } from "@/data/site";
 import CaseStudyHero from "./CaseStudyHero";
 import NextProject from "./NextProject";
 import QuickServiceCta from "./QuickServiceCta";
@@ -11,6 +11,40 @@ import RevealSection from "./RevealSection";
 import TableOfContents, { type TocItem } from "./TableOfContents";
 import proseStyles from "./Prose.module.css";
 import styles from "./CaseStudyLayout.module.css";
+
+interface PlaceholderSlot {
+  id: string;
+  caption: string;
+}
+
+const ANVIEO_PLACEHOLDER_SLOTS: PlaceholderSlot[] = [
+  {
+    id: "anvieo-dynamic-ui",
+    caption: "Track A & Track B — HR-First SaaS & Managed-Service Workspace",
+  },
+  {
+    id: "anvieo-garda-chat",
+    caption: "GARDA AI — Contextual Operations Chat & 1-Click Actions",
+  },
+  {
+    id: "anvieo-onboarding",
+    caption: "Simplified MSME Registration & Type Scale Refinement",
+  },
+];
+
+function PlaceholderFrame({ caption }: { caption: string }) {
+  return (
+    <figure className={styles.placeholderFigure}>
+      <div
+        className={styles.placeholderFrame}
+        data-testid="case-study-image-placeholder"
+      >
+        <span className={styles.placeholderLabel}>No image</span>
+      </div>
+      <figcaption className={styles.placeholderCaption}>{caption}</figcaption>
+    </figure>
+  );
+}
 
 function CaseStudyMediaFrame({ media }: { media: CaseStudyMediaItem }) {
   const frameClass =
@@ -473,7 +507,16 @@ export default function CaseStudyLayout({
                             <CaseStudyMediaFrame key={m.src} media={m} />
                           ))}
                         </div>
-                      ) : null}
+                      ) : (
+                        <div className={styles.placeholderGrid}>
+                          {ANVIEO_PLACEHOLDER_SLOTS.map((slot) => (
+                            <PlaceholderFrame
+                              key={slot.id}
+                              caption={slot.caption}
+                            />
+                          ))}
+                        </div>
+                      )}
                     </section>
                   </ScrollReveal>
 
@@ -549,30 +592,35 @@ export default function CaseStudyLayout({
                     <section id="solution" className={styles.section}>
                       <h2>02 — Design Solution</h2>
                       <p>{item.solution}</p>
+                      <div className={styles.placeholderSingle}>
+                        <PlaceholderFrame
+                          caption={`${item.title} — Solution & Screen Preview`}
+                        />
+                      </div>
                     </section>
                   </ScrollReveal>
 
                   {item.metrics.length > 0 && (
-                  <ScrollReveal>
-                    <section id="outcomes" className={styles.section}>
-                      <h2>03 — Measurable Impact</h2>
-                      <div className={styles.outcomesStack}>
-                        {item.metrics.map((metric) => (
-                          <div
-                            key={metric.label}
-                            className={styles.outcomeItem}
-                          >
-                            <span className={styles.kpiMetric}>
-                              {metric.value}
-                            </span>
-                            <span className={styles.outcomeLabel}>
-                              {metric.label}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                  </ScrollReveal>
+                    <ScrollReveal>
+                      <section id="outcomes" className={styles.section}>
+                        <h2>03 — Measurable Impact</h2>
+                        <div className={styles.outcomesStack}>
+                          {item.metrics.map((metric) => (
+                            <div
+                              key={metric.label}
+                              className={styles.outcomeItem}
+                            >
+                              <span className={styles.kpiMetric}>
+                                {metric.value}
+                              </span>
+                              <span className={styles.outcomeLabel}>
+                                {metric.label}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    </ScrollReveal>
                   )}
 
                   <ScrollReveal>
