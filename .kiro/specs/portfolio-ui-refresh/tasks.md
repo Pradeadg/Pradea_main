@@ -312,3 +312,12 @@ Jangan ubah copy milik Adam. Jangan sentuh file di luar scope group ini.
 Nilai [VERIFY]/[OPEN]/[REF-INFER] pakai default di spec dan tandai // TODO(verify).
 Output: kode + daftar file yang diubah + hasil cek task di group ini.
 ```
+
+
+## Group 19 — Irama section dan navigasi
+
+- [ ] 19.1 Commit spesifikasi Req 31 sebelum kode. Ukur gap aktual pada baseline 66900cc.
+- [ ] 19.2 Promosikan heading freelance dan rapatkan batas ke Contact. Keluarkan entri Approach dari navbar dan verifikasi fragmen lama serta state mobile.
+- [ ] 19.3 Terapkan token responsif antar-section di empat jenis halaman. Audit aturan lokal dan total padding/margin, lalu dokumentasikan ukuran sebelum/sesudah pada 1440×900 dan 375×812.
+- [ ] 19.4 Jalankan lint, typecheck, test, dan build default serta Services off secara terisolasi. Verifikasi route, anchor, keyboard, navbar, CTA Services, preselect dan form dengan intersepsi tanpa pengiriman. Simpan screenshot aktual dan buat commit kode terpisah.
+- [ ] 19.5 Implementasikan keputusan item 42, opsi 1. Pakai ulang blok ajakan kontak untuk Home dan About tanpa form. Cek CTA di kedua konfigurasi. Setelah seluruh QA lulus, jalankan preview production default di terminal Orca keep-open pada 127.0.0.1:3002 jika kosong atau preview lama terverifikasi milik pekerjaan ini. Jika port dipakai layanan lain pilih port kosong. Verifikasi Build ID dan konten aktual keempat jenis halaman.

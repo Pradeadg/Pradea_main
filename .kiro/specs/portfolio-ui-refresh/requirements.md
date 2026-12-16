@@ -393,3 +393,12 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 | O8 | Skills: pill tanpa persentase, atau tetap bar? | Pill tanpa persentase |
 | O9 | CSS 4 modul (HeroTitle, ParticleText, HeroCanvas, PrinciplesStack) | `[DEFAULT]` dari HTML |
 | O10 | Filter tab & carousel Work dihapus? | Dihapus (mengikuti Maria) |
+
+
+### Requirement 31 — Irama section dan navigasi Group 19
+
+1. Req 31 menggantikan **hanya Req 4.1–4.2** tentang padding section dan jarak bawah eyebrow. Gunakan token responsif khusus section untuk merapatkan jarak antarbagian di Home, About, Services dan studi kasus. Ukur gabungan padding dan margin pada kedua sisi batas section di desktop dan mobile.
+2. Req 31 menggantikan **hanya ketentuan mempertahankan entri Approach di navbar pada Req 30.4–30.5**. Keluarkan Approach dari navbar desktop dan mobile. Pertahankan section Approach dan Current Workflow, fragmen lama dan state serta label menu mobile.
+3. Jadikan “Also available for freelance” heading semantik dengan hierarki dan token judul yang sudah ada. Pertahankan dua kartu beserta preselect dan Contact beserta form sesuai flag. Rapatkan jarak dari kartu ke Contact dan jarak label ke judul yang berlebihan.
+4. Pertahankan Hero, jarak internal kartu, media, tipografi dasar, sticky/scroll motion, padding horizontal, struktur dan copy lainnya. Pastikan heading dan form terbaca pada awal halaman dan saat navigasi anchor dengan navbar desktop dan bottom bar mobile.
+5. Keputusan item 42 memilih opsi 1. Tambahkan blok visual ajakan kontak Services ke akhir konten Home dan About sebelum Footer. Home memakai ajakan existing dan aksi relevan menuju /services#contact atau kanal yang sama. About memakai heading “Open to Product & UI/UX roles”, body rekrutmen, dan Email me ke alamat existing. Form hanya ada di Services saat flag aktif. Pertahankan copy dan aksi Contact Services, preselect dan kartu freelance.

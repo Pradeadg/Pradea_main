@@ -443,3 +443,12 @@ Gunakan shell baseline `c91f27f` dengan Nav, `.scroll-layer`, `main#main-content
 | `/work/[slug]` | Semua studi kasus baseline dengan href CTA kontak sesuai relokasi. |
 
 Nav dan Footer memakai label, urutan, markup dan gaya baseline. Tujuan Work, Experience, dan Approach tetap di Home. About, Skills, Credentials, Services dan Contact menuju route serta fragmen masing-masing. Fragmen Home lama untuk section yang pindah mengarah ke lokasi baru tanpa menambah entri history. State aktif mengikuti route dan scroll-spy. Contact tetap tersedia ketika flag Services off, sesuai cakupan flag baseline. Bookmark Services lama menuju Contact pada varian ini. Kartu Services memakai fragmen lokal dan event preselect yang sudah ada. Pertahankan scroll, keyboard, reduced motion dan transisi studi kasus.
+
+
+### Group 19 — Irama section dan navigasi
+
+Gunakan revisi 66900cc sebagai baseline Group 19. Req 31 menggantikan aturan spacing lama dan entri Approach pada navbar sesuai requirements. Ambil nilai token khusus section dari skala spacing yang ada. Padankan padding awal dan akhir agar total jarak terkendali. Jaga ruang awal About dan Services terhadap navbar atas. Terapkan token bersama pada aturan lokal di batas Services/Contact, Approach/Workflow dan studi kasus.
+
+Gunakan h1 dan kelas judul section untuk “Also available for freelance”. Contact menjadi judul berikutnya, atau judul halaman saat flag Services dimatikan. Hapus entri Approach dari sumber daftar link bersama. Pertahankan tujuan fragmen serta alur scroll-spy, fokus dan keyboard.
+
+CTA Home dan About memakai ulang blok ajakan kontak Services sebagai section mandiri sebelum Footer. Home mempertahankan ajakan kontak existing dan menawarkan tautan ke /services#contact atau kanal existing. About memakai heading “Open to Product & UI/UX roles”, body rekrutmen, Email me dan akses Download CV bila dibutuhkan. Form, preselect dan kartu freelance tetap di Services.
