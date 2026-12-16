@@ -69,10 +69,13 @@ function resolveBackgroundColor(el: HTMLElement): string {
 
 function getTargetCoverBox() {
   const vw = window.innerWidth;
-  const pad = vw <= 480 ? 20 : vw <= 978 ? 32 : 52;
-  const containerW = Math.min(1280, vw);
-  const width = Math.max(280, containerW - 2 * pad);
-  const left = (vw - width) / 2;
+  const root = document.documentElement;
+  const styles = getComputedStyle(root);
+  const pad = parseFloat(styles.getPropertyValue("--container-pad"));
+  const maxWidth = parseFloat(styles.getPropertyValue("--container-max"));
+  const layoutWidth = root.clientWidth;
+  const width = Math.min(maxWidth, layoutWidth) - 2 * pad;
+  const left = (layoutWidth - width) / 2;
   const coverPadTop = vw <= 768 ? 48 : Math.min(132, Math.max(96, vw * 0.1));
   const backRowOffset = vw <= 768 ? 64 : 68;
   const top = coverPadTop + backRowOffset;

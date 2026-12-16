@@ -7,6 +7,10 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   darkMode: "class",
+  corePlugins: {
+    // The portfolio defines its shared .container in src/styles/base.css.
+    container: false,
+  },
   theme: {
     extend: {
       colors: {
