@@ -1,5 +1,7 @@
 # Implementation Plan — Portfolio UI Refresh (v2: Maria full reference)
 
+> **Group 18 adalah group aktif untuk screening HR.** Group 0–17 menyimpan riwayat checklist dan statusnya. Gunakan tabel penggantian di `requirements.md` dan desain aktif di `design.md` §13 untuk Group 18.
+
 > Simpan di: `.kiro/specs/portfolio-ui-refresh/tasks.md` (ganti v1)
 > **Satu group per iterasi.** Tiap task menunjuk requirement-nya. P0 wajib, P1 polish, P2 opsional.
 
@@ -263,6 +265,32 @@
   - _Requirements: 20.1–20.7, 23.2, 23.6, 23.8_
 
 ---
+
+## Group 18 — Portfolio untuk screening HR (P0)
+
+Checklist berikut untuk Builder. Gunakan commit spec sebagai dasar dan simpan perubahan aplikasi dalam commit kode terpisah. Preview build untuk QA berjalan di port lain yang tersedia. Biarkan preview port `3002` berjalan. Push fase akhir menunggu konfirmasi target GitHub. Label `pradeaiklan` belum terverifikasi.
+
+- [ ] **18.1 Audit bukti dan jaga katalog.** Catat sumber, izin, dan keterbacaan kandidat artefak. Buat pilihan tiga kartu yang hanya dipakai oleh Home dan pertahankan katalog terverifikasi untuk route/Prev–Next/sitemap. Set urutan berdasarkan bukti, status konsep Credit Risk, dan ringkasan kartu yang terbaca tanpa hover. Audit placeholder dan metrik Ngelola di kartu serta studi kasus. Catat materi yang masih menunggu pemilik dan fallback yang dipakai. _Req 25._
+- [ ] **18.2 Susun jalur recruiter di Home.** Render Hero, tiga Selected Work, ringkasan Experience dengan link detail, lalu Contact recruiter. Atur Hero untuk `375x812` sambil menjaga copy, Download CV, dan navigasi/visual desktop. Simpan materi asli yang dikeluarkan dari jalur Home. _Req 24._
+- [ ] **18.3 Pindahkan materi profil ke About.** Bawa About/bio/media, Skills/Tool Stack, Experience lengkap, dan Education/Credentials termasuk verifikasi yang sah. Ringkas How I work dari sumber yang ada dan tampilkan Shin Tech/Creator Vault sebagai karya tambahan. Jaga akses CV/recruiter dan link ke bagian yang dipindah. _Req 25.2, 26, 28.1._
+- [ ] **18.4 Pindahkan Services dan form.** Reuse `data/services.ts` dan `data/contact.ts`. Verifikasi preselect setiap kartu, conditional Budget, fokus/error dan draft WhatsApp pada form kanonik `/services#contact`. Gate route, menu, sitemap, form, dan CTA dengan flag yang sama serta tetapkan fallback yang ada di design §13.3. _Req 27, 28.5._
+- [ ] **18.5 Selaraskan route, anchor, dan interaksi.** Selaraskan nav/footer/CTA, metadata/sitemap, dan bookmark lama. Pertahankan case study layout, active state desktop/mobile, menu keyboard, reduced motion, serta chatbot global. Reproduksi jalur CTA dari studi kasus, lalu verifikasi pendaratan pada form setelah route selesai dirender. _Req 28, Req 22 yang masih berlaku._
+- [ ] **18.6 Perbarui dan jalankan pemeriksaan repo.** Periksa suite yang mereferensikan daftar Work Home, placeholder, atau target CTA lama (terutama `portfolioUiRefresh.test.ts` dan `copyV2.test.ts`). Sesuaikan assertion yang digantikan dan cakup regresi katalog, flag/fallback, serta opsi/payload form. Jalankan `npm run lint`, `npx tsc --noEmit`, `npm test`, dan `npm run build` sesuai toolchain yang tersedia. Jika script lint tidak bisa berjalan, catat hasilnya dan jalankan entry point alternatif hanya jika tersedia di repo/toolchain. Jalankan ulang build dengan `NEXT_PUBLIC_SERVICES=false` dan QA varian off dari artefak yang benar. Di PowerShell set `$env:NEXT_PUBLIC_SERVICES = 'false'` sebelum build varian off dan pulihkan nilai sebelumnya setelah rangkaian cek. _Req 29.1._
+- [ ] **18.7 Selesaikan QA browser dan bukti.** Jalankan matriks di bawah, simpan screenshot viewport pertama, laporkan hasil aktual dan item yang masih terbuka, lalu buat commit kode terpisah. _Req 24–29._
+
+### Matriks QA dan Definition of Done Group 18
+
+| Cakupan | Langkah dan bukti lulus |
+|---|---|
+| Screening Home | Uji desktop `1366x768`/`1440x900`, breakpoint menengah dari Req 20, dan mobile `375x812` dengan pointer coarse. Muat `/` tanpa scroll, ambil screenshot desktop dan mobile, serta cek role, headline/proposisi, CTA Work utuh dan bisa diklik pada viewport awal mobile. Coba scan 10–30 detik untuk menemukan role, konteks pengalaman, Work dan akses CV. Klik Work dan cek ketiga kartu, konteks yang terlihat, label konsep, urutan sesuai bukti, dan alur ke Experience lalu Contact. |
+| Route dan katalog | Buka `/`, `/about`, `/services` (default), dan semua lima `/work/[slug]` (slug di Req 25 dan O1). Coba tautan langsung dan navigasi UI. Verifikasi profil/media, Skills/Tool Stack, timeline penuh, link verifikasi sah, link Shin Tech/Creator Vault, metadata/sitemap, Back to Selected Work, TOC, Prev/Next, cover dan frame studi kasus pada desktop/mobile. |
+| CV dan kontak recruiter | Uji Download CV dari Hero dan link di About sampai PDF dapat diunduh/dibuka. Klik Get in Touch dan menu Contact dari Home, About, Services, serta studi kasus; cek URL, section yang terlihat, fokus keyboard, `mailto:` dan tujuan LinkedIn. Cek juga link footer, About Skills/Credentials/Experience dan bookmark lama dari §13.3. |
+| Regresi CTA lintas route | Dari CTA yang dirender pada studi kasus, tekan “Discuss a similar project” saat halaman sedang tergulir. Konfirmasi `/services#contact` dan posisi `#contact`/form yang terbaca setelah layout dan transisi stabil. Sertakan screenshot pendaratan atau hasil pengukuran posisi relatif terhadap nav. Coba akses langsung, reload, Back/Forward, dan klik dari desktop/mobile, dengan reduced motion normal dan aktif. Uji juga `/services#contact` dari CTA kartu Services dan `/#contact` dari Home serta dari studi kasus lewat nav. |
+| Form | Pastikan satu form dan dua CTA layanan memilih opsi masing-masing (Product Design (Web App / SaaS) dan Brand Identity). Uji pilihan awal, switch freelance ↔ Full-time / Contract role, kemunculan/reset Budget, input invalid dan fokus error, serta draft valid dengan data dummy termasuk payload sesuai pilihan. Intersep `window.open` atau periksa draft prefill tanpa mengirim pesan WhatsApp nyata. |
+| Services off | Jalankan preview dari build off pada port terpisah. Cek nav/footer/sitemap, akses langsung `/services` dan `/services#contact`, bookmark `/#services`, serta fallback CTA case study ke `/#contact`. Pastikan form tersembunyi, jalur recruiter terlihat, dan seluruh studi kasus/CV dapat dibuka. |
+| Aksesibilitas dan regresi visual | Coba Tab/Enter/Escape, skip link, nav aktif dan label mobile, fokus, reduced motion, kontras, dan halaman tanpa overflow horizontal. Cek chatbot hanya satu, bisa dibuka/ditutup dan riwayat dapat digulir di Home/About/Services/studi kasus tanpa menutupi kontrol penting. Periksa target Lighthouse yang berlaku dari Req 20 dan catat pengukuran atau alasan `NOT RUN`. |
+
+Catat perintah dan hasil `PASS`, `FAIL`, atau `NOT RUN` per cek, disertai konfigurasi flag, browser/viewport, path screenshot, dan masalah yang tersisa. Bukti lintas route membutuhkan URL **dan** posisi scroll/fokus aktual. Commit kode hanya berisi perubahan build yang terkait dengan group ini.
 
 ## Template prompt (tempel ke agent, ganti `<G>`)
 

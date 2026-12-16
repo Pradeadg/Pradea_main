@@ -1,5 +1,7 @@
 # Requirements Document — Portfolio UI Refresh (v2: Maria full reference)
 
+> **Fase screening HR (Group 18).** Requirement 24–29 berlaku untuk perubahan ini. Lihat tabel penggantian sebelum mengikuti requirement v2 di bawah.
+
 > Simpan di: `.kiro/specs/portfolio-ui-refresh/requirements.md` (ganti v1)
 > Referensi: mariajoaoabrantes.work (HTML + CSS yang di-upload) · Target: portfolio Adam Teja (Pradea), Next.js + Tailwind, single page.
 
@@ -311,7 +313,65 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 
 ---
 
-## Open Items
+## Fase screening HR — Group 18
+
+| Requirement v2 | Ketentuan yang digantikan | Ketentuan aktif |
+|---|---|---|
+| Keputusan single-page pada Introduction dan batas route di “Di luar scope” | Semua konten utama di Home | Req 24, 26, 27. Portofolio menambah `/about` dan `/services`. |
+| 4.1–4.2, 9.1, 9.5 | Dimensi, spasi, dan urutan elemen yang menghalangi target viewport atau memperpanjang scan | Req 24.1–24.3. Copy Hero yang disetujui dan aksesibilitas Req 9 tetap menjadi acuan. |
+| 7.11, 8.3–8.4, 16.2, 16.5 | Menu single-page termasuk Approach, label hanya dari posisi scroll, dan tujuan anchor lama di footer | Req 28.1–28.4. Perilaku visual dan keyboard desktop/mobile tetap dipakai. |
+| 11.1–11.8 | Proof bar wajib dirender sebagai marquee di Home | Req 24.4. Simpan konten proof bar dan gunakan Skills/Tool Stack sebagai rujukan publiknya. |
+| 1.6, 12.7, 12.10, 12.12, O1 | Lima kartu sejajar di Home, suffix outcome wajib, dan mockup Anvieo wajib pada kartu | Req 25. Kurasi Home menjadi tiga, dengan lima proyek terverifikasi tetap tersedia sebagai studi kasus. |
+| 14.1–14.8, 19.1 | Approach dan Current Workflow sebagai section panjang di Home dengan stack/diagram wajib | Req 26.3. Materi diringkas di About dan sumber aslinya dipertahankan. |
+| 15.1, 15.12, 17.5–17.6, 21.1–21.3 | Services dan form di Home, target `#contact` lama untuk layanan, dan penghapusan berbasis satu komponen Home | Req 24.5, 27, 28.5. Form dan preselect berpindah ke Services dengan fallback saat fitur off. |
+| 17.1–17.4, penempatan Home di 19.4 | Seluruh profil, skills, timeline lengkap, bio scroll-driven, dan kredensial berada dalam jalur utama Home | Req 24.4 dan 26. About membawa materi yang dipindah, termasuk timeline lengkap dan tautan kredensial yang sah. |
+| 18.2, 23.7 | Scroll anchor diperlakukan sebagai satu halaman dan CTA studi kasus mengarah ke `/#contact` saat Services aktif | Req 28.5. Verifikasi posisi gulir setelah navigasi lintas route, dengan `/#contact` sebagai fallback saat fitur off. |
+| 23.6 (kewajiban placeholder proyek tanpa aset) | Slot “No image” wajib dipublikasikan meski belum ada bukti visual | Req 25.3–25.4. Aset sah tetap memakai sistem frame studi kasus. Bagian tanpa aset dapat dirender sebagai teks. |
+
+### Requirement 24 — Home untuk screening 10–30 detik `P0` `[DECISION]`
+
+**User Story:** Sebagai recruiter, saya ingin mengenali role, relevansi pengalaman, pekerjaan unggulan, dan cara menghubungi Adam dalam sekali pindai.
+
+1. Home menampilkan urutan utama Hero → Selected Work (tiga kartu) → ringkasan Experience → Contact recruiter → footer. Work muncul langsung setelah Hero, tanpa section tambahan di antaranya.
+2. Pada viewport awal `375x812` (tanpa scroll, menu mobile tertutup), role **Product & UI/UX Designer**, headline/proposisi **“From user research to shipped products.”**, dan CTA primer **View Selected Work** terlihat dan dapat digunakan tanpa tertutup nav atau chatbot. `Download CV` mudah ditemukan dalam grup CTA Hero. Ambil screenshot viewport awal setelah halaman siap tanpa melakukan scroll. Pertahankan keterbacaan Hero desktop di `1366x768` dan `1440x900`.
+3. Pertahankan copy Hero dari `src/data/profile.ts` dan rendering Hero, termasuk headline dan intro. Setiap penyebutan `7+ years` dikualifikasi sebagai **creative design**, dan fokus UI/UX sejak **2024** tetap jelas. Relokasi teks atau perubahan kecil pada label CTA boleh dilakukan untuk memenuhi hierarki. `View Selected Work` mendarat di `/#work` dan `Download CV` membuka/mengunduh PDF yang valid dari `profile.resume`.
+4. Ringkasan Experience memakai data karier yang sudah disetujui dan memberi tautan jelas ke riwayat lengkap di `/about#experience`. Pindahkan About, Skills/Tools, Education/Credentials, dan penjelasan proses ke About. Hapus render marquee dari jalur Home, simpan data/copy aslinya dan pastikan kompetensi yang diwakilinya dapat ditemukan melalui Skills/Tool Stack. Pertahankan konten sumber dari setiap bagian yang diringkas.
+5. `/#contact` memberi recruiter tautan `mailto:` dan LinkedIn yang bersumber dari `profile`. Hero `Get in Touch` atau label penggantinya menuju bagian ini. Form freelance hanya tersedia di `/services#contact` ketika fitur aktif.
+
+### Requirement 25 — Kurasi dan bukti Selected Work `P0` `[DECISION]`
+
+1. Kartu Home tepat tiga: Anvieo (`/work/anvieo`), Ngelola (`/work/ngelola-document-platform`), dan Credit Risk Management (`/work/credit-risk-management`). Beri nama proyek dan konteks singkat yang terlihat tanpa hover, seperti masalah atau pengguna, peran/kontribusi yang diketahui, dan status proyek bila relevan. Judul/CTA kartu membuka studi kasus terkait dengan keyboard dan pointer.
+2. Tampilkan Credit Risk sebagai **Concept Case Study · Self-Initiated** / **In Exploration** pada kartu dan studi kasus. Pertahankan `~30s` sebagai design goal dan status validasi dengan risk analyst sebagai rencana. Pertahankan kategori Product Design dan kelima route yang terverifikasi, termasuk Shin Tech (`/work/shin-touchless-ecosystem`) dan Creator Vault (`/work/creator-asset-marketplace`), yang memiliki link sekunder jelas di `/about#additional-work`.
+3. Anvieo dapat mengisi slot pertama setelah artefak asli, diizinkan, dan terbaca pada desktop/mobile disetujui. Sebelum itu, gunakan Credit Risk dengan aset UI yang sudah ada sebagai pilihan pertama jika lolos pemeriksaan izin dan keterbacaan. Pilih proyek dengan artefak yang lolos bila aset pilihan gagal pemeriksaan. Jika semua kandidat gagal, dokumentasikan hambatan dan gunakan presentasi teks saat review, dengan kriteria slot pertama tetap terbuka.
+4. Pakai aset yang berizin dan dapat ditelusuri. Slot media tanpa artefak yang disetujui dapat memakai ringkasan tekstual yang jujur. Placeholder, simulasi UI, logo, atau ilustrasi branding saja tidak memenuhi syarat sebagai bukti desain untuk slot pertama. Ngelola tetap memakai konteks kualitatif yang didukung sumber. Tahan angka seperti `94.2%` dari kartu dan penyajian sebagai hasil tervalidasi sampai pemilik memberi sumber, metode, sampel atau cakupan, definisi metrik, baseline jika relevan, kontribusi, dan batasan. Simpan narasi/data asli untuk riwayat. Pertahankan aturan integritas Copy v2 di semua route.
+
+### Requirement 26 — About dan profil lengkap `P0` `[DECISION]`
+
+1. `/about` memiliki halaman profil yang dapat dibuka langsung, dengan About yang sekarang (intro, bio, potret/media dan caption, data profil yang disetujui), Skills/Tool Stack, dan Education/Certifications/Credentials. Pertahankan link verifikasi asli yang sah beserta akses ke daftar kredensial LinkedIn. Pertahankan tautan CV dan arahkan CTA profil `Let’s Connect` ke `/#contact`.
+2. Riwayat Experience lengkap dapat dibuka di `/about#experience`, termasuk tujuh entri dan materi yang disetujui, seperti GARDA AI dan pitch video jika tersedia pada sumber. Home dan footer memberi jalur ke konten yang dipindah.
+3. Simpan inti Approach dan Current Workflow sebagai **How I work** yang ringkas di About. Pertahankan materi sumbernya. Bagian ini dikeluarkan dari Home dan menu utama desktop/mobile. Tautan footer dan fragmen lama yang didukung mengikuti Req 28.
+
+### Requirement 27 — Services dan satu form kanonik `P0` `[DECISION]`
+
+1. Dengan `FEATURES.services` aktif, `/services` menampilkan “Also available for freelance” dan opsi layanan yang ada. Jenis proyek dan deliverable mengikuti copy yang sudah disetujui. Form yang ada dirender satu kali di `/services#contact`.
+2. Pilihan form yang ada tetap tersedia, termasuk `Full-time / Contract role` dan opsi freelance. CTA tiap layanan mendarat di form dengan opsi yang sesuai terpilih. Budget opsional muncul hanya untuk pilihan freelance, direset saat kembali ke pilihan non-freelance, dan tidak masuk payload untuk pilihan non-freelance. Pertahankan validasi, pesan error/fokus, tautan draft WhatsApp dengan data yang benar, dan akses melalui keyboard.
+3. Dengan `NEXT_PUBLIC_SERVICES=false`, sembunyikan akses menu Services dan form. Akses langsung `/services` dan CTA proyek memakai fallback recruiter `/#contact` sesuai pemetaan design. Jalur email/LinkedIn dan CV tetap berfungsi dalam kedua konfigurasi.
+
+### Requirement 28 — Navigasi, anchor, dan regresi lintas route `P0` `[DECISION]`
+
+1. Menu desktop/mobile mengarahkan Work → `/#work`, About → `/about`, Services → `/services` ketika aktif, Contact → `/#contact`. Footer dan semua link yang dirender mengikuti tujuan di design §13.3. Fragmen Home lama untuk konten yang dipindah tetap punya tujuan yang berguna.
+2. State aktif mengikuti lokasi Work/Contact pada Home dan pathname pada About, Services, dan studi kasus. Label mobile, indikator visual, dan `aria-current` selaras. Menu mobile tertutup tetap `inert`, dapat dibuka via keyboard, menutup saat link dipilih, dan Escape mengembalikan fokus ke tombol.
+3. Pertahankan fokus yang terlihat, skip link, reduced motion, tata letak dan kontrol chatbot global, termasuk gulir panel chat. Pertahankan Back to Selected Work, TOC, Prev/Next, dan perilaku transisi studi kasus ke halaman tanpa fragmen.
+4. Navigasi anchor harus menempatkan target pada area viewport yang terbaca dengan offset nav dan fokus yang sesuai untuk keyboard. Uji link lokal, lintas route, akses URL langsung/reload, serta Back/Forward.
+5. CTA **“Discuss a similar project”** menuju `/services#contact` saat aktif. Setelah navigasi dari studi kasus, bagian form benar-benar terlihat. Regresi yang harus ditangkap adalah URL berubah sementara viewport berhenti di Experience. Dengan fitur off, CTA mengarah ke kontak recruiter dengan label umum yang sesuai. Gaya kontras dan fokus tombol tetap dipertahankan.
+
+### Requirement 29 — Bukti verifikasi build `P0` `[DECISION]`
+
+1. Jalankan pemeriksaan lint, typecheck, test, dan build yang tersedia sesuai checklist Group 18. Verifikasi konfigurasi default dan Services off dengan build/preview terpisah. Catat perintah, konfigurasi, dan hasil aktual setiap pemeriksaan, serta alasan untuk setiap `NOT RUN`.
+2. Rekam QA browser desktop dan mobile termasuk `375x812`, screenshot viewport pertama, seluruh route dan anchor prioritas, akses CV, state/off fallback, keyboard, reduced motion, dan form dengan data uji sampai draft WhatsApp (tanpa mengirim pesan nyata).
+3. Commit spesifikasi terpisah dari commit kode. Push pada fase akhir menunggu konfirmasi target GitHub karena label `pradeaiklan` belum terverifikasi.
+
+## Open Items (riwayat v2)
 
 | # | Pertanyaan | Default |
 |---|-----------|---------|

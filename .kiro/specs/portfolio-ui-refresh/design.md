@@ -1,5 +1,7 @@
 # Design Document — Portfolio UI Refresh (v2: Maria full reference)
 
+> **Desain aktif untuk Group 18 ada di §13.** §1–12 merekam desain Copy v2 dan menjadi acuan untuk bagian yang tidak digantikan oleh tabel di `requirements.md`.
+
 > Simpan di: `.kiro/specs/portfolio-ui-refresh/design.md` (ganti v1)
 > Tag sumber sama dengan `requirements.md`: `[REF-CSS]` `[REF-HTML]` `[REF-INFER]` `[OWN]` `[DECISION]` `[DEFAULT]` `[OPEN]` `[VERIFY]`.
 
@@ -374,3 +376,57 @@ Skip link ke `#main-content`; `aria-current` pada link aktif; `aria-hidden` pada
 | Lenis vs `scroll-smooth` | Lepas `scroll-smooth` |
 | Konten tidak terverifikasi tampil | Flag `verified` + filter production |
 | `:has()` belum didukung | Fallback state |
+
+## 13. Desain screening HR (Group 18)
+
+### 13.1 Susunan halaman
+
+Gunakan `Nav`, `Footer`, `.scroll-layer`, `main#main-content`, token dan CSS Modules yang sudah dipakai di route aktif. `src/app/layout.tsx` tetap menjadi tempat provider motion dan satu instans `RetroAIBot`. Terapkan satu H1, judul route, dan canonical per halaman sesuai Req 22; tambahkan About dan Services aktif ke sitemap, serta pertahankan semua entri studi kasus. Services off tidak masuk sitemap.
+
+| Route | Susunan dan keputusan |
+|---|---|
+| `/` | `#hero` → `#work` → `#experience` → `#contact`. Hero tetap memakai headline dan intro dari `profile` dengan satu teks aksesibel. Atur ulang hierarki dan spasi mobile agar role, proposisi, dan CTA Work muat pada `375x812`. Kelompokkan Work dan CV sebagai aksi yang mudah ditemukan. Status, lokasi, caption, dan `Get in Touch` tetap boleh berada lebih bawah di Hero agar bagian awal ringkas. Pertahankan efek visual yang tidak menunda atau menutupi informasi untuk screening, termasuk saat reduced motion aktif. |
+| `/` setelah Hero | Gunakan WorkCard untuk tiga proyek terpilih. Experience menampilkan ringkasan dari data existing (utamakan role produk saat ini dan transisi karier, dengan peran/periode yang dapat diverifikasi) dan tautan ke riwayat lengkap. Contact memakai judul rekrutmen serta link Email dan LinkedIn dari `profile`. Aksi salin email yang ada dapat dipertahankan di dekat link email. Proof bar keluar dari render Home; simpan komponen/data dan audit cakupan istilah di Skills/Tool Stack. |
+| `/about` | `#about` (profil, media, bio, data yang disetujui, CV dan kontak) → `#skills` (Skills dan Tool Stack) → `#experience` (timeline penuh) → `#education` (Education dan Credentials) → `#how-i-work` (ringkasan Approach dan Current Workflow dari sumber yang ada) → `#additional-work` (link berjudul ke dua studi kasus sekunder). Pertahankan seluruh isi bio. Presentasi bio bisa statis supaya teks terbaca dan bagian berikutnya mudah dicapai. Letakkan Behance dan detail lokasi pada profil dan simpan jalur WhatsApp untuk Services. |
+| `/services` | Saat aktif, `#services` (judul dan kartu dari `data/services.ts`) → `#contact` (form yang sekarang memakai `data/contact.ts`, beserta jalur WhatsApp). Pisahkan presentasi rekrutmen Home dari form Services dan pakai ulang logika validasi serta pembentukan draft. CTA kartu di halaman yang sama memakai `#contact` dan preselect opsi melalui kontrak `select-service` yang sekarang atau state bersama yang setara. URL langsung `/services#contact` tetap membuka form kosong yang siap dipakai. |
+| `/work/[slug]` | Pertahankan cover dan frame `3:2` ketika media ada, TOC, struktur artikel, dan Prev/Next. Gunakan CTA proyek dan resolusi anchor pada §13.3–13.4. |
+
+### 13.2 Katalog dan ketergantungan konten
+
+Tambahkan seleksi yang khusus dipakai `Work` di Home. `getVisibleWork()` saat ini dipakai juga oleh `generateStaticParams`, lookup metadata/route, Prev/Next, dan sitemap. Pemanggil tersebut tetap mengakses katalog terverifikasi lengkap. Link sekunder About memakai slug katalog yang sama. Kartu memberi konteks singkat berdampingan dengan judul/media, tanpa outcome yang hanya muncul saat hover.
+
+| Proyek | Isi kartu dan keputusan media |
+|---|---|
+| Anvieo | HR-first SaaS, peran Co-founder & Product Designer dengan scope yang didukung Copy v2. Logo dan ilustrasi di `public/projects/anvieo/` mendukung branding. Mockup saat ini masih ditandai `TODO(verify)` dan tidak diperlakukan sebagai bukti. Minta persetujuan pemilik untuk ekspor asli dari kontribusi yang dapat diperlihatkan, misalnya dashboard atau onboarding. Sebelum tersedia, gunakan konteks yang disetujui dan presentasi teks atau branding berizin. |
+| Ngelola | Konteks dokumen digital/capstone dan kontribusi yang didukung materi. Audit `outcome`, `metrics`, cover, dan body untuk nilai `94.2%` dan klaim terkait agar tidak tampil sebagai bukti tanpa konteks. Minta artefak berizin serta sumber dan rincian metode sebelum mempromosikan angka. Gunakan copy kualitatif yang bersumber selama materi belum tersedia. |
+| Credit Risk Management | Konsep dashboard untuk review risiko, dengan status **Concept Case Study · Self-Initiated** / **In Exploration**. Aset `public/projects/credit-risk/credit-risk-overview.png` dan diagram Risk/Decision Tree tersedia untuk dicek izin dan keterbacaannya. Ini pilihan slot pertama sebelum Anvieo siap, disusul Anvieo dan Ngelola. Dengan artefak Anvieo yang disetujui dan terbaca, urutan menjadi Anvieo → Ngelola → Credit Risk. |
+
+Catat untuk setiap calon aset sumber, izin pemilik, bagian/kontribusi yang diperlihatkan, dan hasil cek keterbacaan. Pakai alt deskriptif untuk media yang membawa informasi. Audit juga cover dan thumbnail Prev/Next agar placeholder tidak tampak sebagai hasil proyek. Simpan narasi, data metrik, file sumber, dan materi proses yang belum dipublikasikan untuk pemakaian setelah verifikasi, sambil menjaga larangan klaim Copy v2. Jika aset belum pasti, laporkan kebutuhan persetujuan dan representasi publik yang dipakai.
+
+### 13.3 Tujuan link dan feature flag
+
+Gunakan tujuan bersama yang dipakai link aktif di `src/data/site.ts`, `Nav`, `Footer`, About, Services, dan CTA studi kasus. Audit konsumen konfigurasi serta komponen lama, lalu perbarui link yang benar-benar dapat dirender. Untuk link halaman yang sama, fragmen lokal boleh dipakai. Link lintas route memakai path dan fragmen eksplisit.
+
+| Link atau URL lama | Default | `NEXT_PUBLIC_SERVICES=false` |
+|---|---|---|
+| Work / View Selected Work / Back to Selected Work | `/#work` | `/#work` |
+| About (menu dan footer) | `/about` | `/about` |
+| `/#about`, Skills/`/#skills`, Credentials/`/#education` | `/about#about`, `/about#skills`, `/about#education` | Sama |
+| Experience (footer) / detail Experience | `/#experience` / `/about#experience` | Sama |
+| Bookmark `/#philosophy` atau `/#workflow` | `/about#how-i-work` | Sama |
+| Additional Work | `/about#additional-work` | Sama |
+| Contact (menu/footer), Get in Touch dan Let’s Connect | `/#contact` | `/#contact` |
+| Services (menu/footer) | `/services` | Disembunyikan |
+| `/#services` lama | `/services#services` | `/#contact` |
+| URL langsung `/services` atau `/services#contact` | Halaman Services, dengan form pada `#contact` | Alihkan ke `/#contact` |
+| Discuss a similar project (CTA yang sudah tampil di studi kasus) | `/services#contact` | `/#contact` dengan label umum seperti `Get in Touch` |
+| Learn more pada kartu Services | `/services#contact` dengan preselect dari `contactOption` | Kartu tidak dirender |
+| Logo / Back to Top | Logo → `/#hero`. Back to Top → `#main-content` di route saat ini. | Sama |
+
+Pertahankan kontrak `FEATURES.services = process.env.NEXT_PUBLIC_SERVICES !== "false"`. Pemetaan bookmark Home perlu membaca hash di browser karena fragmen tidak dikirim ke server. Jalankan hanya untuk fragmen lama yang dipindah dan ganti entry history saat mengalihkannya agar Back tidak kembali ke alias yang sama. Buat build default dan off secara terpisah karena flag dibaca dari `NEXT_PUBLIC_*`.
+
+### 13.4 State aktif, scroll, dan fokus
+
+- Pada Home, gunakan scroll-spy untuk Work dan Contact. Hero memakai label Home. Bila bagian Experience aktif, label Experience boleh tampil tanpa memaksa Contact aktif. Pada `/about` dan `/services`, gunakan pathname sebagai sumber navigasi aktif (`aria-current="page"`), termasuk saat tiba di fragmen. Studi kasus memakai Work sebagai konteks aktif. Target fragmen Home yang aktif memakai `aria-current="location"`.
+- Audit koordinasi `QuickServiceCta` (Next `Link`), `LenisProvider` dan `PageTransition`. Saat ini link lokal ditangani melalui delegasi `a[href^="#"]`, sedangkan lintas route mengandalkan perubahan pathname dan satu frame untuk mencari target. Pastikan hash tujuan diselesaikan setelah route dan target siap, memakai offset nav yang sesuai. Sinkronkan reset scroll dan pemulihan history agar keduanya tidak menimpa pendaratan hash. Hindari mengandalkan URL atau timer tetap sebagai bukti scroll selesai.
+- Pastikan scroll memindahkan viewport dan navigasi keyboard dapat meneruskan fokus dari target. Pertahankan tautan nyata untuk open-in-new-tab, reload, dan akses langsung. Reduced motion memakai pendaratan instan. Navigasi ke cover studi kasus tanpa hash tetap mendarat di atas. Cek tombol nav mobile, skip link, fokus terlihat, serta chatbot agar kontrolnya tidak menutupi CTA, form, atau menu.
