@@ -371,6 +371,14 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 2. Rekam QA browser desktop dan mobile termasuk `375x812`, screenshot viewport pertama, seluruh route dan anchor prioritas, akses CV, state/off fallback, keyboard, reduced motion, dan form dengan data uji sampai draft WhatsApp (tanpa mengirim pesan nyata).
 3. Commit spesifikasi terpisah dari commit kode. Push pada fase akhir menunggu konfirmasi target GitHub karena label `pradeaiklan` belum terverifikasi.
 
+### Requirement 30 — Visual parity pada koreksi Group 18 `P0` `[DECISION]`
+
+1. Instruksi terakhir Adam membatasi Group 18 pada halaman baru dan pemindahan bagian. Acuan UI/UX adalah `main` pada `c91f27f`. Pertahankan copy, markup visual, font, warna, spacing, grid, kartu dan media, motion, header/footer, dan chatbot.
+2. Pengecualian hanya untuk routing, anchor/fokus, state navigasi, dan komposisi yang mutlak diperlukan. Pertahankan Hero, tiga proyek terpilih dengan kartu asli, ringkasan Experience dan kontak recruiter di Home. Pindahkan profil, Skills/Tool Stack, timeline lengkap, Education/Credentials dan Approach ke About. Pindahkan Services dan form ke Services. Approach keluar dari menu utama. Gunakan section dan shell yang ada.
+3. Requirement 24.2 sebelumnya meminta role, headline dan CTA Work utuh dalam viewport awal `375x812`. Jika baseline tidak memenuhi target, instruksi visual parity berlaku. Rekam viewport asli tanpa mengubah Hero. Izin perubahan urutan dan label Hero di Req 24.3 digantikan.
+4. Tampilan dan copy kartu serta studi kasus mengikuti baseline. Kurasi, urutan, link tambahan, dan integritas klaim tetap berlaku. Hilangkan metrik Ngelola yang belum terverifikasi hanya pada field yang memuatnya. Pertahankan frame, cover, narasi dan navigasi studi kasus.
+5. Bandingkan Hero, kartu, nav dan section yang dipindah pada `1440x900` dan `375x812`. Uji build default dan Services off, termasuk pendaratan CTA lintas route. Pertahankan lint dan patch dependensi. Koreksi ini lokal tanpa push atau merge.
+
 ## Open Items (riwayat v2)
 
 | # | Pertanyaan | Default |

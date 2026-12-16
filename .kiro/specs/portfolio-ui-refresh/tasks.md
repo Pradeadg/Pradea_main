@@ -294,6 +294,13 @@ Bukti 18.6 tercatat dalam laporan audit dan QA Group 18 untuk revisi `4692321c49
 
 Catat perintah dan hasil `PASS`, `FAIL`, atau `NOT RUN` per cek, disertai konfigurasi flag, browser/viewport, path screenshot, dan masalah yang tersisa. Bukti lintas route membutuhkan URL **dan** posisi scroll/fokus aktual. Commit kode hanya berisi perubahan build yang terkait dengan group ini.
 
+### Koreksi scope Group 18 — Req 30
+
+- [x] Audit perubahan baseline hingga `23aec70c` dan commit spec visual parity sebelum implementasi.
+- [ ] Pakai komponen dan CSS baseline sambil menjaga relokasi, kurasi, state/anchor/CTA, lint dan patch dependensi. Catat alasan tiap pengecualian visual.
+- [ ] Simpan screenshot perbandingan Hero, kartu, nav dan bagian yang pindah pada `1440x900` dan `375x812`. Jalankan baseline dari staging terisolasi tanpa mengubah main. Catat konflik viewport Hero.
+- [ ] Jalankan lint, typecheck, tests, build, dan uji route/anchor/form/flag desktop/mobile. Setelah lulus, ganti preview `3002` hanya jika proses lama terverifikasi milik kita. Catat SHA, URL, HTTP 200 untuk Home/About/Services dan case study, serta lokasi bukti. Jangan push atau merge.
+
 ## Template prompt (tempel ke agent, ganti `<G>`)
 
 ```
