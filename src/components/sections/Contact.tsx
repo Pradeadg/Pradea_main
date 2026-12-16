@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { profile } from "@/data/profile";
+import { LINKS } from "@/data/site";
 import {
   budgetOptions,
   contactOptions,
@@ -118,17 +119,16 @@ export default function Contact() {
     );
 
   return (
-    <section id="contact" className="section" aria-labelledby="contact-heading">
+    <section className="section" aria-labelledby="contact-heading">
       <div className="container">
         <p className="eyebrow">Contact</p>
         <div className={styles.grid}>
           <ScrollReveal>
             <h2 id="contact-heading">
-              Open to remote <span>Product &amp; UI/UX</span> roles.
+              Discuss a freelance project
             </h2>
             <p className={styles.intro}>
-              Also available for select freelance projects. Tell me about the
-              role or product and I’ll reply by WhatsApp or email.
+              Tell me about the project and I’ll reply by WhatsApp or email.
             </p>
             <div className={styles.contactList}>
               <a
@@ -168,28 +168,15 @@ export default function Contact() {
               )}
             </div>
             <div className={styles.socialLinks}>
-              <a
-                href={profile.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                LinkedIn <Arrow />
-              </a>
-              <a
-                href={profile.behance}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Behance <Arrow />
-              </a>
+              <a href={LINKS.contact}>Recruiter contact <Arrow /></a>
             </div>
             <p className={styles.location}>
               {profile.location} · {profile.timezone}
             </p>
           </ScrollReveal>
           <ScrollReveal delay={1}>
-            <form className={styles.form} onSubmit={submit} noValidate>
-              <h3>Send a message</h3>
+            <form id="contact" className={styles.form} aria-labelledby="contact-form-heading" onSubmit={submit} noValidate>
+              <h3 id="contact-form-heading">Send a message</h3>
               <p className={styles.formIntro}>
                 Share a few details below to start a conversation on WhatsApp.
               </p>

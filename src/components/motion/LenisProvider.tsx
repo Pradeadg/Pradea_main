@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { LEGACY_HOME_HASHES } from "@/data/site";
 
 declare global {
   interface Window {
@@ -13,6 +14,22 @@ declare global {
 export default function LenisProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | undefined>(undefined);
+
+  function landOn(target: HTMLElement, immediate: boolean) {
+    const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - padding;
+    const focus = () => {
+      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    };
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(top, { immediate, onComplete: focus });
+      if (immediate) focus();
+    } else {
+      window.scrollTo({ top, behavior: "instant" });
+      focus();
+    }
+  }
 
   useEffect(() => {
     const query = matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,32 +54,19 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
       )
         return;
       const anchor = (event.target as Element).closest<HTMLAnchorElement>(
-        'a[href^="#"]',
+        "a[href]",
       );
-      if (!anchor) return;
-      const hash = anchor.getAttribute("href")!;
-      if (hash === "#") return;
+      if (!anchor || anchor.hasAttribute("download") || (anchor.target && anchor.target !== "_self")) return;
+      const { origin, pathname, search, hash } = new URL(anchor.href);
+      if (
+        origin !== location.origin || pathname !== location.pathname ||
+        search !== location.search || !hash
+      ) return;
       const target = document.getElementById(hash.slice(1));
       if (!target) return;
       event.preventDefault();
-      const mobile = matchMedia(
-        "(max-width: 768px) and (orientation: portrait), (max-width: 599px)",
-      ).matches;
-      const offset = mobile ? -24 : -104;
-      const focus = () => {
-        target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-      };
-      if (lenisRef.current)
-        lenisRef.current.scrollTo(target, { offset, onComplete: focus });
-      else {
-        window.scrollTo({
-          top: target.getBoundingClientRect().top + window.scrollY + offset,
-          behavior: "instant",
-        });
-        focus();
-      }
-      history.pushState(null, "", hash);
+      if (location.hash !== hash) history.pushState(null, "", hash);
+      landOn(target, false);
     };
 
     document.addEventListener("click", handler);
@@ -75,32 +79,38 @@ export default function LenisProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Handle cross-page hash scrolling (e.g. /#contact, /#work) or reset to top
+  // Reconcile the browser's hash landing once the destination has rendered.
   useEffect(() => {
-    const hash = window.location.hash;
-    if (hash && hash !== "#") {
-      const id = hash.slice(1);
-      const raf = requestAnimationFrame(() => {
-        const target = document.getElementById(id);
-        if (!target) return;
-        const mobile = matchMedia(
-          "(max-width: 768px) and (orientation: portrait), (max-width: 599px)",
-        ).matches;
-        const offset = mobile ? -24 : -104;
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(target, { offset, immediate: true });
-        } else {
-          window.scrollTo({
-            top: target.getBoundingClientRect().top + window.scrollY + offset,
-            behavior: "instant",
-          });
-        }
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-
-    lenisRef.current?.scrollTo(0, { immediate: true });
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    let frame = 0;
+    const observer = new MutationObserver(() => {
+      if (document.getElementById(location.hash.slice(1))) resolve();
+    });
+    const resolve = () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      const { hash } = location;
+      if (!hash) return;
+      const legacy = pathname === "/" && LEGACY_HOME_HASHES[hash];
+      if (legacy) {
+        location.replace(legacy);
+        return;
+      }
+      const target = document.getElementById(hash.slice(1));
+      if (!target) {
+        if (document.readyState === "loading") observer.observe(document.body, { childList: true, subtree: true });
+        return;
+      }
+      frame = requestAnimationFrame(() => landOn(target, true));
+    };
+    resolve();
+    window.addEventListener("hashchange", resolve);
+    window.addEventListener("pageshow", resolve);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", resolve);
+      window.removeEventListener("pageshow", resolve);
+    };
   }, [pathname]);
 
   return children;

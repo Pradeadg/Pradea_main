@@ -1,3 +1,4 @@
+import { FEATURES, LINKS } from "@/data/site";
 import type { CSSProperties } from "react";
 import type { CaseStudyMediaItem, DecisionArchitectureSpec, WorkItem } from "@/data/work";
 import ScrollReveal from "../motion/ScrollReveal";
@@ -10,40 +11,6 @@ import RevealSection from "./RevealSection";
 import TableOfContents, { type TocItem } from "./TableOfContents";
 import proseStyles from "./Prose.module.css";
 import styles from "./CaseStudyLayout.module.css";
-
-interface PlaceholderSlot {
-  id: string;
-  caption: string;
-}
-
-const ANVIEO_PLACEHOLDER_SLOTS: PlaceholderSlot[] = [
-  {
-    id: "anvieo-dynamic-ui",
-    caption: "Track A & Track B — HR-First SaaS & Managed-Service Workspace",
-  },
-  {
-    id: "anvieo-garda-chat",
-    caption: "GARDA AI — Contextual Operations Chat & 1-Click Actions",
-  },
-  {
-    id: "anvieo-onboarding",
-    caption: "Simplified MSME Registration & Type Scale Refinement",
-  },
-];
-
-function PlaceholderFrame({ caption }: { caption: string }) {
-  return (
-    <figure className={styles.placeholderFigure}>
-      <div
-        className={styles.placeholderFrame}
-        data-testid="case-study-image-placeholder"
-      >
-        <span className={styles.placeholderLabel}>No image</span>
-      </div>
-      <figcaption className={styles.placeholderCaption}>{caption}</figcaption>
-    </figure>
-  );
-}
 
 function CaseStudyMediaFrame({ media }: { media: CaseStudyMediaItem }) {
   const frameClass =
@@ -267,7 +234,7 @@ export default function CaseStudyLayout({
           ? { ...entry, label: "03. Research" }
           : entry,
       )
-    : STANDARD_TOC;
+    : STANDARD_TOC.filter(({ id }) => id !== "outcomes" || item.metrics.length > 0);
 
   return (
     <article className={styles.page} style={accentStyle}>
@@ -506,16 +473,7 @@ export default function CaseStudyLayout({
                             <CaseStudyMediaFrame key={m.src} media={m} />
                           ))}
                         </div>
-                      ) : (
-                        <div className={styles.placeholderGrid}>
-                          {ANVIEO_PLACEHOLDER_SLOTS.map((slot) => (
-                            <PlaceholderFrame
-                              key={slot.id}
-                              caption={slot.caption}
-                            />
-                          ))}
-                        </div>
-                      )}
+                      ) : null}
                     </section>
                   </ScrollReveal>
 
@@ -591,14 +549,10 @@ export default function CaseStudyLayout({
                     <section id="solution" className={styles.section}>
                       <h2>02 — Design Solution</h2>
                       <p>{item.solution}</p>
-                      <div className={styles.placeholderSingle}>
-                        <PlaceholderFrame
-                          caption={`${item.title} — Solution & Screen Preview`}
-                        />
-                      </div>
                     </section>
                   </ScrollReveal>
 
+                  {item.metrics.length > 0 && (
                   <ScrollReveal>
                     <section id="outcomes" className={styles.section}>
                       <h2>03 — Measurable Impact</h2>
@@ -619,6 +573,7 @@ export default function CaseStudyLayout({
                       </div>
                     </section>
                   </ScrollReveal>
+                  )}
 
                   <ScrollReveal>
                     <section id="capabilities" className={styles.section}>
@@ -658,8 +613,8 @@ export default function CaseStudyLayout({
 
               <RevealSection ctaHeading="Interested in building calm, human-centered products?">
                 <div className={styles.actionsRow}>
-                  <QuickServiceCta href="/#contact">
-                    Discuss a similar project
+                  <QuickServiceCta href={LINKS.projectInquiry}>
+                    {FEATURES.services ? "Discuss a similar project" : "Get in Touch"}
                   </QuickServiceCta>
                   {item.prototypeLink && (
                     <SmartBtn href={item.prototypeLink} variant="soft">

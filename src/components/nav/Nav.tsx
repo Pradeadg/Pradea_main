@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
-import { NAV, SECTIONS, SECTION_LABELS } from "@/data/site";
+import { LINKS, NAV, SECTIONS, SECTION_LABELS } from "@/data/site";
 import { Chevron } from "../ui/Icons";
 import SmartBtn from "../ui/SmartBtn";
 import styles from "./Nav.module.css";
@@ -10,10 +10,12 @@ import styles from "./Nav.module.css";
 export default function Nav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const routePrefix = isHome ? "" : "/";
+  const activePage = pathname.startsWith("/work/") ? "work" : pathname.slice(1);
   const [scrolled, setScrolled] = useState(false),
     [open, setOpen] = useState(false),
-    [active, setActive] = useState(isHome ? "hero" : "work");
+    [activeSection, setActiveSection] = useState("hero");
+  const active = isHome ? activeSection : activePage;
+  const current = (id: string) => active === id ? (isHome ? "location" : "page") : undefined;
   const ref = useRef<HTMLElement>(null),
     toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -21,6 +23,7 @@ export default function Nav() {
     const update = () => {
       frame = 0;
       setScrolled(window.scrollY > 8);
+      if (!isHome) return;
       let current = "hero";
       for (const id of SECTIONS) {
         const el = document.getElementById(id);
@@ -28,11 +31,11 @@ export default function Nav() {
           current = id;
       }
       if (
-        window.scrollY + window.innerHeight >=
+        window.scrollY > 0 && window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 8
       )
         current = "contact";
-      setActive(current);
+      setActiveSection(current);
     };
     const scroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -45,7 +48,7 @@ export default function Nav() {
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", scroll);
     };
-  }, []);
+  }, [isHome]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape" && open) {
@@ -94,7 +97,7 @@ export default function Nav() {
     >
       <div className={styles.header}>
         <a
-          href={`${routePrefix}#hero`}
+          href={LINKS.hero}
           className={styles.logo}
           aria-label="Adam Teja — Home"
           onClick={() => setOpen(false)}
@@ -113,8 +116,8 @@ export default function Nav() {
           {NAV.filter((item) => item.id !== "contact").map((item) => (
             <li key={item.id}>
               <a
-                href={`${routePrefix}#${item.id}`}
-                aria-current={active === item.id ? "location" : undefined}
+                href={item.href}
+                aria-current={current(item.id)}
               >
                 <span className={styles.slot}>
                   <span>{item.label}</span>
@@ -125,7 +128,7 @@ export default function Nav() {
           ))}
         </ul>
         <div className={styles.actions}>
-          <SmartBtn href={`${routePrefix}#contact`} className={styles.contact} current={active === "contact"}>
+          <SmartBtn href={LINKS.contact} className={styles.contact} current={active === "contact"}>
             Contact
           </SmartBtn>
         </div>
@@ -151,8 +154,8 @@ export default function Nav() {
           {NAV.map((item) => (
             <li key={item.id}>
               <a
-                href={`${routePrefix}#${item.id}`}
-                aria-current={active === item.id ? "location" : undefined}
+                href={item.href}
+                aria-current={current(item.id)}
                 onClick={() => setOpen(false)}
               >
                 {item.label}

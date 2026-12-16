@@ -35,6 +35,9 @@
   letter-spacing: -0.05em;
   margin-bottom: clamp(24px, 4vh, 40px);
 }
+.mobileHeadline {
+  display: none;
+}
 .line {
   display: block;
 }
@@ -125,22 +128,21 @@
 @media (max-width: 768px) {
   .hero {
     min-height: auto;
-    padding: 80px 0;
+    padding: clamp(35px, 8vh, 70px) 0 48px;
   }
   .container {
     padding: 0 20px;
   }
   .headline {
-    font-size: 13vw;
+    font-size: clamp(38px, 10.5vw, 64px);
     line-height: 1;
-    min-height: 7em;
-    margin-bottom: 40px;
+    margin-bottom: 24px;
   }
-  .line {
+  .desktopHeadline {
+    display: none;
+  }
+  .mobileHeadline {
     display: inline;
-  }
-  .line::after {
-    content: " ";
   }
   .tag {
     flex-wrap: wrap;
@@ -157,16 +159,17 @@
     width: 100%;
   }
   .sub {
-    font-size: clamp(18px, 6vw, 24px);
+    font-size: clamp(17px, 4.6vw, 22px);
+    line-height: 1.55;
   }
   .bottom {
-    gap: 32px;
+    gap: 18px;
   }
   .actions {
-    gap: 24px;
+    gap: 10px 18px;
   }
   .caption {
-    margin-top: 48px;
+    margin-top: 24px;
     font-size: 11px;
     gap: 20px;
   }

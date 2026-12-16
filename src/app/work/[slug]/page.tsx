@@ -20,6 +20,8 @@ export async function generateMetadata({
   return {
     title: `${item.title} — Case Study | Adam Teja`,
     description: item.tagline,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: { url: `/work/${slug}` },
   };
 }
 

@@ -1,8 +1,29 @@
 import { experience } from "@/data/experience";
 import { PROFILE_EXPERIENCE } from "@/data/profile";
+import { LINKS } from "@/data/site";
 import ScrollReveal from "../motion/ScrollReveal";
 import { Spark } from "../ui/Icons";
 import styles from "./Sections.module.css";
+
+export function ExperienceSummary() {
+  return (
+    <section id="experience" className={`section ${styles.scanSection}`} aria-labelledby="experience-heading">
+      <div className="container">
+        <p className="eyebrow">Experience</p>
+        <h2 id="experience-heading" className={styles.aboutTitle}>7+ years in creative design</h2>
+        <p className={styles.bio}>From print production to product design, with a focus on UI/UX since 2024.</p>
+        <ul className={styles.compactList}>
+          {experience.slice(0, 2).map((job) => (
+            <li key={job.company}>
+              <strong>{job.role} · {job.company}</strong> <span>{job.dates}</span>
+            </li>
+          ))}
+        </ul>
+        <a href={LINKS.career} className={styles.resumeLink}>View full experience</a>
+      </div>
+    </section>
+  );
+}
 
 export default function Experience() {
   return (

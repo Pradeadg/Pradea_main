@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LINKS } from "@/data/site";
 import type { WorkItem } from "@/data/work";
 import { TransitionLink } from "../motion/PageTransition";
 import styles from "./NextProject.module.css";
@@ -28,7 +28,7 @@ function ProjectThumb({ item }: { item: WorkItem }) {
           />
           <span>{item.category}</span>
         </div>
-        <strong className={styles.thumbHeadline}>{item.outcome}</strong>
+        <strong className={styles.thumbHeadline}>{item.clientOrContext}</strong>
       </div>
     );
   }
@@ -39,7 +39,7 @@ function ProjectThumb({ item }: { item: WorkItem }) {
         <span>{item.category}</span>
         <span>{item.period}</span>
       </div>
-      <strong className={styles.thumbHeadline}>{item.outcome}</strong>
+      <strong className={styles.thumbHeadline}>{item.clientOrContext}</strong>
     </div>
   );
 }
@@ -61,7 +61,7 @@ export default function NextProject({
               slug={prevItem.slug}
               className={styles.projectNavItem}
             >
-              <div className={styles.projectNavThumb} data-work-img>
+              <div className={styles.projectNavThumb} data-work-img={prevItem.media.kind === "image" ? "" : undefined}>
                 <ProjectThumb item={prevItem} />
               </div>
               <div className={styles.projectNavText}>
@@ -81,7 +81,7 @@ export default function NextProject({
               slug={nextItem.slug}
               className={`${styles.projectNavItem} ${styles.projectNavItemNext}`}
             >
-              <div className={styles.projectNavThumb} data-work-img>
+              <div className={styles.projectNavThumb} data-work-img={nextItem.media.kind === "image" ? "" : undefined}>
                 <ProjectThumb item={nextItem} />
               </div>
               <div className={styles.projectNavText}>
@@ -97,9 +97,9 @@ export default function NextProject({
         </div>
 
         <div className={styles.bottomRow}>
-          <Link href="/#work" className={styles.backAllLink}>
+          <a href={LINKS.work} className={styles.backAllLink}>
             <span aria-hidden="true">←</span> Back to all selected work
-          </Link>
+          </a>
         </div>
       </div>
     </section>

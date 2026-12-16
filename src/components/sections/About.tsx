@@ -1,7 +1,7 @@
 import { profile } from "@/data/profile";
+import { LINKS } from "@/data/site";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
-import AboutBioScroll from "./AboutBioScroll";
 import styles from "./Sections.module.css";
 
 export default function About() {
@@ -11,12 +11,12 @@ export default function About() {
         <p className="eyebrow">About</p>
         <div className={styles.aboutGrid}>
           <ScrollReveal>
-            <h2 id="about-heading" className={styles.aboutTitle}>
+            <h1 id="about-heading" className={styles.aboutTitle}>
               {profile.aboutTitle}
-            </h2>
+            </h1>
             <p className={styles.quote}>{profile.aboutClosingCta}</p>
             <div className={styles.aboutActions}>
-              <SmartBtn href="#contact" variant="soft">
+              <SmartBtn href={LINKS.contact} variant="soft">
                 Let’s Connect
               </SmartBtn>
               {profile.resume && (
@@ -43,11 +43,14 @@ export default function About() {
               </div>
             </div>
             <p className={styles.photoCaption}>
-              {profile.name} · {profile.location}
+              {profile.name} · {profile.location} · {profile.timezone}
             </p>
           </ScrollReveal>
         </div>
-        <AboutBioScroll paragraphs={profile.bioParagraphs} />
+        <div className={`${styles.bio} ${styles.profileBio}`}>
+          {profile.bioParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <a href={profile.behance}>Behance</a>
+        </div>
         <ScrollReveal>
           <div className={styles.stats}>
             {profile.stats.map((stat) => (

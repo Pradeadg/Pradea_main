@@ -308,8 +308,8 @@ export function runEditorialTokensAndFoundationsTests() {
     (layoutSource.includes('variable: "--font-sans"') ||
       layoutSource.includes('variable: "--font-plus-jakarta"')) &&
       tokensSource.includes("--font-plus-jakarta") &&
-      layoutSource.includes('display: "swap"'),
-    "layout.tsx + tokens.css configure --font-plus-jakarta / --font-sans CSS variable with swap display"
+      layoutSource.includes('display: "optional"'),
+    "layout.tsx + tokens.css configure the font variable with a layout-stable fallback"
   );
   assert(
     layoutSource.includes("<html") &&

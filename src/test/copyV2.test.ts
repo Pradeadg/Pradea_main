@@ -122,8 +122,9 @@ check(
 
 // 3. Hero, Nav, Marquee, About
 check(
-  NAV.map((n) => n.label).join(",") === "Work,About,Approach,Services,Contact",
-  "Nav: matches Work · About · Approach · Services · Contact",
+  NAV.map((n) => n.label).join(",") ===
+    (process.env.NEXT_PUBLIC_SERVICES === "false" ? "Work,About,Contact" : "Work,About,Services,Contact"),
+  "Nav: matches Work · About · Services (conditional) · Contact",
 );
 check(
   profile.availabilityText === "Open to remote Product & UI/UX roles",
@@ -314,11 +315,11 @@ check(
 const caseStudyLayoutSrc = read("src/components/case-study/CaseStudyLayout.tsx");
 const caseStudyHeroSrc = read("src/components/case-study/CaseStudyHero.tsx");
 check(
-  caseStudyLayoutSrc.includes("No image") &&
-    caseStudyLayoutSrc.includes("Simplified MSME Registration") &&
-    caseStudyLayoutSrc.includes("GARDA AI") &&
-    caseStudyHeroSrc.indexOf("data-cover-container") < caseStudyHeroSrc.indexOf("heroGrid"),
-  "Anvieo Case Study: places cover above heroGrid and renders clean 3:2 full-width No image placeholder slots",
+  !caseStudyLayoutSrc.includes("No image") &&
+    workTs.includes("Simplified Registration & Onboarding") &&
+    workTs.includes("GARDA AI") &&
+    caseStudyHeroSrc.includes('item.media.kind !== "mockup"'),
+  "Anvieo Case Study: retains sourced story without a simulated cover or empty artifact frames",
 );
 
 // 9. Credit Risk Management Concept Case Study (/work/credit-risk-management) replacing Fintech Nexus
