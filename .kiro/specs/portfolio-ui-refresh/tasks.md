@@ -338,6 +338,6 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 ## Group 22 — Wordmark footer satu baris (Req 33)
 
 - [x] 22.1 Periksa worktree dan commit perubahan spesifikasi sebelum kode pada baseline Group 21 `b9dc5e4`.
-- [ ] 22.2 Terapkan wordmark visual satu baris, dengan skala proporsional terhadap area isi container dan nama aksesibel lengkap.
-- [ ] 22.3 Ukur tepi tinta setelah font siap di Chrome pada 320, 375, 768, 978, 979 dan 1440px serta saat resize. Cek crop, fade, overflow, reduced motion, navigasi keyboard dan Back to Top. Simpan screenshot footer desktop dan mobile.
-- [ ] 22.4 Jalankan lint, typecheck, test, build terisolasi dan tes HTTP untuk Home, About, Services dan Anvieo. Jalankan preview default dalam terminal Orca keep-open. Ganti preview Group 21 pada 3002 hanya setelah kepemilikan terbukti, atau gunakan port kosong lain.
+- [x] 22.2 Terapkan wordmark visual satu baris, dengan skala proporsional terhadap area isi container dan nama aksesibel lengkap.
+- [x] 22.3 Ukur tepi tinta setelah font siap di Chrome pada 320, 375, 768, 978, 979 dan 1440px serta saat resize. Cek crop, fade, overflow, reduced motion, navigasi keyboard dan Back to Top. Simpan screenshot footer desktop dan mobile.
+- [x] 22.4 Jalankan lint, typecheck, test, build terisolasi dan tes HTTP untuk Home, About, Services dan Anvieo. Jalankan preview default dalam terminal Orca keep-open. Ganti preview Group 21 pada 3002 hanya setelah kepemilikan terbukti, atau gunakan port kosong lain.

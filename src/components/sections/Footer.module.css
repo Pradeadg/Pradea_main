@@ -1,13 +1,17 @@
 .footer {
   background: var(--color-surface);
 }
+.content {
+  container-type: inline-size;
+}
 .wordmarkCrop {
   --wordmark-crop: 0.44em;
 
   display: flow-root;
-  overflow: clip;
+  overflow-y: clip;
   margin-top: var(--space-12);
-  font-size: clamp(40px, 7.6vw, 112px);
+  font-size: clamp(28px, 11vw, 170px);
+  font-size: calc((100cqi - 4px) * var(--wordmark-scale, 0.15));
   mask-image: linear-gradient(
     to bottom,
     var(--color-black) calc(100% - 0.27em),
@@ -19,18 +23,17 @@
   transform: none;
 }
 .bigName {
+  position: relative;
+  left: calc(2px + var(--wordmark-bearing, 0em));
   font-weight: var(--weight-bold);
   line-height: 0.95;
   letter-spacing: -0.06em;
   color: var(--color-white);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.25em;
-  /* Remove height from the last line regardless of how many lines wrap. */
+  white-space: nowrap;
   margin-bottom: calc(-1 * var(--wordmark-crop));
 }
-.bigName .period {
-  color: var(--color-violet-9);
+.baseline {
+  display: inline-block;
 }
 .top {
   display: flex;
@@ -81,9 +84,6 @@
   line-height: 1.6;
 }
 @media (max-width: 768px) {
-  .wordmarkCrop {
-    font-size: clamp(36px, 14vw, 64px);
-  }
   .top {
     align-items: flex-start;
     flex-direction: column;
