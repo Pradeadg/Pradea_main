@@ -1,20 +1,33 @@
 .footer {
   background: var(--color-surface);
-  padding: 48px 0 120px;
+}
+.wordmarkCrop {
+  --wordmark-crop: 0.44em;
+
+  display: flow-root;
+  overflow: clip;
+  margin-top: var(--space-12);
+  font-size: clamp(40px, 7.6vw, 112px);
+  mask-image: linear-gradient(
+    to bottom,
+    var(--color-black) calc(100% - 0.27em),
+    transparent
+  );
+}
+.wordmarkCrop > :global(.reveal[data-state="hidden"]) {
+  /* Keep the reveal target inside the crop when the viewport hits the bottom. */
+  transform: none;
 }
 .bigName {
-  font-size: clamp(40px, 7.6vw, 112px);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   line-height: 0.95;
   letter-spacing: -0.06em;
-  color: var(--color-text-default-8);
-  overflow: hidden;
-  padding-bottom: 0.08em;
-}
-.bigNameWords {
+  color: var(--color-white);
   display: flex;
   flex-wrap: wrap;
   gap: 0 0.25em;
+  /* Remove height from the last line regardless of how many lines wrap. */
+  margin-bottom: calc(-1 * var(--wordmark-crop));
 }
 .bigName .period {
   color: var(--color-violet-9);
@@ -68,10 +81,7 @@
   line-height: 1.6;
 }
 @media (max-width: 768px) {
-  .footer {
-    padding-bottom: clamp(120px, 20vh, 180px);
-  }
-  .bigName {
+  .wordmarkCrop {
     font-size: clamp(36px, 14vw, 64px);
   }
   .top {
@@ -96,5 +106,11 @@
     align-items: flex-start;
     flex-direction: column;
     font-size: 12px;
+  }
+}
+@media (max-width: 768px) and (orientation: portrait), (max-width: 599px) {
+  .footer {
+    /* Reserve the fixed navigation area below the footer's clipped edge. */
+    margin-bottom: calc(var(--space-14) + var(--space-5) + env(safe-area-inset-bottom));
   }
 }

@@ -8,15 +8,17 @@ export default function ContactInvitation({ recruiting = false }: { recruiting?:
   return (
     <section id="contact-cta" className="section" aria-labelledby="contact-cta-heading">
       <div className="container">
-        <ContactLead headingId="contact-cta-heading" recruiting={recruiting}>
-          <div className={styles.invitationAction}>
-            {recruiting ? (
-              <SmartBtn href={`mailto:${profile.email}`}>Email me</SmartBtn>
-            ) : (
-              <SmartBtn href={MOVED_SECTION_LINKS.contact}>Get in touch</SmartBtn>
-            )}
-          </div>
-        </ContactLead>
+        <div className={styles.invitationCard}>
+          <ContactLead headingId="contact-cta-heading" recruiting={recruiting}>
+            <div className={styles.invitationAction}>
+              {recruiting ? (
+                <SmartBtn href={`mailto:${profile.email}`}>Email me</SmartBtn>
+              ) : (
+                <SmartBtn href={MOVED_SECTION_LINKS.contact}>Get in touch</SmartBtn>
+              )}
+            </div>
+          </ContactLead>
+        </div>
       </div>
     </section>
   );
