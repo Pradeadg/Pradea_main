@@ -235,6 +235,8 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 
 ### Requirement 16 — Footer  `P0`  `[REF-CSS]` `[OWN]`
 
+Req 32 menggantikan posisi, warna, crop/fade, dan padding bawah wordmark pada 16.1 dan 16.4. Ketentuan konten serta tautan footer tetap berlaku.
+
 #### Acceptance Criteria
 1. THE footer SHALL bg `surface`, padding `48px 0 120px`; wordmark besar SHALL `"Adam Teja Diwangsa."`, bold, lh `.9`, warna `text-default-8`, dalam wrapper `overflow hidden`, reveal per kata (`wordClip`).
 2. THE tagline SHALL `"Adam Teja Diwangsa · Product & UI/UX Designer"` + `Bogor, Indonesia`; nav berisi `Work`, `About`, `Skills`, `Experience`, `Services` (bila aktif), `Contact`; pembagi `1px solid wine-3`; baris bawah `space-between`, gap 16, wrap, padding atas `48px`.
@@ -404,3 +406,12 @@ Menerapkan **design system dan pola UI Maria secara penuh** (palet, font, token,
 3. Jadikan “Also available for freelance” heading semantik dengan hierarki dan token judul yang sudah ada. Pertahankan dua kartu beserta preselect dan Contact beserta form sesuai flag. Rapatkan jarak dari kartu ke Contact dan jarak label ke judul yang berlebihan.
 4. Pertahankan Hero, jarak internal kartu, media, tipografi dasar, sticky/scroll motion, padding horizontal, struktur dan copy lainnya. Pastikan heading dan form terbaca pada awal halaman dan saat navigasi anchor dengan navbar desktop dan bottom bar mobile.
 5. Keputusan item 42 memilih opsi 1. Tambahkan blok visual ajakan kontak Services ke akhir konten Home dan About sebelum Footer. Home memakai ajakan existing dan aksi relevan menuju /services#contact atau kanal yang sama. About memakai heading “Open to Product & UI/UX roles”, body rekrutmen, dan Email me ke alamat existing. Form hanya ada di Services saat flag aktif. Pertahankan copy dan aksi Contact Services, preselect dan kartu freelance.
+
+Presentasi ajakan Home dan About pada 31.5 mengikuti Req 32. Isi, aksi dan irama antar-section tetap mengikuti Req 31.
+
+### Requirement 32 — Card ajakan kontak dan wordmark akhir footer
+
+1. Tampilkan tepat satu card ajakan kontak di akhir Home dan satu di akhir About. Pusatkan isi dan tombol, gunakan token surface, border, radius, spacing, dan tipografi proyek, serta jaga kontras dan fokus keyboard pada semua ukuran layar.
+2. Pakai ulang komponen ajakan kontak. Pertahankan copy, aksi Home ke `/services#contact` saat Services aktif, fokus rekrutmen dan tujuan email About, serta akses CV existing. Hero, CTA studi kasus, dan Services mempertahankan visual existing, termasuk form dan kartu layanan.
+3. Letakkan “Adam Teja Diwangsa.” sebagai elemen visual terakhir footer bersama setelah konten, navigasi, copyright, dan Back to Top. Di desktop tampilkan kira-kira setengah atas tinggi huruf dengan warna putih yang memudar ke transparan hingga tepi bawah footer. Terapkan crop dan fade lokal pada wordmark. Saat nama membungkus, crop dan fade berlaku di bagian bawah baris terakhir sehingga nama tetap terbaca.
+4. Pertahankan font, aksen bila kompatibel, teks aksesibel lengkap satu kali untuk wordmark, akses semua tautan footer, z-order navbar, dan dukungan reduced motion. Akhiri padding footer di garis crop dan gunakan kedua margin horizontal Req 3.7.

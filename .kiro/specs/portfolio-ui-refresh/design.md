@@ -289,6 +289,8 @@ Sampling piksel teks (offscreen canvas) → partikel (≤ ~2000 `[DEFAULT]`); po
 - Gaya card `[VERIFY]`; `[DEFAULT]`: `surface-2`, `radius-md`, padding `40px`, judul `text-12`, body `text-default-10` (meminjam `approachCard`).
 
 ### 6.11 Footer `[REF-CSS]`
+Posisi awal wordmark, padding bawah dan perlakuan visual di bawah adalah riwayat. Gunakan desain Group 21 untuk implementasi aktif.
+
 `footer(padding 48 0 120) > container > bigNameWrapper > bigName(10.2vw) > kata(wordClip>wordInner)` ; `top(kolom gap 48)` > `brand(tagline)` + `links` ; `hr.divider` ; `bottom(copy + legalLinks)`. Mobile: `mobileBreak` aktif, nama `19.3vw`.
 
 ### 6.12 Migrasi section lama `[REF-CSS]` `[DEFAULT]`
@@ -454,3 +456,9 @@ Gunakan revisi 66900cc sebagai baseline Group 19. Req 31 menggantikan aturan spa
 Gunakan h1 dan kelas judul section untuk “Also available for freelance”. Contact menjadi judul berikutnya, atau judul halaman saat flag Services dimatikan. Hapus entri Approach dari sumber daftar link bersama. Pertahankan tujuan fragmen serta alur scroll-spy, fokus dan keyboard.
 
 CTA Home dan About memakai ulang blok ajakan kontak Services sebagai section mandiri sebelum Footer. Home mempertahankan ajakan kontak existing dan menawarkan tautan ke /services#contact atau kanal existing. About memakai heading “Open to Product & UI/UX roles”, body rekrutmen, Email me dan akses Download CV bila dibutuhkan. Form, preselect dan kartu freelance tetap di Services.
+
+### Group 21 — Card ajakan kontak dan wordmark akhir footer
+
+Ganti presentasi CTA Req 31.5 pada `ContactInvitation` saja. Bungkus isi `ContactLead` dan aksi di dalam satu card selebar area isi container. Pusatkan heading, paragraf dan tombol dengan measure teks serta padding responsif dari token. Gunakan gaya tombol serta focus ring existing.
+
+Footer merender informasi, navigasi dan baris copyright/Back to Top sebelum wordmark. Tempatkan teks aksesibel lengkap di luar lapisan visual yang dipotong. Pertahankan pembungkusan nama per kata, font dan aksen titik. Potong kira-kira setengah tinggi huruf baris terakhir dan terapkan mask gradien di bawah wordmark saja. Akhiri footer pada garis crop dan pakai shared container Req 3.7. Tautan dan navbar tetap berada di luar efek wordmark.
