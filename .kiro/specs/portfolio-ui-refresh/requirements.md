@@ -415,3 +415,9 @@ Presentasi ajakan Home dan About pada 31.5 mengikuti Req 32. Isi, aksi dan irama
 2. Pakai ulang komponen ajakan kontak. Pertahankan copy, aksi Home ke `/services#contact` saat Services aktif, fokus rekrutmen dan tujuan email About, serta akses CV existing. Hero, CTA studi kasus, dan Services mempertahankan visual existing, termasuk form dan kartu layanan.
 3. Letakkan “Adam Teja Diwangsa.” sebagai elemen visual terakhir footer bersama setelah konten, navigasi, copyright, dan Back to Top. Di desktop tampilkan kira-kira setengah atas tinggi huruf dengan warna putih yang memudar ke transparan hingga tepi bawah footer. Terapkan crop dan fade lokal pada wordmark. Saat nama membungkus, crop dan fade berlaku di bagian bawah baris terakhir sehingga nama tetap terbaca.
 4. Pertahankan font, aksen bila kompatibel, teks aksesibel lengkap satu kali untuk wordmark, akses semua tautan footer, z-order navbar, dan dukungan reduced motion. Akhiri padding footer di garis crop dan gunakan kedua margin horizontal Req 3.7.
+
+### Requirement 33 — Wordmark footer satu baris
+
+1. Req 33 menggantikan hanya teks visual, pembungkusan, dan ukuran wordmark pada Req 32. Tampilkan tepat `ADAM TEJA D` sebagai teks kapital satu baris di semua lebar layar.
+2. Skalakan teks secara proporsional dengan font dan bobot existing. Setelah font siap, tepi tinta huruf terluar berjarak maksimal 4px di setiap sisi dari tepi dalam konten `.container` Req 3.7. Pertahankan spasi kata yang wajar dan tampilkan seluruh lebar teks tanpa pemotongan horizontal.
+3. Pertahankan nama aksesibel lengkap Adam Teja Diwangsa, posisi terakhir di footer, crop vertikal kira-kira separuh bawah huruf, fade dari putih menuju latar, ruang aman mobile dan reduced motion. Ketentuan konten, tautan, dan CTA pada Req 16 dan 32 tetap berlaku.

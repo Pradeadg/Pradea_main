@@ -462,3 +462,7 @@ CTA Home dan About memakai ulang blok ajakan kontak Services sebagai section man
 Ganti presentasi CTA Req 31.5 pada `ContactInvitation` saja. Bungkus isi `ContactLead` dan aksi di dalam satu card selebar area isi container. Pusatkan heading, paragraf dan tombol dengan measure teks serta padding responsif dari token. Gunakan gaya tombol serta focus ring existing.
 
 Footer merender informasi, navigasi dan baris copyright/Back to Top sebelum wordmark. Tempatkan teks aksesibel lengkap di luar lapisan visual yang dipotong. Pertahankan pembungkusan nama per kata, font dan aksen titik. Potong kira-kira setengah tinggi huruf baris terakhir dan terapkan mask gradien di bawah wordmark saja. Akhiri footer pada garis crop dan pakai shared container Req 3.7. Tautan dan navbar tetap berada di luar efek wordmark.
+
+### Group 22 — Wordmark footer satu baris
+
+Gunakan teks visual tunggal `ADAM TEJA D` dan ukuran font relatif terhadap lebar konten bersama. Ukur batas tinta dengan metrik font setelah pemuatan dan gunakan hasilnya untuk skala proporsional dan koreksi posisi kiri. Sediakan ukuran awal responsif yang terbaca sebelum pengukuran. Crop dan mask terbatas pada wordmark, dengan crop vertikal mengikuti ukuran font. Pertahankan teks aksesibel lengkap, reveal yang mendukung reduced motion, dan ruang aman mobile Group 21.

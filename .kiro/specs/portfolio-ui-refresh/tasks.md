@@ -334,3 +334,10 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 - [x] 21.2 Terapkan card Home dan About menggunakan komponen CTA existing. Pindahkan wordmark ke akhir footer dengan crop dan fade lokal, wrap responsif dan nama aksesibel lengkap.
 - [x] 21.3 Jalankan lint, typecheck, test dan build terisolasi. Cek Chrome 1440×900 dan 375×812 pada Home, About, Services dan Anvieo. Cek margin Req 3.7 pada 978/979px, wrap dan overflow pada viewport lebih sempit, reduced motion, kontras, fokus keyboard, tujuan CTA, akses CV, tautan footer, Back to Top dan lapisan navbar. Simpan screenshot sebelum dan sesudah.
 - [x] 21.4 Setelah QA lulus, ganti preview Group 20 di port 3002 setelah terminal, proses dan Build ID cocok. Pakai port lain bila port ditempati pihak lain. Jalankan build baru dalam terminal Orca keep-open dan verifikasi Build ID serta konten aktual pada empat route.
+
+## Group 22 — Wordmark footer satu baris (Req 33)
+
+- [x] 22.1 Periksa worktree dan commit perubahan spesifikasi sebelum kode pada baseline Group 21 `b9dc5e4`.
+- [ ] 22.2 Terapkan wordmark visual satu baris, dengan skala proporsional terhadap area isi container dan nama aksesibel lengkap.
+- [ ] 22.3 Ukur tepi tinta setelah font siap di Chrome pada 320, 375, 768, 978, 979 dan 1440px serta saat resize. Cek crop, fade, overflow, reduced motion, navigasi keyboard dan Back to Top. Simpan screenshot footer desktop dan mobile.
+- [ ] 22.4 Jalankan lint, typecheck, test, build terisolasi dan tes HTTP untuk Home, About, Services dan Anvieo. Jalankan preview default dalam terminal Orca keep-open. Ganti preview Group 21 pada 3002 hanya setelah kepemilikan terbukti, atau gunakan port kosong lain.
