@@ -29,7 +29,7 @@ export default function WorkCard({
           alt={
             item.slug === "credit-risk-management"
               ? "Credit Risk Management Dashboard Risk Overview UI showing exposure KPIs, risk score, and AI confidence"
-              : item.title
+              : item.media.alt ?? item.title
           }
           loading="lazy"
         />

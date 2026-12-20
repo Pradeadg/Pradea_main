@@ -34,7 +34,7 @@ export default function CaseStudyHero({
                 alt={
                   item.slug === "credit-risk-management"
                     ? "Credit Risk Management Dashboard Risk Overview UI showing Total Exposure, High Risk Cases, Risk Score, and AI Confidence"
-                    : item.title
+                    : item.media.alt ?? item.title
                 }
               />
             ) : item.media.kind === "video" ? (

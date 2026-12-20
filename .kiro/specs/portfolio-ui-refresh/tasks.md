@@ -357,4 +357,4 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 
 ## Pembaruan FAZCH (20 Desember 2026, mengesampingkan aturan katalog sebelumnya)
 
-- [ ] Ganti slot kedua dengan FAZCH dan simpan arsip langsung. Verifikasi enam route, sitemap, tiga kartu, lima gambar, tautan produk, TOC, CTA, Back, Prev/Next dan reduced motion di Chrome 1440/375/320 serta lint, tsc, test dan build terisolasi.
+- [x] Ganti slot kedua dengan FAZCH dan simpan arsip langsung. Verifikasi enam route, sitemap, tiga kartu, lima gambar, tautan produk, TOC, CTA, Back, Prev/Next dan reduced motion di Chrome 1440/375/320 serta lint, tsc, test dan build terisolasi.

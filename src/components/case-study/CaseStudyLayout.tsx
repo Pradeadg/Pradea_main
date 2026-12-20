@@ -456,6 +456,9 @@ export default function CaseStudyLayout({
                                 <p className={styles.decisionText}>
                                   {pair.response}
                                 </p>
+                                {pair.result && (
+                                  <p className={styles.decisionText}>{pair.result}</p>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -531,6 +534,9 @@ export default function CaseStudyLayout({
                         <p className={styles.statusBody}>
                           {item.caseStudy.currentStatus.body}
                         </p>
+                        {item.caseStudy.currentStatus.details?.map((detail) => (
+                          <p className={styles.statusBody} key={detail}>{detail}</p>
+                        ))}
                       </div>
                     </section>
                   </ScrollReveal>
@@ -662,6 +668,11 @@ export default function CaseStudyLayout({
                   <QuickServiceCta href={MOVED_SECTION_LINKS.contact}>
                     Discuss a similar project
                   </QuickServiceCta>
+                  {item.productUrl && (
+                    <SmartBtn href={item.productUrl} variant="soft">
+                      Visit {item.title}
+                    </SmartBtn>
+                  )}
                   {item.prototypeLink && (
                     <SmartBtn href={item.prototypeLink} variant="soft">
                       Open Interactive Prototype

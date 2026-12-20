@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/nav/Nav";
 import Footer from "@/components/sections/Footer";
 import CaseStudyLayout from "@/components/case-study/CaseStudyLayout";
-import { getVisibleWork } from "@/data/work";
+import { getRoutableWork, getVisibleWork } from "@/data/work";
 
 export function generateStaticParams() {
-  return getVisibleWork().map((item) => ({ slug: item.slug }));
+  return getRoutableWork().map((item) => ({ slug: item.slug }));
 }
 
 export async function generateMetadata({
@@ -15,11 +15,12 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = getVisibleWork().find((w) => w.slug === slug);
+  const item = getRoutableWork().find((w) => w.slug === slug);
   if (!item) return { title: "Case Study Not Found — Adam Teja" };
   return {
     title: `${item.title} — Case Study | Adam Teja`,
     description: item.tagline,
+    robots: item.archived ? { index: false } : undefined,
   };
 }
 
@@ -30,12 +31,12 @@ export default async function WorkCaseStudyPage({
 }) {
   const { slug } = await params;
   const items = getVisibleWork();
-  const index = items.findIndex((item) => item.slug === slug);
-  if (index === -1) notFound();
+  const item = getRoutableWork().find((work) => work.slug === slug);
+  if (!item) notFound();
 
-  const item = items[index];
+  const index = items.indexOf(item);
   const prevItem = index > 0 ? items[index - 1] : null;
-  const nextItem = index < items.length - 1 ? items[index + 1] : null;
+  const nextItem = index >= 0 && index < items.length - 1 ? items[index + 1] : null;
 
   return (
     <>
@@ -44,7 +45,7 @@ export default async function WorkCaseStudyPage({
         <main id="main-content">
           <CaseStudyLayout
             item={item}
-            index={index}
+            index={item.archived ? 1 : index}
             prevItem={prevItem}
             nextItem={nextItem}
           />

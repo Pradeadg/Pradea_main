@@ -8,7 +8,7 @@ function ProjectThumb({ item }: { item: WorkItem }) {
     return (
       <img
         src={item.media.ref}
-        alt={item.title}
+        alt={item.media.alt ?? item.title}
         className={styles.thumbImg}
         loading="lazy"
       />

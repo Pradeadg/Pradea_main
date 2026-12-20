@@ -4,7 +4,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { getVisibleWork } from "../data/work.ts";
+import { getRoutableWork, getVisibleWork } from "../data/work.ts";
 
 let passed = 0;
 let failed = 0;
@@ -79,6 +79,8 @@ assert(aboutTsx.includes("<AboutBioScroll"), "Req 19.4: About renders AboutBioSc
 
 // Req 12 & 13 Option A: /work/[slug] route & WorkCursor without ProjectModal on Work
 const visibleWork = getVisibleWork();
+assert(visibleWork[1].slug === "fazch" && visibleWork[1].caseStudy?.solution.media?.length === 4, "FAZCH occupies slot two with four early studies");
+assert(getRoutableWork().some(w => w.slug === "ngelola-document-platform" && w.archived) && !visibleWork.some(w => w.archived), "Direct archives stay outside active navigation");
 assert(visibleWork.length === 5, "Req 12: getVisibleWork returns all 5 verified case studies (Anvieo + existing 4)");
 assert(
   visibleWork.some((item) => item.slug === "anvieo" && item.caseStudyHref === "/work/anvieo" && Boolean(item.caseStudy)),

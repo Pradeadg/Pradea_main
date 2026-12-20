@@ -1,6 +1,9 @@
+import { fazch } from "./fazch";
+
 export interface WorkMedia {
   kind: "mockup" | "image" | "video";
   ref: string;
+  alt?: string;
   mobileRef?: string;
 }
 
@@ -25,6 +28,7 @@ export interface CaseStudyDecisionPair {
   number: string;
   problem: string;
   response: string;
+  result?: string;
 }
 
 export interface CaseStudyExplorationCard {
@@ -144,6 +148,7 @@ export interface StructuredCaseStudy {
   currentStatus: {
     heading: string;
     statusBadge: string;
+    details?: string[];
     body: string;
   };
   nextSteps: {
@@ -183,6 +188,8 @@ export interface WorkItem {
   deliverables: string[];
   metrics: WorkMetric[];
   tags: string[];
+  productUrl?: string;
+  archived?: boolean;
   prototypeLink?: string;
   figmaMockupUrl?: string;
   media: WorkMedia;
@@ -426,7 +433,9 @@ export const WORK_ITEMS: WorkItem[] = [
       },
     },
   },
+  fazch,
   {
+    archived: true,
     id: "ngelola-document-platform",
     slug: "ngelola-document-platform",
     title: "Ngelola — Smart Document Hub",
@@ -436,7 +445,7 @@ export const WORK_ITEMS: WorkItem[] = [
     category: "Product Design",
     period: "2024 (Rakamin Capstone)",
     clientOrContext: "Rakamin Academy UI/UX Capstone",
-    featured: true,
+    featured: false,
     // TODO(verify): constructer.ai not present in repo; Ngelola (Rakamin Academy UI/UX Capstone) retained as verified: true
     verified: true,
     imageAccent: "from-amber-500/20 via-orange-600/10 to-transparent",
@@ -1060,5 +1069,9 @@ export const WORK_ITEMS: WorkItem[] = [
  * Returns only verified work items for production rendering.
  */
 export function getVisibleWork(): WorkItem[] {
+  return getRoutableWork().filter((item) => !item.archived);
+}
+
+export function getRoutableWork(): WorkItem[] {
   return WORK_ITEMS.filter((item) => item.verified);
 }
