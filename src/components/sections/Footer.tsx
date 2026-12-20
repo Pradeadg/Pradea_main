@@ -56,15 +56,15 @@ export default function Footer() {
       </div>
       <div className="container">
         <div className={styles.top}>
-          <div className={styles.actions}>
-            <SmartBtn variant="soft" href={`mailto:${profile.email}`}>Email</SmartBtn>
-            <SmartBtn variant="soft" href={profile.linkedin}>LinkedIn</SmartBtn>
-          </div>
           <p className={styles.tagline}>
             {profile.name} · {profile.role}
             <br />
             <span>{profile.locationShort}</span>
           </p>
+          <div className={styles.actions}>
+            <SmartBtn variant="soft" href={`mailto:${profile.email}`}>Email</SmartBtn>
+            <SmartBtn variant="soft" href={profile.linkedin}>LinkedIn</SmartBtn>
+          </div>
         </div>
         <div className={styles.utilities}>
           <nav aria-label="Footer navigation">
