@@ -347,3 +347,9 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 - [x] 23.1 Verifikasi baseline 02bd6cb dan tetapkan revisi Kiro sebelum kode. Group 8, 21 dan 22 tetap sebagai riwayat. Urutan lama, crop dan fade digantikan oleh wordmark utuh di awal.
 - [x] 23.2 Terapkan footer lokal sesuai Req 34 dengan batas tinta Group 22, tanpa mengubah CTA, navbar atau layout global.
 - [x] 23.3 Uji lint, tipe, test, build terisolasi, flag Services, tautan, keyboard, reduced motion dan Chrome 320/375/978/979/1440 pada Home, About, Services dan Anvieo. Simpan screenshot dan verifikasi preview lokal beserta Build ID.
+
+## Group 24 — Req 35
+
+- [x] 24.1 Catat revisi Req 30, 33 dan 34 sebelum kode.
+- [ ] 24.2 Terapkan wordmark, kolom profil dan tiga kartu Home.
+- [ ] 24.3 Jalankan lint, tipe, test, build terisolasi dan Chrome 320/375/768/978/979/1440/1901. Ukur tinta, scrollbar, margin, fokus, Back to Top, kartu dan rute tersembunyi. Simpan bukti dan cek Build ID preview.

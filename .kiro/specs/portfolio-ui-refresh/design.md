@@ -471,3 +471,7 @@ Gunakan teks visual tunggal `ADAM TEJA D` dan ukuran font relatif terhadap lebar
 
 Ganti susunan §6.11 dan Group 21–22 hanya untuk footer. Ukur seluruh tinta dengan TextMetrics setelah font siap, lalu gunakan cqi dan koreksi tepi Group 22 tanpa mask atau crop. Gunakan campuran wine-12 dan violet-9 pada surface. Pisahkan nama lengkap sr-only dari teks visual aria-hidden.
 Di bawahnya, sejajarkan tagline profil dan lokasi dengan dua SmartBtn border. Tumpuk kolom pada ≤768px. Setelah garis wine-3, letakkan nav fleksibel di kiri dan Back to Top di kanan, copyright sekunder di bawah. Gunakan grid tautan ringkas pada mobile. Pertahankan rute dan flag dari data situs.
+
+### Group 24 — Req 35
+
+Tempatkan wrapper wordmark sebelum container dalam footer. Gunakan inline-size footer, TextMetrics dan gutter 1% per sisi tanpa 100vw. Urutkan aksi sebelum profil dalam kolom. Saring hasil getVisibleWork di Home dengan indeks katalog asal untuk menjaga palet.
