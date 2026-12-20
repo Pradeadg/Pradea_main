@@ -431,5 +431,5 @@ Presentasi ajakan Home dan About pada 31.5 mengikuti Req 32. Isi, aksi dan irama
 ### Requirement 35 — Nama lengkap dan pilihan Home
 
 1. Gantikan Req 33.1–3 dan 34.2 untuk teks, batas dan warna. Buka footer dengan ADAM TEJA DIWANGSA satu baris utuh #242424 tanpa crop atau fade. Hanya wordmark melampaui margin Req 3.7, dengan jarak tinta kecil simetris terhadap area viewport tanpa scrollbar. Profil menyediakan nama aksesibel sehingga dekorasi tidak diumumkan ulang.
-2. Gantikan posisi profil Req 34.3 di semua layar. Ratakan kiri kelompok Email dan LinkedIn, lalu nama dan peran dengan Bogor di bawahnya. Pertahankan kontrol dan footer lainnya.
+2. Gantikan posisi profil Req 34.3 di semua layar. Susun vertikal rata kiri dalam urutan DOM dan tampilan yang sama: nama dan peran, Bogor, Indonesia, lalu kelompok Email dan LinkedIn. Pertahankan kontrol dan footer lainnya.
 3. Gantikan jumlah kartu Req 30.2 dan pengecualian kurasi Req 30.5 hanya di Home. Tampilkan Anvieo, Ngelola dan Credit Risk Management Dashboard sesuai urutan, warna dan isi asli. Req 30.4 tetap berlaku termasuk rute, data dan Prev/Next Creator Vault dan Shin Tech.

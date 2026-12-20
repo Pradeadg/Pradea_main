@@ -353,3 +353,4 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 - [x] 24.1 Catat revisi Req 30, 33 dan 34 sebelum kode.
 - [x] 24.2 Terapkan wordmark, kolom profil dan tiga kartu Home.
 - [x] 24.3 Jalankan lint, tipe, test, build terisolasi dan Chrome 320/375/768/978/979/1440/1901. Ukur tinta, scrollbar, margin, fokus, Back to Top, kartu dan rute tersembunyi. Simpan bukti dan cek Build ID preview.
+- [ ] 24.4 Koreksi Req 35.2. Pindahkan kelompok Email dan LinkedIn ke bawah lokasi dan verifikasi tampilan, DOM, fokus serta href di Chrome desktop dan mobile.

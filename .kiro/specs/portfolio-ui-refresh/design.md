@@ -474,4 +474,4 @@ Di bawahnya, sejajarkan tagline profil dan lokasi dengan dua SmartBtn border. Tu
 
 ### Group 24 — Req 35
 
-Tempatkan wrapper wordmark sebelum container dalam footer. Gunakan inline-size footer, TextMetrics dan gutter 1% per sisi tanpa 100vw. Urutkan aksi sebelum profil dalam kolom. Saring hasil getVisibleWork di Home dengan indeks katalog asal untuk menjaga palet.
+Tempatkan wrapper wordmark sebelum container dalam footer. Gunakan inline-size footer, TextMetrics dan gutter 1% per sisi tanpa 100vw. Dalam kolom rata kiri di semua layar, letakkan profil (nama dan peran, lalu lokasi) sebelum kelompok Email dan LinkedIn di DOM. Pertahankan gaya, href dan urutan fokus alami tanpa CSS order. Saring hasil getVisibleWork di Home dengan indeks katalog asal untuk menjaga palet.
