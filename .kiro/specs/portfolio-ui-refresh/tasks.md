@@ -341,3 +341,9 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 - [x] 22.2 Terapkan wordmark visual satu baris, dengan skala proporsional terhadap area isi container dan nama aksesibel lengkap.
 - [x] 22.3 Ukur tepi tinta setelah font siap di Chrome pada 320, 375, 768, 978, 979 dan 1440px serta saat resize. Cek crop, fade, overflow, reduced motion, navigasi keyboard dan Back to Top. Simpan screenshot footer desktop dan mobile.
 - [x] 22.4 Jalankan lint, typecheck, test, build terisolasi dan tes HTTP untuk Home, About, Services dan Anvieo. Jalankan preview default dalam terminal Orca keep-open. Ganti preview Group 21 pada 3002 hanya setelah kepemilikan terbukti, atau gunakan port kosong lain.
+
+## Group 23 — Footer identitas dan kontak (Req 34)
+
+- [x] 23.1 Verifikasi baseline 02bd6cb dan tetapkan revisi Kiro sebelum kode. Group 8, 21 dan 22 tetap sebagai riwayat. Urutan lama, crop dan fade digantikan oleh wordmark utuh di awal.
+- [ ] 23.2 Terapkan footer lokal sesuai Req 34 dengan batas tinta Group 22, tanpa mengubah CTA, navbar atau layout global.
+- [ ] 23.3 Uji lint, tipe, test, build terisolasi, flag Services, tautan, keyboard, reduced motion dan Chrome 320/375/978/979/1440 pada Home, About, Services dan Anvieo. Simpan screenshot dan verifikasi preview lokal beserta Build ID.

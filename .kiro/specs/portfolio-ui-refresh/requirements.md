@@ -421,3 +421,9 @@ Presentasi ajakan Home dan About pada 31.5 mengikuti Req 32. Isi, aksi dan irama
 1. Req 33 menggantikan hanya teks visual, pembungkusan, dan ukuran wordmark pada Req 32. Tampilkan tepat `ADAM TEJA D` sebagai teks kapital satu baris di semua lebar layar.
 2. Skalakan teks secara proporsional dengan font dan bobot existing. Setelah font siap, tepi tinta huruf terluar berjarak maksimal 4px di setiap sisi dari tepi dalam konten `.container` Req 3.7. Pertahankan spasi kata yang wajar dan tampilkan seluruh lebar teks tanpa pemotongan horizontal.
 3. Pertahankan nama aksesibel lengkap Adam Teja Diwangsa, posisi terakhir di footer, crop vertikal kira-kira separuh bawah huruf, fade dari putih menuju latar, ruang aman mobile dan reduced motion. Ketentuan konten, tautan, dan CTA pada Req 16 dan 32 tetap berlaku.
+
+### Requirement 34 — Footer identitas dan kontak
+
+1. Revisi ini menggantikan presentasi dan jarak Req 16.1–4, posisi akhir dan crop/fade Req 32.3–4 serta posisi dan efek Req 33.3. Pertahankan CTA Req 32, isi dan tujuan tautan aktif, reveal ramah reduced motion, nama aksesibel lengkap satu kali untuk wordmark dan ruang aman navbar.
+2. Awali footer dengan ADAM TEJA D utuh sesuai Req 33.1–2 dalam container Req 3.7. Gunakan warna tonal wine dengan sentuhan violet. Jangan ubah CSS global.
+3. Tampilkan tagline dan Bogor di kiri, Email dan LinkedIn dari profil di kanan. Susun vertikal pada layar sempit. Setelah pembagi, kelompokkan navigasi Req 16.2 dengan flag Services, copyright dan Back to Top. Semua aksi dapat diakses lewat keyboard dengan fokus terlihat.

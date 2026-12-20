@@ -466,3 +466,8 @@ Footer merender informasi, navigasi dan baris copyright/Back to Top sebelum word
 ### Group 22 — Wordmark footer satu baris
 
 Gunakan teks visual tunggal `ADAM TEJA D` dan ukuran font relatif terhadap lebar konten bersama. Ukur batas tinta dengan metrik font setelah pemuatan dan gunakan hasilnya untuk skala proporsional dan koreksi posisi kiri. Sediakan ukuran awal responsif yang terbaca sebelum pengukuran. Crop dan mask terbatas pada wordmark, dengan crop vertikal mengikuti ukuran font. Pertahankan teks aksesibel lengkap, reveal yang mendukung reduced motion, dan ruang aman mobile Group 21.
+
+### Group 23 — Footer identitas dan kontak (Req 34)
+
+Ganti susunan §6.11 dan Group 21–22 hanya untuk footer. Ukur seluruh tinta dengan TextMetrics setelah font siap, lalu gunakan cqi dan koreksi tepi Group 22 tanpa mask atau crop. Gunakan campuran wine-12 dan violet-9 pada surface. Pisahkan nama lengkap sr-only dari teks visual aria-hidden.
+Di bawahnya, sejajarkan tagline profil dan lokasi dengan dua SmartBtn border. Tumpuk kolom pada ≤768px. Setelah garis wine-3, letakkan nav fleksibel di kiri dan Back to Top di kanan, copyright sekunder di bawah. Gunakan grid tautan ringkas pada mobile. Pertahankan rute dan flag dari data situs.
