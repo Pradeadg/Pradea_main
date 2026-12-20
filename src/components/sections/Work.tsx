@@ -7,7 +7,9 @@ import WorkCursor from "./WorkCursor";
 import styles from "./Work.module.css";
 
 export default function Work() {
-  const work = getVisibleWork();
+  const work = getVisibleWork()
+    .map((item, index) => ({ item, index }))
+    .filter(({ item }) => ["anvieo", "ngelola-document-platform", "credit-risk-management"].includes(item.slug));
 
   return (
     <section id="work" className="section" aria-labelledby="work-heading">
@@ -28,7 +30,7 @@ export default function Work() {
         </ScrollReveal>
         {work.length ? (
           <div className={styles.list}>
-            {work.map((item, index) => (
+            {work.map(({ item, index }) => (
               <ScrollReveal slow key={item.slug}>
                 <WorkCard item={item} index={index} />
               </ScrollReveal>

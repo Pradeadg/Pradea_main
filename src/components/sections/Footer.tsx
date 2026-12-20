@@ -8,7 +8,7 @@ import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
 import styles from "./Footer.module.css";
 
-const wordmark = "ADAM TEJA D";
+const wordmark = "ADAM TEJA DIWANGSA";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -49,23 +49,22 @@ export default function Footer() {
 
   return (
     <footer className={styles.footer}>
-      <div className={`container ${styles.content}`}>
-        <p className="sr-only">{profile.name}</p>
-        <div ref={wordmarkBox} className={styles.wordmarkBox} aria-hidden="true">
-          <ScrollReveal>
-            <p ref={wordmarkText} className={styles.bigName}>{wordmark}</p>
-          </ScrollReveal>
-        </div>
+      <div ref={wordmarkBox} className={styles.wordmarkBox} aria-hidden="true">
+        <ScrollReveal>
+          <p ref={wordmarkText} className={styles.bigName}>{wordmark}</p>
+        </ScrollReveal>
+      </div>
+      <div className="container">
         <div className={styles.top}>
+          <div className={styles.actions}>
+            <SmartBtn variant="soft" href={`mailto:${profile.email}`}>Email</SmartBtn>
+            <SmartBtn variant="soft" href={profile.linkedin}>LinkedIn</SmartBtn>
+          </div>
           <p className={styles.tagline}>
             {profile.name} · {profile.role}
             <br />
             <span>{profile.locationShort}</span>
           </p>
-          <div className={styles.actions}>
-            <SmartBtn variant="soft" href={`mailto:${profile.email}`}>Email</SmartBtn>
-            <SmartBtn variant="soft" href={profile.linkedin}>LinkedIn</SmartBtn>
-          </div>
         </div>
         <div className={styles.utilities}>
           <nav aria-label="Footer navigation">
