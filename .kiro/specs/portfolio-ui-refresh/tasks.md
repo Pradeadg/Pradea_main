@@ -345,5 +345,5 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 ## Group 23 — Footer identitas dan kontak (Req 34)
 
 - [x] 23.1 Verifikasi baseline 02bd6cb dan tetapkan revisi Kiro sebelum kode. Group 8, 21 dan 22 tetap sebagai riwayat. Urutan lama, crop dan fade digantikan oleh wordmark utuh di awal.
-- [ ] 23.2 Terapkan footer lokal sesuai Req 34 dengan batas tinta Group 22, tanpa mengubah CTA, navbar atau layout global.
-- [ ] 23.3 Uji lint, tipe, test, build terisolasi, flag Services, tautan, keyboard, reduced motion dan Chrome 320/375/978/979/1440 pada Home, About, Services dan Anvieo. Simpan screenshot dan verifikasi preview lokal beserta Build ID.
+- [x] 23.2 Terapkan footer lokal sesuai Req 34 dengan batas tinta Group 22, tanpa mengubah CTA, navbar atau layout global.
+- [x] 23.3 Uji lint, tipe, test, build terisolasi, flag Services, tautan, keyboard, reduced motion dan Chrome 320/375/978/979/1440 pada Home, About, Services dan Anvieo. Simpan screenshot dan verifikasi preview lokal beserta Build ID.
