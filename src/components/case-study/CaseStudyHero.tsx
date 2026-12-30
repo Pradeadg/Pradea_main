@@ -1,6 +1,46 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { WorkItem } from "@/data/work";
 import styles from "./CaseStudyHero.module.css";
+
+const captures = {
+  product: {
+    file: "390pdp.png",
+    alt: "Black Arkan kurta with gallery thumbnails and a bottom bar showing the price, cart and buy buttons.",
+    caption: "The Arkan product page keeps the price and shopping controls below the gallery.",
+  },
+  catalog: {
+    file: "1440catalog.png",
+    alt: "FAZCH catalog with filter and sort controls above four product columns.",
+    caption: "The desktop catalog presents the collection in a product grid.",
+  },
+  variant: {
+    file: "390variant.png",
+    alt: "Brown swatch selected with a photo availability notice and M and L size options.",
+    caption: "Selecting Cokelat Tanah reveals a note that a photo of this color is unavailable.",
+  },
+};
+
+export function StoreCapture({ view }: { view: keyof typeof captures }) {
+  const shot = captures[view];
+  const desktop = view === "catalog";
+  return (
+    <figure className={styles.capture}>
+      <Image
+        src={`/projects/fazch/${shot.file}`}
+        width={desktop ? 1440 : 390}
+        height={desktop ? 900 : 844}
+        priority={view === "product"}
+        data-cover-img={view === "product" ? "" : undefined}
+        alt={shot.alt}
+      />
+      <figcaption>
+        {shot.caption}
+        <span>FAZCH · 30 Dec 2026 · {desktop ? "1440 × 900" : "390 × 844"}</span>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function CaseStudyHero({
   item,
@@ -9,6 +49,31 @@ export default function CaseStudyHero({
   item: WorkItem;
   index: number;
 }) {
+  if (item.slug === "fazch") {
+    return (
+      <header className={styles.cover}>
+        <div className={`container ${styles.hero}`}>
+          <div className={styles.backRow}>
+            <Link href="/#work" className={styles.backLink}>← Back to Selected Work</Link>
+          </div>
+          <section className={styles.quick} id="quick-overview">
+            <div>
+              <p className={styles.kicker}>Quick Overview · {item.status}</p>
+              <h1>{item.title}</h1>
+              <p className={styles.byline}>{item.role} · {item.period}</p>
+              <p>I designed, built and shipped FAZCH on my own.</p>
+              <p>Families compare sizes on mobile. The owner publishes collections.</p>
+              <p>I grouped sizes with colors and added a publishing preview.</p>
+              <p className={styles.limit}>I reviewed the storefront and variants. Checkout was not tested.</p>
+              <a className={styles.jump} href="#overview">Detailed design process ↓</a>
+            </div>
+            <StoreCapture view="product" />
+          </section>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <header className={styles.cover}>
       <div className={`container ${styles.hero}`}>

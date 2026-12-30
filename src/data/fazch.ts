@@ -6,7 +6,7 @@ const story = {
     "Shopping for matching outfits on mobile, getting a shipping quote and publishing a collection.",
   overviewTitle: "One store, two workflows.",
   overview:
-    "FAZCH sells Muslim clothing for men and children, including matching father and son outfits. The original storefront took shape in Figma and Next.js with Midtrans payments. For this update, I defined shopper and owner requirements, reviewed designs and set the release scope. Developers implemented the changes and an independent reviewer checked the results.",
+    "FAZCH sells Muslim clothing for men and children, including matching father and son outfits. I designed the storefront in Figma, built it with Next.js and shipped it myself. I defined the shopping and publishing requirements and set the scope of the update.",
   challenge:
     "How can shoppers check sizes, stock and shipping on a small screen while the owner keeps collections up to date independently?",
   researchTitle: "From marketplace comparisons to a store audit.",
@@ -63,7 +63,7 @@ const story = {
   solutionTitle: "From storefront to product detail.",
   solution: [
     "I kept the monochrome palette and type hierarchy so shoppers could distinguish product photos, variant choices and buying actions.",
-    "These early FAZCH design studies show the visual direction. The December release is documented separately below.",
+    "The early studies below show the design direction. Public storefront captures follow them.",
   ],
   alt: [
     "Early FAZCH homepage design",
@@ -102,8 +102,8 @@ export const fazch: WorkItem = {
   category: "Product Design",
   period: "2025–2026",
   clientOrContext: "Muslim fashion e-commerce",
-  role: "Product Designer & Frontend Engineer",
-  status: "Live Product",
+  role: "Product Designer & AI-Assisted Developer",
+  status: "Pre-launch",
   featured: true,
   verified: true,
   imageAccent: "from-amber-500/20 via-orange-600/10 to-transparent",
@@ -147,7 +147,7 @@ export const fazch: WorkItem = {
       attribution: "FAZCH store audit and owner requirements",
     },
     findingsVsHypotheses: {
-      heading: "What we observed and what remains open",
+      heading: "What I observed and what remains open",
       findingsLabel: "Audit findings and owner feedback",
       findings: story.validated,
       hypotheses: story.hypotheses,
@@ -182,10 +182,13 @@ export const fazch: WorkItem = {
       })),
     },
     currentStatus: {
-      heading: story.outcomeTitle,
-      statusBadge: "Live Product",
-      body: story.outcome,
-      details: [story.validation, story.staging],
+      heading: "What has been verified",
+      statusBadge: "Pre-launch",
+      body: "The public storefront review covered browsing and color selection. Checkout, payments and commercial outcomes were not verified.",
+      details: [
+        story.outcomeTitle + " · Historical label: “Live Product”. This technical record does not establish a commercial launch.",
+        story.outcome, story.validation, story.staging,
+      ],
     },
     nextSteps: {
       heading: "What to measure next",

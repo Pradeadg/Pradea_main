@@ -534,3 +534,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep anchors stationary while their content fades in. */
+.page[data-project="fazch"] :global(.reveal[data-state="hidden"]) {
+  transform: none;
+}

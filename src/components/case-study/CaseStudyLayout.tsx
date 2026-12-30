@@ -3,7 +3,7 @@ import { MOVED_SECTION_LINKS } from "@/data/site";
 import type { CaseStudyMediaItem, DecisionArchitectureSpec, WorkItem } from "@/data/work";
 import ScrollReveal from "../motion/ScrollReveal";
 import SmartBtn from "../ui/SmartBtn";
-import CaseStudyHero from "./CaseStudyHero";
+import CaseStudyHero, { StoreCapture } from "./CaseStudyHero";
 import NextProject from "./NextProject";
 import QuickServiceCta from "./QuickServiceCta";
 import ResearchQuote from "./ResearchQuote";
@@ -271,7 +271,7 @@ export default function CaseStudyLayout({
     : STANDARD_TOC;
 
   return (
-    <article className={styles.page} style={accentStyle}>
+    <article className={styles.page} style={accentStyle} data-project={item.slug}>
       <CaseStudyHero item={item} index={index} />
 
       <hr className={styles.divider} />
@@ -291,7 +291,7 @@ export default function CaseStudyLayout({
                 <>
                   <ScrollReveal>
                     <section id="overview" className={styles.section}>
-                      <h2>01 — Overview</h2>
+                      <h2>{item.slug === "fazch" && "Detailed Design Process · "}01 — Overview</h2>
                       <h3>{item.caseStudy.overview.heading}</h3>
                       <p className={styles.lead}>
                         {item.caseStudy.overview.lead}
@@ -519,6 +519,13 @@ export default function CaseStudyLayout({
                             />
                           ))}
                         </div>
+                      )}
+                      {item.slug === "fazch" && (
+                        <>
+                          <h4>Public storefront · December 2026</h4>
+                          <StoreCapture view="catalog" />
+                          <StoreCapture view="variant" />
+                        </>
                       )}
                     </section>
                   </ScrollReveal>
