@@ -1,8 +1,30 @@
 import { experience } from "@/data/experience";
 import { PROFILE_EXPERIENCE } from "@/data/profile";
 import ScrollReveal from "../motion/ScrollReveal";
-import { Spark } from "../ui/Icons";
 import styles from "./Sections.module.css";
+
+function jobs(entries: typeof experience) {
+  return entries.map((job) => (
+    <details className={styles.job} key={`${job.company}-${job.dates}`}>
+      <summary>
+        <span><strong>{job.role}</strong>{job.company}</span>
+        <span>{job.dates}<small>{job.employmentType}</small></span>
+        <span aria-hidden="true">+</span>
+      </summary>
+      <div className={styles.jobBody}>
+        <p>{job.location}</p>
+        <p>{job.description}</p>
+        <h3>Key Responsibilities &amp; Outcomes</h3>
+        <ul className={styles.outcomes}>
+          {job.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+        </ul>
+        <ul className={styles.toolTags}>
+          {job.tools.map((tool) => <li key={tool}>{tool}</li>)}
+        </ul>
+      </div>
+    </details>
+  ));
+}
 
 export default function Experience() {
   return (
@@ -25,42 +47,15 @@ export default function Experience() {
           </div>
         </ScrollReveal>
         <div className={styles.experienceList}>
-          {experience.map((job, i) => (
-            <ScrollReveal key={`${job.company}-${job.dates}`}>
-              <article className={styles.experienceCard}>
-                <div className={styles.jobMeta}>
-                  <span className={styles.roundIcon} aria-hidden="true">
-                    <Spark />
-                  </span>
-                  <p>{job.dates}</p>
-                  <span>
-                    {job.employmentType} · {job.location}
-                  </span>
-                </div>
-                <div className={styles.jobBody}>
-                  <h3>{job.role}</h3>
-                  <p className={styles.company}>{job.company}</p>
-                  <p>{job.description}</p>
-                  <ul className={styles.toolTags}>
-                    {job.tools.map((tool) => (
-                      <li key={tool}>{tool}</li>
-                    ))}
-                  </ul>
-                  <details open={i === 0}>
-                    <summary>
-                      Key Responsibilities &amp; Outcomes
-                      <span aria-hidden="true">+</span>
-                    </summary>
-                    <ul className={styles.outcomes}>
-                      {job.outcomes.map((outcome) => (
-                        <li key={outcome}>{outcome}</li>
-                      ))}
-                    </ul>
-                  </details>
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
+          {jobs(experience.slice(0, 3))}
+          <details className={styles.job}>
+            <summary>
+              <strong>Earlier Design Experience ({experience.length - 3})</strong>
+              <span>2018 – 2024</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            {jobs(experience.slice(3))}
+          </details>
         </div>
       </div>
     </section>
