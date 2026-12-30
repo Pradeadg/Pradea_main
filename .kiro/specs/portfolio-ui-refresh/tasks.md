@@ -389,3 +389,41 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 Verifikasi lokal 30 Desember 2026 (27 → 26 → 28). Empat viewport × dua mode gerak, zoom 200%, 571 tes kedua suite UI dan copy, lint 0 error dan 13 peringatan, build berhasil. Bukti Run2-QA.zip, verified/ dan report.md. Checkout, perangkat fisik dan review manusia belum diuji. Tanpa deploy.
 
 - [x] Validasi akhir label FAZCH sesuai persetujuan Adam. Typecheck, lint (13 peringatan), tes, build, empat viewport dalam dua mode gerak, tujuh gambar, zoom 200% dan sembilan rute lulus lokal. Preview Git otomatis disetujui hanya untuk portfolio-refresh. Produksi tetap main. Review ponsel Adam dan checkout masih tertunda.
+
+
+## Run 3 — Rencana implementasi
+
+Audit pada portfolio-refresh 4f30bd6. Semua usulan menunggu persetujuan eksplisit Adam. Riwayat dan batas Run 1–2 tetap berlaku.
+
+### Group 29 — Klaim dan bukti (Req 40)
+
+- [x] 29.1 Rekonsiliasi klaim, minta bukti agregat berizin dan uji pencarian angka lama di seluruh rute serta sumber sekunder.
+
+### Group 30 — Experience dan CV (Req 41)
+
+- [x] 30.1 Konfirmasi tujuh baris terhadap CV, ringkas uraian, uji expand, collapse, fokus dan pembungkusan teks.
+
+### Group 31 — Skills dan kredensial (Req 42)
+
+- [x] 31.1 Kurasi About dan ticker, cocokkan sertifikat dengan penerbit, periksa tautan dan nama aksesibel.
+
+### Group 32 — Narasi enam studi kasus (Req 43)
+
+- [x] 32.1 Revisi enam narasi beserta teaser, periksa bukti dan izin, pertahankan semua deep link serta batas klaim pembayaran.
+
+### Group 33 — Positioning dan kesiapan sosial (Req 44)
+
+- [x] 33.1 Selaraskan Hero, About dan Services. Ulangi simulasi pada empat viewport, verifikasi canonical, OG, Twitter, sitemap, noindex dan regresi tanpa mengubah aset.
+
+- [x] 33.2 Jalankan typecheck, lint, tes tanpa pelemahan, build, QA 1440×900, 768×1024, 390×844, 320×568, zoom 200%, keyboard, sentuh, reduced motion dan perbandingan screenshot. Verifikasi hash CV dan catat temuan terbuka. Hanya Git Preview diizinkan.
+
+## Keputusan akhir Adam — Run 3
+
+Grup 29–33 disetujui untuk implementasi dan Git Preview hanya di portfolio-refresh. Keputusan ini menggantikan status pending dan ketentuan copy lama yang bertentangan. Hapus metrik rekaan AI dan klaim tanpa bukti di seluruh permukaan termasuk arsip, metadata dan navigasi. Jabatan serta tanggal situs menjadi acuan. Jangan ubah PDF. Pertahankan desain, kepemilikan tunggal FAZCH, Product Designer & AI-Assisted Developer, Pre-launch dan batas checkout. Gambar sosial baru ditunda hingga persiapan rilis. Tanpa merge atau perubahan produksi.
+
+### Hasil implementasi lokal Run 3
+
+- 29–30. Adam mengonfirmasi angka dampak rekaan harus dihapus. Sembilan rute termasuk arsip, metadata, HTML dan navigasi diperiksa terhadap daftar klaim. Judul, tanggal dan perusahaan tujuh posisi sesuai 4f30bd6. Koreksi CV hanya usulan terpisah.
+- 31. Rakamin, UX, Kiro, front-end, Digdaya Practitioner dan pendidikan dasar tampil. Empat entri sekunder disimpan di data. Enam halaman Dicoding memuat nama dan kursus terkait. Rakamin dan Digdaya tetap catatan pemilik, tanpa lencana terverifikasi. Bukti penghargaan tim tidak dipakai.
+- 32–33. Enam narasi diperbarui. Simulasi 30 detik pada empat ukuran menunjukkan peran dan FAZCH di Hero, lalu status dan keputusan lewat CTA. Bukan uji recruiter. Header About tetap H2 seperti baseline. OG 731×731 dipertahankan. Untuk rilis, siapkan 1200×630 dengan nama, peran dan visual berizin di area aman serta periksa kontras dan crop.
+- Typecheck, lint (13 peringatan), tes termasuk 47 UI dan 529 copy, build, 36 kombinasi rute dan ukuran tanpa overflow horizontal, dua mode gerak, zoom 200%, Resume dan Contact sembilan rute lulus. Bukti lokal di Perbandingan.zip dan QA.zip. Validasi perangkat fisik, checkout, izin publikasi aset baru dan persetujuan produksi tidak termasuk.

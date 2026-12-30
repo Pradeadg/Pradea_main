@@ -501,3 +501,32 @@ Experience.tsx dan Sections.module.css tetap memakai data/experience.ts tanpa pe
 Gunakan cabang khusus FAZCH pada CaseStudyHero dan CaseStudyLayout. Ringkasan kiri dan bukti kanan pada desktop, ringkasan dahulu di tablet/ponsel. Satu H1. Tampilkan konteks belanja keluarga dan publikasi koleksi, serta peran Product Designer & AI-Assisted Developer. Adam menangani sendiri desain, pengembangan dan shipping FAZCH. Gunakan “I designed, built and shipped FAZCH on my own.” Pertahankan tautan #overview untuk proses 01, beri ringkasan ID berbeda. Pertahankan TableOfContents, offset Req 36 dan deep link lain.
 
 Keputusan Adam untuk 2A dan 2C adalah Pre-launch. Catatan historis terpisah mencakup “18 December 2026 release” dan label “Live Product” di data/fazch.ts. Jangan menarik kesimpulan tentang peluncuran komersial. Adam mengizinkan penggunaan screenshot publik FAZCH untuk implementasi portofolio mendatang. Pilihan dari inventaris 30 Desember 2026 di folder store adalah 390pdp.png untuk Quick Overview, lalu 1440catalog.png dan 390variant.png untuk Detailed Design Process. Tampilkan gambar utuh dengan alt dan caption inventaris. Pertahankan pemberitahuan foto varian Cokelat Tanah belum tersedia. Keranjang kosong hanya menunjukkan keadaan kosong. Checkout belum diuji. Adam akan menambahkan buktinya kemudian tanpa menghambat implementasi. Jangan menyimpulkan transaksi, pembayaran atau hasil bisnis.
+
+
+## 15. Run 3 — Usulan editorial
+
+Audit pada portfolio-refresh 4f30bd6. Semua usulan menunggu persetujuan eksplisit Adam. Riwayat dan batas Run 1–2 tetap berlaku.
+
+### 15.1 Group 29 / Req 40 — Klaim dan bukti
+
+Gunakan tabel klaim internal. Untuk rasio catat pembilang, penyebut, metode dan pembanding. Pisahkan volume, audiens, target, uji sintetis dan dampak. Angka tanpa dasar dikeluarkan dari copy setelah disetujui, termasuk kutipan silang.
+
+### 15.2 Group 30 / Req 41 — Experience dan CV
+
+Utamakan peran, keputusan dan hasil kerja. Pisahkan freelance dari produk pribadi dan kerja paralel dari lama pengalaman. Pertahankan kontribusi GARDA dan kolaborasi engineering. Jangan menghitung ganda masa kerja.
+
+### 15.3 Group 31 / Req 42 — Skills dan kredensial
+
+Gunakan slot dan komponen lama. Dahulukan desain alur, UI, prototipe dan sistem desain. Tautkan AI-assisted development ke FAZCH. Pisahkan pelatihan, penghargaan tim dan pendidikan. Hindari duplikasi level dan label Daily tanpa konfirmasi.
+
+### 15.4 Group 32 / Req 43 — Narasi enam studi kasus
+
+FAZCH tetap pertama. Dahulukan pilihan ukuran dan warna serta pratinjau publikasi. Pisahkan rilis teknis dari peluncuran komersial. Credit Risk tetap konsep dengan target belum diuji. Anvieo tetap kolaboratif. Arsip tetap noindex sesuai cakupan sebelumnya.
+
+### 15.5 Group 33 / Req 44 — Positioning dan kesiapan sosial
+
+Satu identitas utama Product & UI/UX Designer. AI sebagai cara kerja. Pertahankan CTA, animasi, ukuran kartu dan navigasi. Siapkan brief sosial dengan nama, peran, kontras, area aman dan izin gambar. Pembuatan serta pemasangan aset memerlukan persetujuan tersendiri.
+
+## Keputusan akhir Adam — Run 3
+
+Grup 29–33 disetujui untuk implementasi dan Git Preview hanya di portfolio-refresh. Keputusan ini menggantikan status pending dan ketentuan copy lama yang bertentangan. Hapus metrik rekaan AI dan klaim tanpa bukti di seluruh permukaan termasuk arsip, metadata dan navigasi. Jabatan serta tanggal situs menjadi acuan. Jangan ubah PDF. Pertahankan desain, kepemilikan tunggal FAZCH, Product Designer & AI-Assisted Developer, Pre-launch dan batas checkout. Gambar sosial baru ditunda hingga persiapan rilis. Tanpa merge atau perubahan produksi.

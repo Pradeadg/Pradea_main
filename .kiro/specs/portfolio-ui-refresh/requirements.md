@@ -478,3 +478,42 @@ Req 37–39 hanya merevisi tampilan yang disebutkan setelah disetujui. Pertahank
 2. Lapisan kedua mempertahankan 01–11, TOC, ID lama, permalink, navigasi kembali dan antarproyek. Pisahkan temuan, hipotesis, konsep awal, uji sintetis, staging dan observasi publik. Jangan menyimpulkan konversi, peluncuran atau keberhasilan transaksi dari halaman yang dapat diakses.
 3. Adam mengizinkan screenshot publik FAZCH dipakai di portofolio saat implementasi disetujui. Gunakan hanya bukti terverifikasi dengan URL, tanggal, viewport, state, alt dan caption. Keranjang kosong tidak mewakili checkout. Checkout belum diuji dan bukti menyusul dari Adam tanpa menghambat implementasi. Jangan mengklaim transaksi, pembayaran atau hasil yang belum diuji. Pertahankan riwayat verifikasi.
 4. Selaraskan status kartu, ringkasan dan badge dengan arahan Pre-launch sesuai jawaban Adam. Catat rilis 18 Desember 2026 dan label historis “Live Product” secara terpisah tanpa menyimpulkan peluncuran komersial. Jangan mengubah status proyek lain, metadata publik atau template studi kasus lain.
+
+
+## Run 3 — Audit konten dan kredibilitas
+
+Audit pada portfolio-refresh 4f30bd6. Semua usulan menunggu persetujuan eksplisit Adam. Riwayat dan batas Run 1–2 tetap berlaku.
+
+### Requirement 40 — Klaim dan bukti
+
+#### Acceptance Criteria
+
+Inventaris semua klaim di sembilan rute, termasuk About, Services, arsip, judul, tautan proyek berikutnya dan data pendukung. Setiap angka harus punya lokasi, pemilik, periode, satuan, sumber dan status. Bedakan konfirmasi Adam, CV, pernyataan repo, artefak terlihat dan bukti belum tersedia.
+
+### Requirement 41 — Experience dan CV
+
+#### Acceptance Criteria
+
+Pertahankan tujuh peran, susunan 3+4, urutan, kontrol native dan akses keyboard. Setiap entri punya ringkasan satu kalimat dan maksimal dua butir berbeda. Judul, tanggal dan status yang berbeda dari CV memerlukan keputusan Adam. Jangan mengubah CV.
+
+### Requirement 42 — Skills dan kredensial
+
+#### Acceptance Criteria
+
+Petakan setiap keahlian unggulan ke satu contoh. Tampilkan kompetensi desain sebelum teknologi. Semua sepuluh entri pendidikan dan pelatihan dipetakan ke utama, pendukung atau arsip. Verifikasi judul, penerbit, kategori dan tautan sebelum klaim sertifikasi.
+
+### Requirement 43 — Narasi enam studi kasus
+
+#### Acceptance Criteria
+
+Untuk setiap proyek bedakan masalah, peran pribadi dan tim, keputusan, artefak, hasil dan batas verifikasi. Pertahankan status, ID, TOC dan urutan proses. FAZCH tetap Pre-launch, Product Designer & AI-Assisted Developer, dirancang, dibangun dan dikirim sendiri oleh Adam. Bukti checkout ditunda.
+
+### Requirement 44 — Positioning dan kesiapan sosial
+
+#### Acceptance Criteria
+
+Pertahankan tata letak Run 1 dan 2. Dalam simulasi 30 detik catat apakah peran desain, kekuatan, FAZCH, kontribusi AI dan status terbaca. Pisahkan heuristik dari respons recruiter. Dokumentasikan kesiapan OG 1200×630 tanpa membuat aset.
+
+## Keputusan akhir Adam — Run 3
+
+Grup 29–33 disetujui untuk implementasi dan Git Preview hanya di portfolio-refresh. Keputusan ini menggantikan status pending dan ketentuan copy lama yang bertentangan. Hapus metrik rekaan AI dan klaim tanpa bukti di seluruh permukaan termasuk arsip, metadata dan navigasi. Jabatan serta tanggal situs menjadi acuan. Jangan ubah PDF. Pertahankan desain, kepemilikan tunggal FAZCH, Product Designer & AI-Assisted Developer, Pre-launch dan batas checkout. Gambar sosial baru ditunda hingga persiapan rilis. Tanpa merge atau perubahan produksi.
