@@ -9,7 +9,7 @@ import styles from "./Work.module.css";
 export default function Work() {
   const work = getVisibleWork()
     .map((item, index) => ({ item, index }))
-    .filter(({ item }) => ["anvieo", "fazch", "credit-risk-management"].includes(item.slug));
+    .filter(({ item }) => ["fazch", "credit-risk-management"].includes(item.slug));
 
   return (
     <section id="work" className="section" aria-labelledby="work-heading">

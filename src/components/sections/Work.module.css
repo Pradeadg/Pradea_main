@@ -1,7 +1,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 40px;
 }
 .card {
   --work-accent: var(--color-yellow-9);
@@ -16,53 +16,63 @@
   transition: transform 0.3s ease-in-out;
 }
 .media {
-  aspect-ratio: 16/9;
+  aspect-ratio: 2.15;
+  isolation: isolate;
   border-radius: var(--radius-md);
   background: var(--color-surface-2);
   border: 1px solid var(--color-wine-4);
   overflow: hidden;
   position: relative;
 }
+.media::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: -1;
+  background: var(--art) center / cover;
+  filter: blur(32px);
+  opacity: .55;
+}
 .media img,
 .media video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 0.5s var(--ease-out-expo);
 }
 .body {
-  padding: 24px 0 32px;
-}
-.tags {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+}
+.status {
+  color: var(--work-accent);
+  font-size: 14px;
+  font-weight: 600;
 }
 .body h3 {
-  font-size: 24px;
+  font-size: clamp(21px, 2.1vw, 32px);
   font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.5;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  margin: 5px 0;
 }
-.suffix {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  color: var(--work-accent);
+.contribution { color: var(--color-text-default-11); }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-wine-6);
+  white-space: nowrap;
+  font-size: 14px;
 }
-.suffix > span {
-  display: inline-block;
-  transform: translateY(100%);
-  transition: transform 0.3s var(--ease-in-out-strong);
-}
-.staticSuffix > span {
-  transform: none;
-}
-.card:has(.mediaLink:hover) .suffix > span,
-.card:focus-within .suffix > span {
-  transform: none;
-}
+.mediaLink:is(:hover, :focus-visible) .cta { border-color: var(--work-accent); color: var(--work-accent); }
+.mediaLink:focus-visible { outline-offset: 4px; }
 .cursor {
   position: fixed;
   top: 0;
@@ -397,7 +407,7 @@
   }
   .mediaLink:hover img,
   .mediaLink:hover video {
-    transform: scale(1.08);
+    transform: scale(1.025);
   }
   .mediaLink:hover .mockup,
   .mediaLink:hover .anvieoMockup {
@@ -416,23 +426,7 @@
   }
 }
 @media (max-width: 768px) {
-  .body {
-    padding: 24px 0;
-  }
-  .body h3 {
-    font-size: clamp(16px, 4.5vw, 24px);
-  }
-  .suffix {
-    display: inline;
-  }
-  .suffix > span {
-    display: inline;
-    transform: none;
-    transition: none;
-  }
-  .tags > span:nth-child(n + 4) {
-    display: none;
-  }
+  .media { aspect-ratio: 1.8; }
   .mockupMeta,
   .mockupMetrics {
     display: none;
@@ -479,10 +473,13 @@
     padding: 12px 32px 40px;
   }
 }
+@media (max-width: 620px) {
+  .list { gap: 28px; }
+  .body { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .contribution { font-size: 15px; }
+}
 @media (max-width: 480px) {
-  .media {
-    aspect-ratio: 372/360;
-  }
+  .media { aspect-ratio: 1.35; }
 }
 .cursor {
   will-change: transform;

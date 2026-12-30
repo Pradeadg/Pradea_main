@@ -144,11 +144,34 @@ export default function WorkCard({
   );
 
   const href = item.caseStudyHref;
+  const isFazch = item.slug === "fazch";
+  const isCredit = item.slug === "credit-risk-management";
+  const content = (
+    <>
+      {media}
+      <div className={styles.body}>
+        <div>
+          <p className={styles.status}>
+            {isFazch ? "Featured · Pre-launch" : isCredit ? "Concept" : item.status}
+          </p>
+          <h3>{item.title}</h3>
+          <p className={styles.contribution}>
+            {isFazch ? "I designed, built and shipped FAZCH on my own."
+              : isCredit ? "UI/UX · Design system" : item.outcome}
+          </p>
+        </div>
+        {href && <span className={styles.cta}>View case study <span aria-hidden="true">↗</span></span>}
+      </div>
+    </>
+  );
 
   return (
     <article
       className={styles.card}
-      style={{ "--work-accent": `var(--color-${palette}-9)` } as CSSProperties}
+      style={{
+        "--work-accent": `var(--color-${palette}-9)`,
+        "--art": item.media.kind === "image" ? `url("${item.media.ref}")` : "none",
+      } as CSSProperties}
     >
       {href ? (
         <TransitionLink
@@ -156,32 +179,19 @@ export default function WorkCard({
           href={href}
           slug={item.slug}
           aria-label={`View case study: ${item.title}`}
+          onClick={(event) => {
+            if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+              // Restore the Work context on browser Back, including visits via manual scroll.
+              history.replaceState(history.state, "", "#work");
+            }
+          }}
           onPointerMove={move}
           onPointerEnter={move}
           onPointerLeave={(event) => move(event, false)}
         >
-          {media}
+          {content}
         </TransitionLink>
-      ) : (
-        media
-      )}
-      <div className={styles.body}>
-        <div className={styles.tags}>
-          {item.tags.map((tag) => (
-            <span className="tag" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
-        <h3>
-          {item.title}{" "}
-          <span
-            className={`${styles.suffix} ${!href ? styles.staticSuffix : ""}`}
-          >
-            <span>{item.outcome}</span>
-          </span>
-        </h3>
-      </div>
+      ) : content}
     </article>
   );
 }
