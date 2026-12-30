@@ -562,3 +562,13 @@ Implementasi Req 45–49 disetujui hanya untuk Git Preview portfolio-refresh. CV
 ## Dua revisi setelah e6e3647 — disetujui Adam
 
 Hanya Req 45 dan 48 diperbarui. CV dua halaman mengikuti referensi asli sebelum Final Run, satu alur ATS, tujuh peran dan periode dari situs, tanpa metrik tak terbukti. Home FAZCH memakai artwork bersih dari Git, WebP 2400×1800 maksimal sasaran 400 KB tanpa bingkai atau penempatan khusus. Pertahankan studi kasus dan Credit Risk. Uji empat ukuran, dua ekstraktor, unduhan dan transfer. Hanya preview portfolio-refresh diizinkan.
+
+## Req 50–52 • Final UI disetujui
+
+Gunakan hero Credit Risk bersama untuk enam detail termasuk arsip, Quick Overview dan bukti ponsel FAZCH terpisah. Pertahankan Home, metadata dan navigasi. Ikon lokal dekoratif mengikuti semua nama Tools. Tombol chat memakai gelembung biru transparan, gerak singkat dan reduced motion tanpa mengubah fokus atau posisi. Uji empat viewport, keyboard, sentuh, performa dan build sebelum Git Preview saja.
+
+### Final UI • sumber dan batas
+
+- Detail memakai cover 3:2 bersama. Ekspor baru FAZCH berasal dari 1440catalog.png ditambah ruang putih 30 px atas dan bawah. Gunakan media standar untuk proyek berikutnya. Quick Overview menyusul metadata. Bukti 390pdp hadir di Solution.
+- Empat belas SVG monokrom berasal dari simple-icons 11.15.0, sumber merek per berkas dalam brands.json paket QA. FigJam dari ikon navigasi https://www.figma.com/figjam/ dan Kiro dari https://kiro.dev/icon.svg. Fallback PNG berasal dari ikon aplikasi Orca.exe lokal dan favicon resmi CapCut lv_web-2.ico. Ikon dekoratif mengikuti label, tanpa unduhan eksternal.
+- Animasi SVG chat berhenti dalam 4,6 detik, hanya untuk no-preference. Tombol, dialog, bidang input dan pemulihan fokus tetap dapat digunakan.

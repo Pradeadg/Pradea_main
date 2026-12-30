@@ -559,3 +559,7 @@ Implementasi Req 45–49 disetujui hanya untuk Git Preview portfolio-refresh. CV
 ## Dua revisi setelah e6e3647 — disetujui Adam
 
 Hanya Req 45 dan 48 diperbarui. CV dua halaman mengikuti referensi asli sebelum Final Run, satu alur ATS, tujuh peran dan periode dari situs, tanpa metrik tak terbukti. Home FAZCH memakai artwork bersih dari Git, WebP 2400×1800 maksimal sasaran 400 KB tanpa bingkai atau penempatan khusus. Pertahankan studi kasus dan Credit Risk. Uji empat ukuran, dua ekstraktor, unduhan dan transfer. Hanya preview portfolio-refresh diizinkan.
+
+## Req 50–52 • Final UI disetujui
+
+Gunakan hero Credit Risk bersama untuk enam detail termasuk arsip, Quick Overview dan bukti ponsel FAZCH terpisah. Pertahankan Home, metadata dan navigasi. Ikon lokal dekoratif mengikuti semua nama Tools. Tombol chat memakai gelembung biru transparan, gerak singkat dan reduced motion tanpa mengubah fokus atau posisi. Uji empat viewport, keyboard, sentuh, performa dan build sebelum Git Preview saja.

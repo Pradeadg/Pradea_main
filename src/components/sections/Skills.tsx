@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   brandMotionTools,
   earlierTools,
@@ -7,6 +8,28 @@ import {
 } from "@/data/skills";
 import ScrollReveal from "../motion/ScrollReveal";
 import styles from "./Sections.module.css";
+
+const marks: Record<string, string[]> = {
+  Figma: ["figma"], FigJam: ["figjam"], Notion: ["notion"],
+  "Next.js": ["nextdotjs"], "TypeScript / JavaScript": ["typescript", "javascript"],
+  "Node.js": ["nodedotjs"], Supabase: ["supabase"], "AWS Kiro": ["kiro"],
+  Orca: ["orca.png"], Photoshop: ["adobephotoshop"], "After Effects": ["adobeaftereffects"],
+  "Premiere Pro": ["adobepremierepro"], "Canva Pro": ["canva"], CapCut: ["capcut.png"],
+  Illustrator: ["adobeillustrator"], "Adobe XD": ["adobexd"], CorelDRAW: ["coreldraw"],
+};
+
+function ToolIcon({ name }: { name: string }) {
+  const files = marks[name] ?? [];
+  const size = files.length > 1 ? 15 : 21;
+  return (
+    <span className={styles.toolMark} aria-hidden="true">
+      {files.map(file => (
+        <Image key={file} unoptimized alt="" width={size} height={size}
+          src={`/tools/${file.includes(".") ? file : file + ".svg"}`} />
+      ))}
+    </span>
+  );
+}
 
 export default function Skills() {
   return (
@@ -71,13 +94,7 @@ export default function Skills() {
                 <div className={styles.tools}>
                   {cat.tools.map((tool) => (
                     <div key={tool.name} className={styles.toolCard}>
-                      <span className={styles.toolMark} aria-hidden="true">
-                        {tool.name
-                          .split(/[\s/]+/)
-                          .map((w) => w[0])
-                          .slice(0, 2)
-                          .join("")}
-                      </span>
+                      <ToolIcon name={tool.name} />
                       <div className={styles.toolInfo}>
                         <div className={styles.toolNameRow}>
                           <h5>{tool.name}</h5>
@@ -98,7 +115,7 @@ export default function Skills() {
               <span className={styles.compactLabel}>Brand &amp; Motion</span>
               <ul className={styles.compactList}>
                 {brandMotionTools.map((tool) => (
-                  <li key={tool}>{tool}</li>
+                  <li key={tool}><ToolIcon name={tool} />{tool}</li>
                 ))}
               </ul>
             </div>
@@ -107,7 +124,7 @@ export default function Skills() {
                 <span className={styles.compactLabel}>Also explored</span>
                 <ul className={styles.compactList}>
                   {exploredTools.map((tool) => (
-                    <li key={tool}>{tool}</li>
+                    <li key={tool}><ToolIcon name={tool} />{tool}</li>
                   ))}
                 </ul>
               </div>
@@ -115,7 +132,7 @@ export default function Skills() {
                 <span className={styles.compactLabel}>Earlier tools</span>
                 <ul className={styles.compactList}>
                   {earlierTools.map((tool) => (
-                    <li key={tool}>{tool}</li>
+                    <li key={tool}><ToolIcon name={tool} />{tool}</li>
                   ))}
                 </ul>
               </div>

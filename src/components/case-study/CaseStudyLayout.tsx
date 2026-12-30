@@ -524,6 +524,7 @@ export default function CaseStudyLayout({
                         <>
                           <h4>Public storefront · December 2026</h4>
                           <StoreCapture view="catalog" />
+                          <StoreCapture view="product" />
                           <StoreCapture view="variant" />
                         </>
                       )}

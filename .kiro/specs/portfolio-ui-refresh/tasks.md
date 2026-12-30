@@ -468,3 +468,12 @@ Hanya Req 45 dan 48 diperbarui. CV dua halaman mengikuti referensi asli sebelum 
 - [x] Req 48 • Home memakai katalog dari 5b75059, 2400×1800 WebP 195.264 byte. Transfer lokal 366.446 → 195.564 byte. Kotak gambar, tinggi kartu, Credit Risk dan studi kasus tetap. Versi awal f5f45ea sudah berisi perangkat, sehingga pemulihan memakai katalog asli tanpa bingkai.
 - [x] Typecheck, lint (13 peringatan), tes, build, keyboard, sentuh, reduced motion, navigasi, Contact, metadata dan perbandingan 1440×900, 768×1024, 390×844, 320×568. Bukti di final-refinements-b513c4806c194bc5baaa04df9b1f0cfe.
 - [ ] Tinjauan manusia pada perangkat nyata, validasi perekrut dan ATS eksternal. Bukti checkout tetap ditunda. Rilis produksi perlu persetujuan terpisah.
+
+## Req 50–52 • Final UI disetujui
+
+Gunakan hero Credit Risk bersama untuk enam detail termasuk arsip, Quick Overview dan bukti ponsel FAZCH terpisah. Pertahankan Home, metadata dan navigasi. Ikon lokal dekoratif mengikuti semua nama Tools. Tombol chat memakai gelembung biru transparan, gerak singkat dan reduced motion tanpa mengubah fokus atau posisi. Uji empat viewport, keyboard, sentuh, performa dan build sebelum Git Preview saja.
+
+- [x] Req 50 • Enam detail memakai geometri Credit Risk di empat ukuran. Quick Overview, fokus #overview dan bukti produk terverifikasi. Home dan berkas kartu tidak diubah.
+- [x] Req 51 • 18 ikon lokal untuk 17 label terdekode, termasuk dua ikon bahasa dan dua fallback PNG.
+- [x] Req 52 • Chat, fokus, Escape, sentuh, menu, CTA unduhan, gerak normal dan reduced motion. Typecheck, lint (13 peringatan), tes dan build lulus. Bukti final-ui-473c6bffba5849e6bf00c12d6dfe82a3.
+- [ ] Tinjauan manusia di perangkat fisik dan persetujuan produksi terpisah.

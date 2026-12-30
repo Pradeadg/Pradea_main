@@ -261,5 +261,23 @@ assert(fs.readFileSync(path.join(root, "public", "Adam_Teja_CV_2026.pdf"))
   .equals(fs.readFileSync(path.join(root, "public", "CV 2026.pdf"))),
   "CV: both public URLs serve the same PDF");
 
+assert(caseStudyHeroTsx.split("<header").length === 2 &&
+  caseStudyHeroTsx.includes("data-case-study-cover") &&
+  !caseStudyHeroTsx.includes("<StoreCapture") &&
+  read("src/components/case-study/CaseStudyLayout.tsx").includes('<StoreCapture view="product" />'),
+  "Req 50: one hero and separate product evidence");
+const toolsSource = read("src/components/sections/Skills.tsx");
+for (const name of ["figma", "figjam", "notion", "nextdotjs", "javascript", "typescript", "nodedotjs",
+  "supabase", "kiro", "orca.png", "adobephotoshop", "adobeaftereffects", "adobepremierepro",
+  "canva", "capcut.png", "adobeillustrator", "adobexd", "coreldraw"]) {
+  assert(toolsSource.includes('"' + name + '"') &&
+    fs.existsSync(path.join(root, "public/tools", name.includes(".") ? name : name + ".svg")),
+    "Req 51: local mark for " + name);
+}
+const bubbleCss = read("src/components/Assistant.module.css");
+assert(bubbleCss.includes("prefers-reduced-motion: no-preference") &&
+  !bubbleCss.includes("infinite") && retroBotTsx.includes("launcher.current?.focus"),
+  "Req 52: finite optional motion and focus return");
+
 console.log(`\n=== Portfolio UI Refresh Suite: ${passed} passed, ${failed} failed ===`);
 if (failed > 0) process.exit(1);

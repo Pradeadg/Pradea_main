@@ -30,8 +30,6 @@ export function StoreCapture({ view }: { view: keyof typeof captures }) {
         src={`/projects/fazch/${shot.file}`}
         width={desktop ? 1440 : 390}
         height={desktop ? 900 : 844}
-        priority={view === "product"}
-        data-cover-img={view === "product" ? "" : undefined}
         alt={shot.alt}
       />
       <figcaption>
@@ -49,31 +47,6 @@ export default function CaseStudyHero({
   item: WorkItem;
   index: number;
 }) {
-  if (item.slug === "fazch") {
-    return (
-      <header className={styles.cover}>
-        <div className={`container ${styles.hero}`}>
-          <div className={styles.backRow}>
-            <Link href="/#work" className={styles.backLink}>← Back to Selected Work</Link>
-          </div>
-          <section className={styles.quick} id="quick-overview">
-            <div>
-              <p className={styles.kicker}>Quick Overview · {item.status}</p>
-              <h1>{item.title}</h1>
-              <p className={styles.byline}>{item.role} · {item.period}</p>
-              <p>I designed, built and shipped FAZCH on my own.</p>
-              <p>Families compare sizes on mobile. The owner publishes collections.</p>
-              <p>I grouped sizes with colors and added a publishing preview.</p>
-              <p className={styles.limit}>I reviewed the storefront and variants. Live checkout remains unverified.</p>
-              <a className={styles.jump} href="#overview">Detailed design process ↓</a>
-            </div>
-            <StoreCapture view="product" />
-          </section>
-        </div>
-      </header>
-    );
-  }
-
   return (
     <header className={styles.cover}>
       <div className={`container ${styles.hero}`}>
@@ -95,7 +68,7 @@ export default function CaseStudyHero({
           >
             {item.media.kind === "image" ? (
               <img
-                src={item.media.ref}
+                src={item.slug === "fazch" ? "/projects/fazch/detail.webp" : item.media.ref}
                 alt={
                   item.slug === "credit-risk-management"
                     ? "Credit Risk Management Dashboard Risk Overview UI showing Total Exposure, High Risk Cases, Risk Score, and AI Confidence"
@@ -275,6 +248,18 @@ export default function CaseStudyHero({
             </dl>
           </div>
         </div>
+        {item.slug === "fazch" && (
+          <section className={styles.quick} id="quick-overview">
+            <h2 className={styles.kicker}>Quick Overview · {item.status}</h2>
+
+            <p className={styles.byline}>{item.role} · {item.period}</p>
+            <p>I designed, built and shipped FAZCH on my own.</p>
+            <p>Families compare sizes on mobile. The owner publishes collections.</p>
+            <p>I grouped sizes with colors and added a publishing preview.</p>
+            <p className={styles.limit}>I reviewed the storefront and variants. Live checkout remains unverified.</p>
+            <a className={styles.jump} href="#overview">Detailed design process ↓</a>
+          </section>
+        )}
       </div>
     </header>
   );

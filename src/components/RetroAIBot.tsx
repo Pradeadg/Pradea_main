@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./Assistant.module.css";
 import React, { useState, useEffect, useRef } from "react";
 import { Bot, MessageCircle, Send, X, RotateCcw, ArrowUpRight } from "lucide-react";
 import { getAIResponse, ChatMessage } from "./ai-bot/knowledgeBase";
@@ -31,6 +32,7 @@ export default function RetroAIBot() {
   const [inputValue, setInputValue] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
+  const launcher = useRef<HTMLButtonElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -53,6 +55,7 @@ export default function RetroAIBot() {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
         setIsOpen(false);
+        requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -150,22 +153,34 @@ export default function RetroAIBot() {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`fixed bottom-24 md:bottom-6 right-5 md:right-6 z-[var(--z-overlay)] flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-surface-card border border-border-subtle shadow-work-card hover:border-yellow-9 hover:bg-surface-hover transition-all duration-200 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold ${
+        className={`fixed bottom-24 md:bottom-6 right-5 md:right-6 z-[var(--z-overlay)] flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-transparent cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold ${
           isOpen ? "hidden" : "flex"
         }`}
+        ref={launcher}
         aria-label="Open Adam Teja AI Assistant"
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         data-testid="retro-ai-fab"
       >
-        <div className="relative flex items-center justify-center">
-          <Bot className="w-5 h-5 sm:w-6 sm:h-6 text-text-primary group-hover:text-yellow-9 transition-colors" />
-          <span
-            className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-green-7 border-2 border-surface-card"
-            aria-hidden="true"
-            data-testid="retro-ai-status-dot"
-          />
-        </div>
+        <svg className={styles.bubble} viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="chat-blue" x2=".7" y2="1">
+              <stop stopColor="#106aff" />
+              <stop offset="1" stopColor="#45b2ff" />
+            </linearGradient>
+            <radialGradient id="chat-light" cy=".45" r=".58">
+              <stop offset=".57" stopColor="white" stopOpacity="0" />
+              <stop offset="1" stopColor="#c5ecff" stopOpacity=".64" />
+            </radialGradient>
+          </defs>
+          <defs><path id="chat-shape" d="M32 3C11 3 3 9 3 29S12 54 35 54L52 61V50Q61 45 61 29C61 9 53 3 32 3Z" /></defs>
+          <use href="#chat-shape" fill="url(#chat-blue)" />
+          <use href="#chat-shape" fill="url(#chat-light)" />
+          <g className={styles.eyes} fill="white">
+            <rect x="17" y="18" width="9" height="21" rx="4.5" />
+            <rect x="38" y="18" width="9" height="21" rx="4.5" />
+          </g>
+        </svg>
       </button>
 
       <div
@@ -208,7 +223,10 @@ export default function RetroAIBot() {
             </button>
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+                requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
+              }}
               title="Close assistant"
               aria-label="Close assistant"
               className="p-1.5 text-text-muted hover:text-text-primary rounded-lg hover:bg-surface-hover transition-colors cursor-pointer"
