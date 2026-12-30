@@ -477,3 +477,10 @@ Gunakan hero Credit Risk bersama untuk enam detail termasuk arsip, Quick Overvie
 - [x] Req 51 • 18 ikon lokal untuk 17 label terdekode, termasuk dua ikon bahasa dan dua fallback PNG.
 - [x] Req 52 • Chat, fokus, Escape, sentuh, menu, CTA unduhan, gerak normal dan reduced motion. Typecheck, lint (13 peringatan), tes dan build lulus. Bukti final-ui-473c6bffba5849e6bf00c12d6dfe82a3.
 - [ ] Tinjauan manusia di perangkat fisik dan persetujuan produksi terpisah.
+
+## Req 53 • Asisten portofolio, persetujuan Adam
+
+Menggantikan warna Req 52. Pertahankan siluet, pakai token putih dan aksen situs, orb, salam dua baris, empat saran dan percakapan dengan input tetap. Panel desktop mengambang, ponsel mengikuti viewport visual dan safe area. Pertahankan mesin jawaban, tautan dan reset. Uji fokus, sentuh, keyboard, reduced motion serta tiga keadaan di empat ukuran. Hanya Git Preview.
+
+- [x] Req 53 • Tiga keadaan di empat ukuran, keyboard, sentuh emulasi, navigasi sembilan rute, fokus, reduced motion, scroll, resize, axe dialog, typecheck, lint, tes dan build. Bukti chat-ui-133c175cf13841458a04f25a73b7faed.
+- [ ] Uji keyboard virtual dan safe area pada perangkat fisik serta tinjauan visual Adam. Produksi di luar izin.

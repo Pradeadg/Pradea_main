@@ -256,7 +256,10 @@ for (const [name, s] of [["RetroAIBot", botSrc], ["AIChatModal", modalSrc]]) {
   check(s.includes("Adam Teja AI Assistant"), `AI Assistant: ${name} title is Adam Teja AI Assistant`);
   check(s.includes("Portfolio guide"), `AI Assistant: ${name} subtitle is Portfolio guide`);
   check(s.includes("Answers are based on this portfolio only."), `AI Assistant: ${name} footer matches`);
-  check(s.includes("How does he work?"), `AI Assistant: ${name} quick prompt includes "How does he work?"`);
+  const prompts = name === "RetroAIBot"
+    ? ["Explore Adam's projects", "Skills & experience", "Freelance services", "Contact Adam"]
+    : ["How does he work?"];
+  for (const prompt of prompts) check(s.includes(prompt), `${name} supports ${prompt}`);
 }
 
 const bgAns = getAIResponse("What is Adam’s background?");

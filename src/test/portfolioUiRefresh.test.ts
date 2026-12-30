@@ -279,5 +279,10 @@ assert(bubbleCss.includes("prefers-reduced-motion: no-preference") &&
   !bubbleCss.includes("infinite") && retroBotTsx.includes("launcher.current?.focus"),
   "Req 52: finite optional motion and focus return");
 
+assert(bubbleCss.includes("var(--color-white)") && !/#[0-9a-f]{3,8}\b|rgba?\(/i.test(bubbleCss + retroBotTsx)
+  && retroBotTsx.includes("window.visualViewport") && retroBotTsx.includes("dialog.showModal()")
+  && retroBotTsx.includes("Resume conversation") && retroBotTsx.includes("getAIResponse(prompt)"),
+  "Req 53: token palette, mobile dialog and resumable local assistant");
+
 console.log(`\n=== Portfolio UI Refresh Suite: ${passed} passed, ${failed} failed ===`);
 if (failed > 0) process.exit(1);

@@ -563,3 +563,9 @@ Hanya Req 45 dan 48 diperbarui. CV dua halaman mengikuti referensi asli sebelum 
 ## Req 50–52 • Final UI disetujui
 
 Gunakan hero Credit Risk bersama untuk enam detail termasuk arsip, Quick Overview dan bukti ponsel FAZCH terpisah. Pertahankan Home, metadata dan navigasi. Ikon lokal dekoratif mengikuti semua nama Tools. Tombol chat memakai gelembung biru transparan, gerak singkat dan reduced motion tanpa mengubah fokus atau posisi. Uji empat viewport, keyboard, sentuh, performa dan build sebelum Git Preview saja.
+
+## Req 53 • Asisten portofolio, persetujuan Adam
+
+Menggantikan warna Req 52. Pertahankan siluet, pakai token putih dan aksen situs, orb, salam dua baris, empat saran dan percakapan dengan input tetap. Panel desktop mengambang, ponsel mengikuti viewport visual dan safe area. Pertahankan mesin jawaban, tautan dan reset. Uji fokus, sentuh, keyboard, reduced motion serta tiga keadaan di empat ukuran. Hanya Git Preview.
+
+Terima jika empat prompt (proyek, keahlian dan pengalaman, jasa, kontak) memberi hasil dari pengetahuan lama, kembali dapat melanjutkan percakapan, reset menghapusnya, Escape memulihkan fokus dan input tetap dapat dijangkau saat viewport menyusut.

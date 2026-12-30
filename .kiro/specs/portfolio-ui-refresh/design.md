@@ -572,3 +572,9 @@ Gunakan hero Credit Risk bersama untuk enam detail termasuk arsip, Quick Overvie
 - Detail memakai cover 3:2 bersama. Ekspor baru FAZCH berasal dari 1440catalog.png ditambah ruang putih 30 px atas dan bawah. Gunakan media standar untuk proyek berikutnya. Quick Overview menyusul metadata. Bukti 390pdp hadir di Solution.
 - Empat belas SVG monokrom berasal dari simple-icons 11.15.0, sumber merek per berkas dalam brands.json paket QA. FigJam dari ikon navigasi https://www.figma.com/figjam/ dan Kiro dari https://kiro.dev/icon.svg. Fallback PNG berasal dari ikon aplikasi Orca.exe lokal dan favicon resmi CapCut lv_web-2.ico. Ikon dekoratif mengikuti label, tanpa unduhan eksternal.
 - Animasi SVG chat berhenti dalam 4,6 detik, hanya untuk no-preference. Tombol, dialog, bidang input dan pemulihan fokus tetap dapat digunakan.
+
+## Req 53 • Asisten portofolio, persetujuan Adam
+
+Menggantikan warna Req 52. Pertahankan siluet, pakai token putih dan aksen situs, orb, salam dua baris, empat saran dan percakapan dengan input tetap. Panel desktop mengambang, ponsel mengikuti viewport visual dan safe area. Pertahankan mesin jawaban, tautan dan reset. Uji fokus, sentuh, keyboard, reduced motion serta tiga keadaan di empat ukuran. Hanya Git Preview.
+
+Panel mengambang 414×670 maksimum pada desktop. Dialog modal melalui lebar 768 px agar navigasi bawah tidak menutup form. Orb dan gelembung memakai token white, violet dan wine. Animasi hanya pada no-preference. Riwayat terpisah dari sambutan, tautan hasil menuju /#work atau /about#skills. Jawaban tetap dari getAIResponse.
