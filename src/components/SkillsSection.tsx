@@ -104,7 +104,7 @@ export function ToolCard({ tool }: ToolCardProps) {
           <span
             data-testid="proficiency-tag"
             className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
-              tool.proficiency === "Expert"
+              tool.proficiency === "Design"
                 ? "bg-[#ffdd1a]/10 text-[#ffdd1a] border-[#ffdd1a]/25 font-medium"
                 : "bg-[#141414] text-[#8a8a8a] border-[#2d2d2d]"
             }`}
@@ -148,7 +148,7 @@ export default function SkillsSection() {
               Scalable Impact
             </h2>
             <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed">
-              Over {PROFILE_EXPERIENCE.yearsNumeric} years of honed discipline in end-to-end product thinking, heuristic research, design systems, and visual creative direction.
+              {PROFILE_EXPERIENCE.yearsLabel}, with a focus on product design since 2024.
             </p>
           </div>
 
@@ -206,20 +206,6 @@ export default function SkillsSection() {
                             </span>
                           )}
                         </div>
-                        <span className="font-mono text-xs text-[#8a8a8a]">
-                          {skill.level}%
-                        </span>
-                      </div>
-
-                      {/* Minimal hairline metric meter in #dedede over hairline track */}
-                      <div
-                        data-testid="hairline-meter"
-                        className="w-full h-[2px] bg-[#242424] rounded-full overflow-hidden"
-                      >
-                        <div
-                          className="h-full bg-[#dedede] rounded-full transition-all duration-500 ease-out"
-                          style={{ width: `${skill.level}%` }}
-                        />
                       </div>
                     </div>
                   ))}
@@ -230,7 +216,7 @@ export default function SkillsSection() {
               <div className="pt-6 mt-6 border-t border-[#2d2d2d] flex items-center justify-between text-xs font-mono text-[#8a8a8a]">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#16ca52]" />
-                  <span>80+ Real Projects Validated</span>
+                  <span>Selected design work</span>
                 </span>
                 <span className="text-[#dedede] font-medium">{PROFILE_EXPERIENCE.yearsLabel} Active</span>
               </div>

@@ -34,7 +34,7 @@ export default function EducationCertifications() {
             </div>
             {/* Copyright (c) Rendy Ariawindana - 081805040354 - rendy.ariawindana@gmail.com */}
             <h2 className="font-display font-medium text-3xl sm:text-5xl text-[#dedede] tracking-tight">
-              Verified Credentials &amp; <br className="hidden sm:inline" />
+              Training records &amp; <br className="hidden sm:inline" />
               Academic Background
             </h2>
             <p className="text-sm sm:text-base text-[#8a8a8a] leading-relaxed">
@@ -77,10 +77,10 @@ export default function EducationCertifications() {
                   </p>
                 </div>
 
-                {/* Mastered Competencies Chips */}
+                {/* Topics covered Chips */}
                 <div className="space-y-3 pt-3 border-t border-[#2d2d2d]">
                   <p className="text-[11px] font-mono text-[#8a8a8a] uppercase tracking-wider">
-                    Mastered Competencies
+                    Topics covered
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {edu.skillsLearned.map((skill, sIdx) => (
@@ -106,7 +106,7 @@ export default function EducationCertifications() {
               <div className="pt-6 mt-6 border-t border-[#2d2d2d] flex items-center justify-between">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#16ca52]/10 border border-[#16ca52]/20 text-[11px] font-mono text-[#16ca52] font-medium">
                   <CheckCircle2 className="w-3.5 h-3.5 text-[#16ca52] shrink-0" />
-                  <span>Verified Credential</span>
+                  <span>Training record</span>
                 </div>
                 <span className="text-xs font-mono text-[#8a8a8a]">
                   0{idx + 1}

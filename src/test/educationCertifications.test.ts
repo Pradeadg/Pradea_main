@@ -3,7 +3,7 @@
 
 
 /**
- * Unit Test Suite for Verified Credentials & Academic Background
+ * Unit Test Suite for Training records & Academic Background
  * TASK-047: Sub-tasks TASK-048, TASK-049, TASK-050
  * 
  * Verifies:
@@ -25,7 +25,7 @@ import {
   SPRING_PILL_STIFFNESS
 } from "../utils/motion";
 
-console.log("=== Verified Credentials & Academic Background Verification Suite ===");
+console.log("=== Training records & Academic Background Verification Suite ===");
 
 // ─── TASK-048: DATA INTEGRITY & EDUCATION RECORDS CONSUMPTION ───
 
@@ -41,10 +41,10 @@ console.log("[PASS] TASK-048: EDUCATION_LIST contains exactly 3 education record
 const expectedRecords = [
   {
     id: "edu-dicoding",
-    degree: "UX Design Fundamentals",
+    degree: "UX design training",
     institution: "Dicoding Indonesia",
     period: "2026",
-    badge: "UX Certification",
+    badge: "UX training",
   },
   {
     id: "edu-rakamin",
@@ -96,8 +96,8 @@ assert.ok(
   "TASK-048: Component must render degree, institution, period, and badge properties"
 );
 assert.ok(
-  componentSource.includes("Verified Credential"),
-  "TASK-048: Component must display 'Verified Credential' verification badge"
+  componentSource.includes("<span>Training record</span>") && !componentSource.includes("Verified Credential"),
+  "TASK-048: Component must display 'Training record' verification badge"
 );
 console.log("[PASS] TASK-048: Component displays credential title, awarding institution, period, and verification badge");
 

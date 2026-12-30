@@ -18,13 +18,11 @@ export const experience: readonly ExperienceEntry[] = [
     employmentType: "Co-founder",
     location: "Bogor, West Java, Indonesia",
     isCurrent: true,
-    description:
-      "Co-founder and Product Designer for Anvieo, an ERP + AI platform designed for grassroots communities, working alongside our engineering lead.",
+    description: "I design HR workflows with our engineering lead.",
     tools: ["Figma", "FigJam", "Notion", "AWS Kiro"],
     outcomes: [
-      "Designed light, responsive, inclusive interfaces with low cognitive load for grassroots community workflows.",
-      "Created the GARDA AI module experience and produced the product pitch video for the Digdaya x Bank Indonesia hackathon.",
-      "Defined shared design specs and component patterns for smooth handoff with our engineering lead.",
+      "Designed the dashboard and onboarding flow.",
+      "Designed GARDA AI chat and produced the Digdaya x Bank Indonesia pitch video.",
     ],
   },
   {
@@ -34,13 +32,11 @@ export const experience: readonly ExperienceEntry[] = [
     employmentType: "Freelance, Remote",
     location: "Bogor, West Java",
     isCurrent: true,
-    description:
-      "Delivering user research, wireframes, interactive prototypes, and buildable web and mobile interfaces for startups and independent clients.",
+    description: "I design web and mobile interfaces for clients.",
     tools: ["Figma", "Maze", "Next.js", "Tailwind CSS", "Supabase"],
     outcomes: [
-      "Designed web and mobile user flows from discovery and wireframing through interactive Figma prototypes.",
-      "Built and shipped personal web and e-commerce projects with Next.js, Tailwind CSS, and Supabase.",
-      "Documented structured requirements and handoff specs so design translates cleanly into code.",
+      "Mapped user flows and created interactive Figma prototypes.",
+      "Documented interface states for developer handoff.",
     ],
   },
   {
@@ -50,13 +46,11 @@ export const experience: readonly ExperienceEntry[] = [
     employmentType: "Contract, On-site",
     location: "Bogor Regency",
     isCurrent: true,
-    description:
-      "Leading brand identity systems, product launch collateral, and social media visuals across consumer and automotive product lines.",
+    description: "I design packaging and launch materials for Touchless products.",
     tools: ["Figma", "Adobe Illustrator", "Adobe Photoshop", "Notion"],
     outcomes: [
-      "Designed and published 100+ social media assets for a 73K+ follower community.",
-      "Created cohesive brand guidelines covering logos, packaging, labels, and launch materials.",
-      "Aligned editorial content schedules closely with marketing and product teams.",
+      "Created brand guidelines for labels and campaign graphics.",
+      "Planned social content with marketing.",
     ],
   },
   {
@@ -66,12 +60,11 @@ export const experience: readonly ExperienceEntry[] = [
     employmentType: "Freelance, Remote",
     location: "Remote",
     isCurrent: false,
-    description:
-      "Delivered branding, visual identity, presentation, and marketing design projects for small businesses and startup brands.",
+    description: "I designed brand identities for small businesses.",
     tools: ["Adobe Illustrator", "Adobe Photoshop", "CorelDRAW", "Canva Pro"],
     outcomes: [
-      "Completed 80+ client projects across branding, marketing collateral, and digital campaigns.",
-      "Translated business briefs into clean brand guidelines and reusable asset kits.",
+      "Created logos and visual guidelines.",
+      "Adapted brand assets for presentations and campaigns.",
     ],
   },
   {
@@ -81,12 +74,11 @@ export const experience: readonly ExperienceEntry[] = [
     employmentType: "Full-time, On-site",
     location: "Bogor",
     isCurrent: false,
-    description:
-      "Produced high-volume digital templates and marketplace assets for global creative distribution platforms.",
+    description: "I designed editable assets for creator marketplaces.",
     tools: ["Adobe Illustrator", "Adobe Photoshop", "Canva Pro", "CapCut"],
     outcomes: [
-      "Created 150+ assets per month for Canva Creator, Freepik, and CapCut marketplaces.",
-      "Produced modular layout templates, vector illustration packs, and motion visual elements.",
+      "Made sticker packs, templates and illustrations.",
+      "Prepared graphics for Canva Creator, Freepik and CapCut.",
     ],
   },
   {
@@ -96,12 +88,11 @@ export const experience: readonly ExperienceEntry[] = [
     employmentType: "Full-time, On-site",
     location: "Bogor",
     isCurrent: false,
-    description:
-      "Transitioned into interface work alongside corporate branding, designing mobile and web applications with clear visual hierarchy.",
+    description: "I worked on mobile and web interfaces alongside corporate branding.",
     tools: ["Adobe XD", "Adobe Illustrator", "Adobe Photoshop"],
     outcomes: [
-      "Designed mobile and web application interfaces with a focus on clear visual hierarchy.",
-      "Created company visual identity systems, presentation decks, icon sets, and user guidebooks.",
+      "Organized interface content using visual hierarchy.",
+      "Created icon sets, presentations and user guides.",
     ],
   },
   {
@@ -111,12 +102,11 @@ export const experience: readonly ExperienceEntry[] = [
     employmentType: "Full-time, On-site",
     location: "Kota Bogor",
     isCurrent: false,
-    description:
-      "Started in graphic design and print production, handling prepress layouts, large-format print, and custom merchandise output.",
+    description: "I prepared artwork for commercial printing.",
     tools: ["CorelDRAW", "Print Production"],
     outcomes: [
-      "Designed promotional banners, vector graphics, and print marketing collateral.",
-      "Managed prepress setup and finishing workflows for commercial print production.",
+      "Designed banners and promotional materials.",
+      "Handled print setup, cutting and finishing.",
     ],
   },
 ];
@@ -154,7 +144,7 @@ export const education: readonly CredentialItem[] = [
     type: "UI/UX Bootcamp",
     title: "UI/UX Full Stack Bootcamp",
     school: "Rakamin Academy",
-    subtitle: "Runner-Up Best Final Project Team (Team Angelo) · Capstone: Ngelola",
+    subtitle: "Team capstone: Ngelola",
     credentialId: "432UIUX1352024-BG",
     secondaryCredentialId: "432UIUX1352024",
     featured: true,
@@ -201,7 +191,7 @@ export const education: readonly CredentialItem[] = [
     group: "Design & Product",
     year: "May 2026",
     type: "Design & Product",
-    title: "UX Design Basics",
+    title: "UX design training",
     school: "Dicoding Indonesia",
     credentialId: "6RPN772OQX2M",
     verifyUrl: "https://www.dicoding.com/certificates/6RPN772OQX2M",

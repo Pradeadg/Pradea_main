@@ -69,8 +69,8 @@ SKILL_CATEGORIES.forEach((cat) => {
   );
   cat.skills.forEach((skill) => {
     assert(
-      `TASK-039: Skill "${skill.name}" has valid level (0-100)`,
-      typeof skill.level === "number" && skill.level >= 0 && skill.level <= 100
+      `TASK-039: Skill "${skill.name}" has a name and no invented score`,
+      skill.name.trim().length > 0 && !("level" in skill) && !/\d+%/.test(skill.name)
     );
   });
 });
@@ -147,19 +147,10 @@ assert(
   componentCode.includes("text-[#8a8a8a]")
 );
 
-// Verify minimal hairline metric meters and numerical indicators
-assert(
-  "TASK-039: Minimal hairline metric meter track (h-[2px]) is implemented",
-  componentCode.includes("h-[2px]") && componentCode.includes("bg-[#242424]")
-);
-assert(
-  "TASK-039: Numerical percentage indicator ({skill.level}%) is rendered in metadata styling",
-  componentCode.includes("{skill.level}%")
-);
-assert(
-  "TASK-039: Metric meter width binds dynamically to skill.level",
-  componentCode.includes("width: `${skill.level}%`")
-);
+// Req 42 replaces arbitrary skill percentages with named skills and tools.
+assert("Req 42: retain skill names and Core labels", componentCode.includes("{skill.name}") && componentCode.includes("skill.highlight"));
+assert("Req 42: no implied scores", !/skill\.level|hairline-meter|\d+% Real/.test(componentCode));
+assert("Req 42: no self-rated mastery", TOOL_STACK.every(tool => !/Expert|Advanced|Master/i.test(tool.proficiency)));
 
 // ─── 3. TOOL STACK BENTO GRID & RESPONSIVE LAYOUT (TASK-040) ───
 console.log("\n--- 3. Tool Stack Bento Grid Layout & Tiers ---");

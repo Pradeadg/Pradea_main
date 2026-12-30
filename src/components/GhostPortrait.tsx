@@ -70,7 +70,7 @@ export default function GhostPortrait() {
       >
         <Image
           src="/images/predea.png"
-          alt="Adam Teja (Pradea) — Product & UI/UX Designer Expert"
+          alt="Adam Teja (Pradea) — Product & UI/UX Designer"
           fill
           priority
           sizes="(max-width: 768px) 90vw, 600px"

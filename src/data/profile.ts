@@ -37,20 +37,20 @@ export const profile = {
   eyebrowLeft: "Co-founder, Anvieo",
   eyebrowRight: "Bogor, Indonesia",
   hero: {
-    description: "I design intuitive digital experiences for SaaS, enterprise systems, and e-commerce.",
+    description: "I design product workflows and built FAZCH with AI-assisted development.",
     experience: "7+ years in creative design · UI/UX since 2024",
     availability: "Open to remote roles",
   },
   headline: "From user research to shipped products.",
   intro:
-    "I’m a Product & UI/UX Designer with 7+ years in creative design and a focus on UI/UX since 2024. I design in Figma and build with Next.js, Tailwind CSS, and Supabase, so handoff stays clean.",
+    "I’m a Product & UI/UX Designer with 7+ years in creative design and a focus on UI/UX since 2024. I design in Figma and build with Next.js, Tailwind CSS, and Supabase.",
   availabilityText: "Open to remote Product & UI/UX roles",
-  aboutTitle: "I turn messy problems into clear, usable products.",
+  aboutTitle: "I design product interfaces and build with AI.",
   aboutClosingCta: "Open to full-time or remote roles. Let’s talk.",
   bioParagraphs: [
-    "I started in graphic design in 2018, working on print production, branding, and social content. At PT S.I.P Media I moved into interface work, designing mobile and web applications with a focus on clear visual hierarchy, before focusing full-time on UI/UX and product design in 2024 to take on new challenges in the tech industry.",
-    "I completed Rakamin Academy’s UI/UX Full Stack bootcamp in 2024 as Runner-Up for Best Final Project Team, followed by training in AI-assisted development and front-end engineering. Today my workflow is spec-driven: I write the spec first, use AI agents to accelerate drafts and builds, and review every stage by hand.",
-    "I’m also co-founder and Product Designer at Anvieo, an ERP + AI platform, focusing on light, responsive, inclusive interfaces that grassroots communities can adopt with low cognitive load alongside our engineering lead.",
+    "I started in print and branding in 2018. At PT S.I.P Media I worked on mobile and web interfaces. Product design became my focus in 2024.",
+    "At Rakamin Academy, my team explored document management in Ngelola. For FAZCH, I designed and built the storefront myself with AI assistance.",
+    "As co-founder and Product Designer at Anvieo, I design dashboards, onboarding and chat flows alongside our engineering lead.",
   ],
   stats: [
     {
@@ -59,19 +59,19 @@ export const profile = {
       detail: "Branding, UI, and product design",
     },
     {
-      value: "80+",
-      label: "Projects delivered",
-      detail: "Small businesses and startup brands",
+      value: "2018",
+      label: "Creative design",
+      detail: "Print and branding",
     },
     {
-      value: "100+",
-      label: "Social media assets",
-      detail: "For a 73K+ follower community",
+      value: "2024",
+      label: "Product design focus",
+      detail: "UI/UX and prototyping",
     },
     {
-      value: "150+",
-      label: "Assets per month",
-      detail: "Canva Creator, Freepik, and CapCut marketplaces",
+      value: "2026",
+      label: "Anvieo",
+      detail: "Co-founder & Product Designer",
     },
   ],
 };

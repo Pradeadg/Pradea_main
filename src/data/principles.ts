@@ -2,7 +2,7 @@ export const principles = [
   {
     id: 1,
     title: "Research-led",
-    body: "Good design starts with listening. I use interviews, journey maps, and competitor benchmarks to understand the real friction before opening Figma.",
+    body: "I start with the task, the available evidence and the questions that still need answers.",
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ export const principles = [
 ] as const;
 
 export const approachClosingNote =
-  "AI speeds up research and first drafts. I review and refine every stage by hand.";
+  "I use AI for early drafts and check the result against the design brief.";
 
 export const lifecycle = [
   {

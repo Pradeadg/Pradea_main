@@ -6,13 +6,13 @@ const story = {
     "Shopping for matching outfits on mobile, getting a shipping quote and publishing a collection.",
   overviewTitle: "One store, two workflows.",
   overview:
-    "FAZCH sells Muslim clothing for men and children, including matching father and son outfits. I designed the storefront in Figma, built it with Next.js and shipped it myself. I defined the shopping and publishing requirements and set the scope of the update.",
+    "FAZCH is a pre-launch storefront for Muslim clothing for men and children, including matching father and son outfits. I designed the storefront in Figma, built it with Next.js and shipped it myself. I defined the shopping and publishing requirements and set the scope of the update.",
   challenge:
     "How can shoppers check sizes, stock and shipping on a small screen while the owner keeps collections up to date independently?",
   researchTitle: "From marketplace comparisons to a store audit.",
   research: [
     "Compared how marketplaces present categories for men and children, stock and payment options.",
-    "Audited 18 routes across desktop and mobile, from catalog to checkout.",
+    "Reviewed the catalog and mobile product page.",
     "Mapped the owner’s request to crop photos and schedule content as easily as posting on social media.",
   ],
   insight:
@@ -41,7 +41,7 @@ const story = {
       response:
         "I tied the quote to the selected area. Editing the text clears the area, carrier and rate. Checkout waits for a new selection and quote.",
       result:
-        "In review, a delayed response could no longer overwrite the latest quote. Arrow keys and Enter selected an area without submitting the form.",
+        "I designed the flow to discard stale quotes when the destination changes.",
     },
     {
       problem:
@@ -49,7 +49,7 @@ const story = {
       response:
         "Quick View opens details in the catalog. Variant choices reflect stock, the full-screen gallery supports zoom and the layout fits narrow screens.",
       result:
-        "At 320, 375 and 390 px, Buy and Cart were fully visible and tappable on the sample pages. The mobile changes shipped.",
+        "The mobile product page puts size and color controls together below the gallery.",
     },
     {
       problem:
@@ -57,7 +57,7 @@ const story = {
       response:
         "In Admin, Add or Edit opens a guided editor from list or card view. The owner selects media, crops the image, adds content, previews and publishes.",
       result:
-        "Moving a banner preserved its crop. Saving a blog post again preserved its schedule. The banner, style inspiration and blog editors shipped.",
+        "I added a preview so the owner could check a crop before publishing.",
     },
   ],
   solutionTitle: "From storefront to product detail.",
@@ -73,11 +73,11 @@ const story = {
   ],
   outcomeTitle: "18 December 2026 release",
   outcome:
-    "Production — The homepage, catalog, sign-in and Admin passed read-only checks in Chromium. Text reviews and ratings were available. Review photos, voting and photo moderation remained restricted.",
+    "The catalog and variant screenshots document the public storefront.",
   validation:
-    "Verification covered 52 unit and API tests, 28 browser tests and 3 bundle checks. Local checkout, stock and webhook tests used synthetic data. They involved no real payments or changes to live customer records.",
+    "The technical release notes describe synthetic checkout tests. They do not establish live payment success.",
   staging:
-    "Staging — The owner account and authentication factor were verified. Sign-in through to the Dashboard remained unconfirmed. Production still used the existing Admin login.",
+    "Staging access to the Dashboard remains unconfirmed.",
   nextSteps: [
     "Measure how often shoppers successfully select a shipping area.",
     "Separate adding to cart from starting checkout before measuring completion.",

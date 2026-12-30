@@ -14,7 +14,7 @@ export const services = [
     name: "Brand & Graphic Design",
     title: "Cohesive identity systems and launch visuals.",
     description:
-      "Brand guidelines, social campaign assets, pitch decks, and packaging designed for consistent growth.",
+      "Brand guidelines, social campaign assets, pitch decks, and packaging for product launches.",
     audience: "",
     contactOption: "Brand Identity",
     palette: "yellow",

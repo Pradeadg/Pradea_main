@@ -210,7 +210,7 @@ export const WORK_ITEMS: WorkItem[] = [
       "Modular ERP + embedded GARDA AI workspace helping Indonesian MSMEs replace scattered chats and spreadsheets with one calm operational system.",
     category: "Product Design",
     period: "Apr 2026 – Present",
-    clientOrContext: "Digdaya x Bank Indonesia Hackathon → Active Product",
+    clientOrContext: "Digdaya x Bank Indonesia Hackathon / Pilot preparation",
     role: "Co-founder & Product Designer",
     roleScope:
       "Core Dashboard, Simplified Registration & Onboarding, Dynamic UI, GARDA Chat UX — working alongside our engineering lead",
@@ -221,7 +221,7 @@ export const WORK_ITEMS: WorkItem[] = [
     overview:
       "Anvieo brings modular ERP workflows and GARDA, an embedded AI assistant, into one lightweight workspace so MSME owners can monitor operations and act without switching across scattered tools.",
     problem:
-      "Indonesia's MSMEs account for roughly 64+ million businesses and over 60% of national GDP (Ministry of Cooperatives and SMEs / Kemenkop UKM), yet many growing teams still rely on disconnected WhatsApp threads, spreadsheets, and paper notes.",
+      "How could a small team track staff and shifts without setting up an entire ERP system?",
     solution:
       "Designed a dual-track product architecture alongside engineering: a calm HR-first SaaS entry for general SMEs, a modular Managed-Service workspace for pilot partner PT Pixel Perdana Jaya, simplified registration and readable typography, and GARDA Chat embedded directly inside operational views.",
     deliverables: [
@@ -231,9 +231,9 @@ export const WORK_ITEMS: WorkItem[] = [
       "Embedded GARDA AI Chat UX",
     ],
     metrics: [
-      { label: "Indonesian MSMEs (Kemenkop UKM)", value: "64M+ / >60% GDP" },
+      { label: "Product scope", value: "MSME" },
       { label: "General SaaS Entry", value: "HR-First" },
-      { label: "Confirmed Pilot Partner", value: "PT Pixel" },
+      { label: "Pilot partner", value: "PT Pixel" },
     ],
     tags: [
       "Product Design",
@@ -276,11 +276,11 @@ export const WORK_ITEMS: WorkItem[] = [
       challenge: {
         heading: "Operational visibility breaks down across disconnected tools.",
         lead: "Growing teams spend their day chasing context across separate apps instead of running the business.",
-        body: "Indonesia's MSMEs account for roughly 64+ million businesses and over 60% of national GDP (Ministry of Cooperatives and SMEs / Kemenkop UKM), yet many growing teams still rely on disconnected WhatsApp threads, spreadsheets, and paper notes. Once staff, shifts, inventory, and client updates scale beyond a few people, owners lose a clear view of what needs attention today.",
+        body: "How could a small team track staff and shifts without setting up an entire ERP system?",
         macroStat: {
-          value: "64M+ businesses · >60% GDP",
-          label: "Indonesian MSME footprint powering the national economy",
-          source: "Ministry of Cooperatives and SMEs (Kemenkop UKM)",
+          value: "Staff and shifts",
+          label: "First workflow",
+          source: "Anvieo product scope",
         },
       },
       discovery: {
@@ -315,8 +315,8 @@ export const WORK_ITEMS: WorkItem[] = [
         heading: "Separating what we observed from what we are testing next.",
         findings: [
           "Daily updates are fragmented across chat threads, ad-hoc spreadsheets, and manual notes.",
-          "Dense multi-field registration and full-suite ERP menus create immediate friction during first-time setup.",
-          "Small teams need a lighter entry point that delivers value in minutes rather than weeks of configuration.",
+          "I reduced the fields shown during registration and deferred secondary modules.",
+          "We chose staff and shifts as the starting point for the general SaaS workspace.",
         ],
         hypotheses: [
           "Launching general SaaS with an HR-first entry (employees, attendance, shifts, leave) reduces setup friction and gives owners an immediate daily habit.",
@@ -401,7 +401,7 @@ export const WORK_ITEMS: WorkItem[] = [
       currentStatus: {
         heading: "Where the product stands today.",
         statusBadge: "In Progress — HR-First SaaS & Pilot Preparation",
-        body: "Post-hackathon development is underway across two tracks: preparing the HR-first SaaS release (refining form UX, typography, and SEO readiness alongside engineering) and onboarding confirmed managed-service pilot partner PT Pixel Perdana Jaya.",
+        body: "Post-hackathon development is underway across two tracks: preparing the HR-first SaaS release (refining form UX, typography, and SEO readiness alongside engineering) and planning the managed-service pilot with PT Pixel Perdana Jaya.",
       },
       nextSteps: {
         heading: "Validation milestones ahead.",
@@ -438,10 +438,10 @@ export const WORK_ITEMS: WorkItem[] = [
     archived: true,
     id: "ngelola-document-platform",
     slug: "ngelola-document-platform",
-    title: "Ngelola — Smart Document Hub",
-    outcome: "94.2% task completion",
-    tagline:
-      "One-stop document management system simplifying document organization & workflow collaboration.",
+    title: "Ngelola — Document Management Capstone",
+    outcome: "Document management capstone",
+    tagline: "Document management capstone",
+
     category: "Product Design",
     period: "2024 (Rakamin Capstone)",
     clientOrContext: "Rakamin Academy UI/UX Capstone",
@@ -449,24 +449,17 @@ export const WORK_ITEMS: WorkItem[] = [
     // TODO(verify): constructer.ai not present in repo; Ngelola (Rakamin Academy UI/UX Capstone) retained as verified: true
     verified: true,
     imageAccent: "from-amber-500/20 via-orange-600/10 to-transparent",
-    overview:
-      "Ngelola is an end-to-end cloud document management platform engineered to resolve chaotic file archiving, lost attachments, and painful multi-stakeholder document approvals.",
-    problem:
-      "Users struggled with fragmented document storage across chat apps, cloud drives, and email attachments, resulting in an average 25 minutes lost per day searching for validated contracts.",
-    solution:
-      "Designed an intuitive 3-tier categorization engine with smart tag auto-suggestions, version history rollback, and 1-click legal approval flows with WCAG AA compliance.",
-    deliverables: [
-      "User Research & Empathy Maps",
-      "Low-to-High Fidelity Prototypes",
-      "Interactive Figma Design System",
-      "Usability Testing Report",
-    ],
+    overview: "Our Rakamin team explored how people could organize documents in one place.",
+    problem: "How could a person find a file and understand its review status?",
+    solution: "The concept groups files by folder and separates finding a document from reviewing it.",
+    deliverables: ["Folders", "Review", "Search"],
     metrics: [
-      { label: "Task Completion Rate", value: "94.2%" },
-      { label: "Search Time Reduction", value: "68%" },
-      { label: "System Usability Score", value: "86.5 (A+)" },
+      { label: "Organization", value: "Folders" },
+      { label: "Workflow", value: "Review" },
+      { label: "Discovery", value: "Search" },
     ],
-    tags: ["Product Design", "Figma", "Design System", "User Testing", "Web App"],
+    tags: ["Organization", "Workflow", "Discovery"],
+
     media: {
       kind: "mockup",
       ref: "ngelola-document-platform",
@@ -474,62 +467,47 @@ export const WORK_ITEMS: WorkItem[] = [
     caseStudyHref: "/work/ngelola-document-platform",
     features: [
       {
-        title: "Intelligent Folder Clusters",
-        description:
-          "Adaptive organization with live permission tiers and tag grouping.",
+        title: "Folders",
+        description: "Group related documents in a shared workspace.",
         iconName: "FolderKanban",
       },
       {
-        title: "1-Click Approval Matrix",
-        description:
-          "Seamless review checkpoints with audit trails for cross-functional teams.",
+        title: "Review",
+        description: "Show which files still need attention.",
         iconName: "CheckCircle2",
       },
       {
-        title: "Universal Instant Search",
-        description:
-          "OCR & meta-attribute fuzzy search to find contracts in under 2 seconds.",
+        title: "Search",
+        description: "Explore finding a document by name or tag.",
         iconName: "Search",
       },
     ],
+
   },
   {
     id: "shin-touchless-ecosystem",
     slug: "shin-touchless-ecosystem",
     title: "Shin Tech — Touchless Product Ecosystem",
-    outcome: "73K+ followers & +34.5% CTR",
-    tagline:
-      "End-to-end visual identity, brand guidelines & conversion-focused digital launch strategy.",
+    outcome: "Packaging and launch visuals",
+    tagline: "Packaging and launch visuals",
+
     category: "Brand Identity",
     period: "2024 - Present",
     clientOrContext: "PT Shin Teknologi Indonesia",
     featured: true,
     verified: true,
     imageAccent: "from-orange-500/25 via-amber-600/10 to-transparent",
-    overview:
-      "Spearheaded creative strategy and visual guidelines for revolutionary automotive touchless cleaning formulations and digital e-commerce presence.",
-    problem:
-      "Entering a saturated automotive care market required an authoritative, high-tech visual system to educate users on the safety of chemical touchless formulas.",
-    solution:
-      "Formulated complete brand architecture, high-impact packaging hierarchy for 5+ product tiers, and created 100+ conversion-optimized marketing assets.",
-    deliverables: [
-      "5+ Product Brand Guidelines",
-      "Packaging & Label Engineering",
-      "100+ High-Conversion Social Assets",
-      "E-Commerce Landing Page UI",
-    ],
+    overview: "As Creative Designer at Shin, I worked on packaging and social content for Touchless products.",
+    problem: "How could a shopper recognize the same product on a label and in a social post?",
+    solution: "I carried the brand guidelines from packaging into launch graphics.",
+    deliverables: ["Labels", "Posts", "Guidelines"],
     metrics: [
-      { label: "Community Growth", value: "73K+ Followers" },
-      { label: "Ad Click-Through Rate", value: "+34.5%" },
-      { label: "Brand Recall Lift", value: "4.8 / 5.0" },
+      { label: "Packaging", value: "Labels" },
+      { label: "Launch", value: "Posts" },
+      { label: "Identity", value: "Guidelines" },
     ],
-    tags: [
-      "Brand Identity",
-      "Packaging",
-      "Design Direction",
-      "E-Commerce",
-      "Adobe Suite",
-    ],
+    tags: ["Packaging", "Launch", "Identity"],
+
     media: {
       kind: "mockup",
       ref: "shin-touchless-ecosystem",
@@ -537,24 +515,22 @@ export const WORK_ITEMS: WorkItem[] = [
     caseStudyHref: "/work/shin-touchless-ecosystem",
     features: [
       {
-        title: "Dynamic Visual Hierarchy",
-        description:
-          "Engineered color-coded pH safety labels and clear dilution infographics.",
+        title: "Labels",
+        description: "Keep the product name visible across variations.",
         iconName: "Layers",
       },
       {
-        title: "Social Growth Engine",
-        description:
-          "Produced motion clips & editorial carousel layouts driving high engagement.",
+        title: "Posts",
+        description: "Adapt the product visuals to social formats.",
         iconName: "TrendingUp",
       },
       {
-        title: "Omnichannel Guidelines",
-        description:
-          "Unified print, digital ads, and apparel merchandise under one design manual.",
+        title: "Guidelines",
+        description: "Document logo and packaging treatments.",
         iconName: "BookOpen",
       },
     ],
+
   },
   {
     id: "credit-risk-management",
@@ -645,7 +621,7 @@ export const WORK_ITEMS: WorkItem[] = [
             number: "01",
             title: "Deconstructing risk score factors",
             description:
-              "Identified five core risk contributors—debt-to-income ratio, cash flow volatility, vendor history compliance, fraud flag signals, and document inconsistency—aggregated across six data sources.",
+              "For this concept, I mapped five risk factors—debt-to-income ratio, cash flow volatility, vendor history compliance, fraud flag signals, and document inconsistency—using six proposed data inputs.",
           },
           {
             number: "02",
@@ -674,12 +650,12 @@ export const WORK_ITEMS: WorkItem[] = [
         findingsLabel: "Mapped System Findings",
         findings: [
           "Five core risk contributors mapped across financial metrics, behavioral signals, vendor compliance history, fraud indicators, and document inconsistency.",
-          "Five-branch decision tree tested conceptually against edge-case scenarios so ambiguous transactions do not fall into silent automation.",
+          "The decision tree includes a manual review path for ambiguous cases.",
           "Role and override rules defined across four roles with mandatory written justification to keep every exception auditable.",
         ],
         hypotheses: [
-          "A two-axis matrix pairing Risk Score with AI Confidence speeds up analyst interpretation toward the ~30s decision clarity design goal.",
-          "Mandatory written justification and secondary approval preserve override accountability without blocking legitimate escalations.",
+          "Would separating risk and confidence help analysts interpret a case within the ~30s design goal?",
+          "Would written justification and secondary approval make overrides easier to review?",
         ],
       },
       exploration: {
@@ -1003,40 +979,27 @@ export const WORK_ITEMS: WorkItem[] = [
   {
     id: "creator-asset-marketplace",
     slug: "creator-asset-marketplace",
-    title: "Creator Vault — 150+ Monthly Asset Engine",
-    outcome: "250K+ global downloads",
-    tagline:
-      "Scalable modular templates and visual asset packs for Canva, Freepik & CapCut creator networks.",
+    title: "Creator Vault - Marketplace Templates",
+    outcome: "Editable marketplace templates",
+    tagline: "Editable marketplace templates",
+
     category: "Design System",
     period: "2022 - 2024",
     clientOrContext: "Dika's Studio - Bogor",
     featured: false,
     verified: true,
     imageAccent: "from-orange-500/20 via-purple-600/10 to-transparent",
-    overview:
-      "Engineered scalable design templates, sticker packs, and social media layout engines calibrated for global creators and commercial marketplace appeal.",
-    problem:
-      "Meeting stringent monthly publishing quotas while maintaining distinct aesthetic quality and ease of user customization.",
-    solution:
-      "Developed an atomic asset pipeline and reusable vector grid system, standardizing typography, layout ratios, and color swatches.",
-    deliverables: [
-      "150+ Monthly Market Assets",
-      "Canva & Freepik Verified Packs",
-      "Motion Overlay Elements",
-      "Vector Sticker Kits",
-    ],
+    overview: "At Dika's Studio, I designed editable templates, stickers and illustrations for creator marketplaces.",
+    problem: "How could creators replace content while keeping the layout consistent?",
+    solution: "I used a common grid and type hierarchy across template variations.",
+    deliverables: ["Layouts", "Stickers", "Type"],
     metrics: [
-      { label: "Monthly Output", value: "150+ Assets" },
-      { label: "Marketplace Approval Rate", value: "98.8%" },
-      { label: "Global Downloads", value: "250K+" },
+      { label: "Templates", value: "Layouts" },
+      { label: "Graphics", value: "Stickers" },
+      { label: "Hierarchy", value: "Type" },
     ],
-    tags: [
-      "Template System",
-      "Canva Creator",
-      "Freepik",
-      "Vector Illustration",
-      "CapCut",
-    ],
+    tags: ["Templates", "Graphics", "Hierarchy"],
+
     media: {
       kind: "mockup",
       ref: "creator-asset-marketplace",
@@ -1044,24 +1007,22 @@ export const WORK_ITEMS: WorkItem[] = [
     caseStudyHref: "/work/creator-asset-marketplace",
     features: [
       {
-        title: "Atomic Modular Grid",
-        description:
-          "Rapidly interchangeable typography and color schemes for creators.",
+        title: "Layouts",
+        description: "Set shared spacing for text and illustrations.",
         iconName: "Grid",
       },
       {
-        title: "Cross-Platform Fidelity",
-        description:
-          "Flawless rendering across SVG, PNG, EPS, and video overlay formats.",
+        title: "Stickers",
+        description: "Create standalone elements for reuse.",
         iconName: "Sparkles",
       },
       {
-        title: "Trend Forecasting",
-        description:
-          "Data-informed aesthetic updates matching viral social design trends.",
+        title: "Type",
+        description: "Distinguish headings from editable supporting copy.",
         iconName: "BarChart3",
       },
     ],
+
   },
 ];
 

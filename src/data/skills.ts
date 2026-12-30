@@ -1,7 +1,7 @@
 export const proofItems = [
   "Product Design",
   "UI/UX Design",
-  "User Research",
+  "Information Architecture",
   "Wireframing",
   "Prototyping",
   "Design Systems",
@@ -23,15 +23,12 @@ export interface SkillGroup {
 export const skillGroups: readonly SkillGroup[] = [
   {
     name: "Product & UX",
-    description: "From research to prototypes.",
+    description: "From user flows to prototypes.",
     skills: [
-      "User Research",
+      "Information Architecture",
       "User Flows",
       "Wireframing",
       "Prototyping",
-      "Usability Testing",
-      "Design Thinking",
-      "Journey Mapping",
     ],
   },
   {
@@ -43,12 +40,12 @@ export const skillGroups: readonly SkillGroup[] = [
       "Design Systems",
       "Responsive Web Design",
       "Mobile App Design",
-      "Accessibility (WCAG)",
+      "Accessibility basics",
     ],
   },
   {
     name: "Build & AI Workflow",
-    description: "Design that is buildable, and workflows that ship faster.",
+    description: "From Figma to AI-assisted implementation.",
     skills: [
       "HTML",
       "CSS",
@@ -59,8 +56,6 @@ export const skillGroups: readonly SkillGroup[] = [
       "Supabase",
       "Spec-Driven Development",
       "AI-Assisted Software Development",
-      "Prompt Engineering",
-      "LLM Orchestration",
     ],
   },
   {
@@ -93,30 +88,25 @@ export const toolCategories: readonly ToolCategory[] = [
   {
     category: "Design & Research",
     tools: [
-      { name: "Figma", role: "UI/UX & prototyping", daily: true },
-      { name: "FigJam", role: "Flows & workshops", daily: true },
-      { name: "Miro", role: "Mapping & collaboration" },
-      { name: "Maze", role: "Usability testing" },
-      { name: "Notion", role: "Docs & project notes", daily: true },
-      { name: "Google Analytics", role: "Behavior data" },
+      { name: "Figma", role: "UI/UX & prototyping" },
+      { name: "FigJam", role: "Flows & workshops" },
+      { name: "Notion", role: "Docs & project notes" },
     ],
   },
   {
     category: "Build & Cloud",
     tools: [
-      { name: "Next.js", role: "Front-end framework", daily: true },
-      { name: "TypeScript / JavaScript", role: "Front-end logic", daily: true },
+      { name: "Next.js", role: "Front-end framework" },
+      { name: "TypeScript / JavaScript", role: "Front-end logic" },
       { name: "Node.js", role: "Server-side JavaScript" },
-      { name: "Supabase", role: "Database & auth", daily: true },
-      { name: "AWS", role: "Cloud" },
+      { name: "Supabase", role: "Database & auth" },
     ],
   },
   {
     category: "AI & Spec-Driven",
     tools: [
-      { name: "AWS Kiro", role: "Spec-driven development", daily: true },
+      { name: "AWS Kiro", role: "Spec-driven development" },
       { name: "Orca", role: "Multi-agent task & workspace orchestration" },
-      { name: "LLM Orchestration", role: "Multi-step AI workflows" },
     ],
   },
 ];
@@ -132,11 +122,10 @@ export const brandMotionTools: readonly string[] = [
 ];
 
 export const exploredTools: readonly string[] = [
-  "TensorFlow",
-  "Stable Diffusion",
+  "Adobe XD",
 ];
 
-export const earlierTools: readonly string[] = ["Adobe XD"];
+export const earlierTools: readonly string[] = ["CorelDRAW"];
 
 export const tools = toolCategories.flatMap((cat) =>
   cat.tools.map((t) => [t.name, t.role] as const),

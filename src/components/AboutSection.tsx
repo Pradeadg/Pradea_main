@@ -188,7 +188,7 @@ export default function AboutSection() {
               variants={accessibleLineReveal}
               className="font-display font-medium text-3xl sm:text-4xl lg:text-5xl text-[#dedede] tracking-tight leading-[1.15]"
             >
-              Crafting High-Conversion Products with Design Precision &amp; AI
+              Designing Product Interfaces with Figma &amp; AI
             </motion.h2>
 
             {/* Prominent Pull-Quote & Personal Philosophy Statement */}
@@ -231,7 +231,7 @@ export default function AboutSection() {
                 <strong className="text-[#dedede] font-medium">
                   PT Shin Teknologi Indonesia
                 </strong>
-                , crafting micro-investment journeys for fintech, to publishing 150+ monthly digital assets for global creative marketplaces.
+                , and designing templates for creator marketplaces.
               </p>
               <p>
                 I unite user empathy, data-driven heuristics, and modern AI toolsets (Figma, LLM workflows, and kinetic micro-interactions) to deliver products that feel natural to use and drive measurable business impact.
