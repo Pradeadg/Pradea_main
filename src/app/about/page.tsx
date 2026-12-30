@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/config/siteUrl";
 import type { Metadata } from "next";
 import Nav from "@/components/nav/Nav";
 import About from "@/components/sections/About";
@@ -7,12 +8,11 @@ import ContactInvitation from "@/components/sections/ContactInvitation";
 import Footer from "@/components/sections/Footer";
 import { profile } from "@/data/profile";
 
-export const metadata: Metadata = {
-  title: `About | ${profile.name}`,
-  description: profile.intro,
-  alternates: { canonical: "/about" },
-  openGraph: { url: "/about" },
-};
+export const metadata: Metadata = pageMetadata(
+  "/about",
+  `About | ${profile.name}`,
+  profile.intro,
+);
 
 export default function AboutPage() {
   return (

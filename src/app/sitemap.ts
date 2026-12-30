@@ -1,11 +1,8 @@
+import { SITE_URL } from "@/config/siteUrl";
 import type { MetadataRoute } from "next";
 import { getVisibleWork } from "@/data/work";
 
 export const dynamic = "force-static";
-
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-).replace(/\/+$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const workEntries = getVisibleWork().map((item) => ({

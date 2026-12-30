@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import { FEATURES, MOVED_SECTION_LINKS, NAV, SECTIONS, SECTION_LABELS } from "@/data/site";
+import { profile } from "@/data/profile";
 import { Chevron } from "../ui/Icons";
 import SmartBtn from "../ui/SmartBtn";
 import styles from "./Nav.module.css";
@@ -22,6 +23,14 @@ export default function Nav() {
       ? destination.slice(pathname.length)
       : destination;
   };
+  const linkProps = (id: string) => id === "resume"
+    ? {
+        href: profile.resume,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": "Resume (PDF, opens in a new tab)",
+      }
+    : { href: sectionHref(id) };
   const [scrolled, setScrolled] = useState(false),
     [open, setOpen] = useState(false),
     [active, setActive] = useState(initialSection);
@@ -68,7 +77,14 @@ export default function Nav() {
     const outside = (e: PointerEvent) => {
       if (!ref.current?.contains(e.target as Node)) setOpen(false);
     };
-    const resize = () => setOpen(false);
+    const resize = () => {
+      if (open && ref.current?.contains(document.activeElement)) {
+        const button = toggle.current;
+        const target = button?.offsetWidth ? button : ref.current.querySelector("a");
+        target?.focus();
+      }
+      setOpen(false);
+    };
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", outside);
     window.addEventListener("resize", resize);
@@ -100,6 +116,9 @@ export default function Nav() {
   return (
     <nav
       ref={ref}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
       aria-label="Main navigation"
       data-site-nav
       className={`${styles.nav} ${scrolled ? styles.scrolled : ""} ${open ? styles.open : ""}`}
@@ -125,7 +144,7 @@ export default function Nav() {
           {NAV.filter((item) => item.id !== "contact").map((item) => (
             <li key={item.id}>
               <a
-                href={sectionHref(item.id)}
+                {...linkProps(item.id)}
                 aria-current={isCurrent(item.id) ? "location" : undefined}
               >
                 <span className={styles.slot}>
@@ -155,6 +174,7 @@ export default function Nav() {
       </div>
       <div
         id="mobile-menu"
+        data-lenis-prevent
         className={styles.mobileMenu}
         aria-hidden={!open}
         inert={!open}
@@ -163,9 +183,12 @@ export default function Nav() {
           {NAV.map((item) => (
             <li key={item.id}>
               <a
-                href={sectionHref(item.id)}
+                {...linkProps(item.id)}
                 aria-current={isCurrent(item.id) ? "location" : undefined}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  if (item.id === "resume") toggle.current?.focus();
+                  setOpen(false);
+                }}
               >
                 {item.label}
               </a>

@@ -88,7 +88,7 @@
 .links a {
   display: block;
   height: 44px;
-  padding: 0 14px;
+  padding: 0 10px;
   border-radius: var(--radius-full);
   overflow: hidden;
   font-size: 16px;
@@ -142,6 +142,7 @@
     overflow: hidden;
   }
   .header {
+    flex-shrink: 0;
     height: 52px;
     padding: 0 8px 0 20px;
     gap: 16px;
@@ -185,7 +186,9 @@
     overflow: hidden;
   }
   .open .mobileMenu {
-    max-height: 300px;
+    max-height: calc(100dvh - 94px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
   .mobileMenu ul {
     list-style: none;
@@ -210,4 +213,23 @@
     opacity: 1;
     transform: none;
   }
+}
+
+/* Keep the assistant trigger beside the open list on narrow screens. */
+@media (max-width: 599px) {
+  .open {
+    width: min(400px, calc(100% - 104px));
+    left: 20px;
+    transform: none;
+    transition: none;
+  }
+  .open .pageLabel { display: none; }
+}
+@media (min-width: 600px) and (max-width: 768px) and (orientation: landscape) {
+  .nav { min-width: 0; }
+  .links { gap: 0; }
+  .links a { padding-inline: 6px; font-size: 14px; }
+}
+@media (max-width: 359px) {
+  .pageLabel { display: none; }
 }

@@ -1,3 +1,4 @@
+import { SITE_URL, pageMetadata } from "@/config/siteUrl";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { profile } from "@/data/profile";
@@ -19,10 +20,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   fallback: ["Plus Jakarta Sans Fallback", "Arial"],
   adjustFontFallback: false,
 });
-
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-).replace(/\/+$/, "");
 
 const TITLE = "Adam Teja Diwangsa | Product & UI/UX Designer, Bogor";
 const DESCRIPTION =
@@ -59,11 +56,7 @@ const personJsonLd = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: {
-    canonical: SITE_URL,
-  },
+  ...pageMetadata("/", TITLE, DESCRIPTION),
   keywords: [
     "Adam Teja Diwangsa",
     "Adam Teja",
@@ -84,28 +77,6 @@ export const metadata: Metadata = {
     },
   ],
   icons: { icon: "/icon.svg" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: SITE_URL,
-    siteName: "Adam Teja Diwangsa",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: `${SITE_URL}/about.png`,
-        width: 1200,
-        height: 1200,
-        alt: "Adam Teja Diwangsa, Product & UI/UX Designer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: TITLE,
-    description: DESCRIPTION,
-    images: [`${SITE_URL}/about.png`],
-  },
 };
 
 export const viewport: Viewport = {

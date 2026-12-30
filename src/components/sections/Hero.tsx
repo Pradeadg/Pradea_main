@@ -7,15 +7,9 @@ import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
-    <section id="hero" className={styles.hero} aria-labelledby="hero-heading">
+    <section id="hero" className={styles.hero}>
       <div className={`container ${styles.container}`}>
-        <p className={styles.tag}>
-          <span>{profile.eyebrowLeft}</span>
-          <span aria-hidden="true" className={styles.dot}>
-            ·
-          </span>
-          <span>{profile.eyebrowRight}</span>
-        </p>
+        <p className={styles.tag}>{profile.name} · <span>{profile.role}</span></p>
         <h1
           id="hero-heading"
           className={styles.headline}
@@ -32,17 +26,15 @@ export default function Hero() {
             </span>
           </span>
         </h1>
-        <div className={styles.bottom}>
+        <div>
           <p className={styles.sub}>
-            <WordReveal text={profile.intro} />
+            <WordReveal text={profile.hero.description} />
           </p>
+          <p className={styles.experience}>{profile.hero.experience}</p>
           <div className={styles.actions}>
             <SmartBtn href="#work" size="lg">
               View Selected Work
             </SmartBtn>
-            <a className={styles.textLink} href={MOVED_SECTION_LINKS.contact}>
-              Get in Touch
-            </a>
             <a
               className={styles.textLink}
               href={profile.resume}
@@ -50,16 +42,16 @@ export default function Hero() {
             >
               Download CV
             </a>
+            <a className={styles.textLink} href={MOVED_SECTION_LINKS.contact}>Contact</a>
           </div>
         </div>
         <div className={styles.caption}>
-          <span>{profile.name}</span>
           <span className={styles.availabilityBadge}>
             <span className={styles.availabilityDot} aria-hidden="true" />
-            <span>{profile.availabilityText}</span>
+            <span>{profile.hero.availability}</span>
           </span>
           <span>
-            {profile.locationShort} · {profile.timezone}
+            {profile.eyebrowLeft} · {profile.locationShort}
           </span>
         </div>
       </div>

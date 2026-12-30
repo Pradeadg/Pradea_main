@@ -36,6 +36,11 @@ export const profile = {
   resume: "/Adam_Teja_CV_2026.pdf",
   eyebrowLeft: "Co-founder, Anvieo",
   eyebrowRight: "Bogor, Indonesia",
+  hero: {
+    description: "I design intuitive digital experiences for SaaS, enterprise systems, and e-commerce.",
+    experience: "7+ years in creative design · UI/UX since 2024",
+    availability: "Open to remote roles",
+  },
   headline: "From user research to shipped products.",
   intro:
     "I’m a Product & UI/UX Designer with 7+ years in creative design and a focus on UI/UX since 2024. I design in Figma and build with Next.js, Tailwind CSS, and Supabase, so handoff stays clean.",

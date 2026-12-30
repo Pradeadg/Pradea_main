@@ -96,7 +96,7 @@ export default function ParticleText({
       ctx.fillText(text, 32, 32);
       const pixels = ctx.getImageData(0, 0, width, height).data;
       particles = [];
-      const step = Math.max(2, Math.sqrt((width * size) / 1800));
+      const step = Math.min(3, Math.max(2, size / 20));
       for (let y = 0; y < height; y += step)
         for (let x = 0; x < width; x += step) {
           if (pixels[(Math.floor(y) * width + Math.floor(x)) * 4 + 3] > 100)

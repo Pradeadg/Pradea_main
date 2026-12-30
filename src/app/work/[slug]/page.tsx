@@ -17,9 +17,9 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getRoutableWork().find((w) => w.slug === slug);
   if (!item) return { title: "Case Study Not Found — Adam Teja" };
+  const { pageMetadata } = await import("@/config/siteUrl");
   return {
-    title: `${item.title} — Case Study | Adam Teja`,
-    description: item.tagline,
+    ...pageMetadata(`/work/${slug}`, `${item.title} — Case Study | Adam Teja`, item.tagline),
     robots: item.archived ? { index: false } : undefined,
   };
 }

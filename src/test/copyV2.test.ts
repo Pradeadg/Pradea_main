@@ -16,6 +16,7 @@ import {
   createWhatsAppUrl,
   FULL_TIME_CONTACT_OPTION,
 } from "../data/contact.ts";
+import { pageMetadata, resolveSiteUrl } from "../config/siteUrl.ts";
 import { NAV } from "../data/site.ts";
 import { getAIResponse } from "../components/ai-bot/knowledgeBase.ts";
 
@@ -73,8 +74,13 @@ const bannedTerms = [
   "Mastered Competencies",
 ];
 
+const approvedDescription = "I design intuitive digital experiences for SaaS, enterprise systems, and e-commerce.";
+check(profile.hero.description === approvedDescription, "Req 36: exact approved Hero description");
 for (const file of activeFiles) {
-  const src = read(file);
+  // Only this approved sentence may mention enterprise systems.
+  const src = file === "src/data/profile.ts"
+    ? read(file).replace(approvedDescription, "")
+    : read(file);
   for (const term of bannedTerms) {
     check(
       !src.toLowerCase().includes(term.toLowerCase()),
@@ -96,11 +102,22 @@ check(
   ),
   "SEO: layout.tsx has exact Copy v2 meta description",
 );
-check(layoutSrc.includes("NEXT_PUBLIC_SITE_URL"), "SEO: layout.tsx uses NEXT_PUBLIC_SITE_URL");
-check(layoutSrc.includes('locale: "en_US"'), "SEO: layout.tsx sets og:locale en_US");
+const seo = read("src/config/siteUrl.ts");
+for (const value of [undefined, "invalid", "http://localhost:3000", "https://wrong.example", "https://pradeaiklan.vercel.app/"]) {
+  check(resolveSiteUrl(value, false) === "https://pradeaiklan.vercel.app", "Production origin " + value);
+}
+check(resolveSiteUrl(undefined, true) === "http://localhost:3000" &&
+  resolveSiteUrl("http://localhost:4010/", true) === "http://localhost:4010", "Development origin");
+const study = pageMetadata("/work/fazch", "FAZCH", "Mobile shopping");
+check(String(study.alternates?.canonical).endsWith("/work/fazch") &&
+  study.openGraph?.url === study.alternates?.canonical &&
+  study.twitter?.title === "FAZCH" && study.openGraph?.description === "Mobile shopping",
+  "Req 36: case study metadata stays route-specific");
+check(layoutSrc.includes("pageMetadata(") && seo.includes("NEXT_PUBLIC_SITE_URL"), "SEO: layout.tsx uses NEXT_PUBLIC_SITE_URL");
+check(seo.includes('locale: "en_US"'), "SEO: shared metadata sets og:locale en_US");
 check(
-  layoutSrc.includes('alt: "Adam Teja Diwangsa, Product & UI/UX Designer"'),
-  "SEO: layout.tsx sets og:image:alt",
+  seo.includes('alt: "Adam Teja Diwangsa, Product & UI/UX Designer"'),
+  "SEO: shared metadata sets og:image:alt",
 );
 check(layoutSrc.includes('"@type": "Person"'), "SEO: layout.tsx embeds Person JSON-LD");
 check(
@@ -112,31 +129,35 @@ check(
 const sitemapSrc = read("src/app/sitemap.ts");
 const robotsSrc = read("src/app/robots.ts");
 check(
-  sitemapSrc.includes("NEXT_PUBLIC_SITE_URL") && sitemapSrc.includes('dynamic = "force-static"'),
+  sitemapSrc.includes('import { SITE_URL } from "@/config/siteUrl"') && sitemapSrc.includes('dynamic = "force-static"'),
   "SEO: sitemap.ts uses NEXT_PUBLIC_SITE_URL and is static-export compatible",
 );
 check(
-  robotsSrc.includes("NEXT_PUBLIC_SITE_URL") && robotsSrc.includes('dynamic = "force-static"'),
+  robotsSrc.includes('import { SITE_URL } from "@/config/siteUrl"') && robotsSrc.includes('dynamic = "force-static"'),
   "SEO: robots.ts uses NEXT_PUBLIC_SITE_URL and is static-export compatible",
 );
 
 // 3. Hero, Nav, Marquee, About
 check(
   NAV.map((n) => n.label).join(",") ===
-    (process.env.NEXT_PUBLIC_SERVICES === "false"
-      ? "Work,About,Contact"
-      : "Work,About,Services,Contact"),
-  "Nav: omits Approach and conditionally includes Services",
+    "Work,Experience,About,Resume,Contact" &&
+    read("src/components/sections/Footer.tsx").includes("FEATURES.services &&"),
+  "Nav: primary links and flag-controlled Services in footer",
 );
 check(
   profile.availabilityText === "Open to remote Product & UI/UX roles",
-  "Hero: status chip matches Copy v2",
+  "Shared availability remains unchanged",
 );
 check(
   profile.headline === "From user research to shipped products.",
   "Hero: H1 matches Copy v2 without name",
 );
 const heroSrc = read("src/components/sections/Hero.tsx");
+check(profile.hero.experience === "7+ years in creative design · UI/UX since 2024" &&
+  profile.hero.availability === "Open to remote roles" &&
+  heroSrc.indexOf("View Selected Work") < heroSrc.indexOf("Download CV") &&
+  heroSrc.indexOf("Download CV") < heroSrc.indexOf(">Contact</a>"),
+  "Req 36: Hero experience, availability and CTA order");
 check(
   heroSrc.includes("aria-label={profile.headline}") &&
     heroSrc.includes('<ParticleText text="shipped" />') &&
@@ -159,6 +180,13 @@ check(
   ),
   "Tools: Daily badge marked on Figma, FigJam, Notion, Next.js, TypeScript, Supabase, AWS Kiro",
 );
+
+const career = read("src/components/sections/Experience.tsx");
+check(career.includes("jobs(experience.slice(0, 3))") && career.includes("jobs(experience.slice(3))") &&
+  !career.includes(" open=") && ["role", "company", "dates", "employmentType", "location", "description", "outcomes", "tools"]
+    .every(field => career.includes("job." + field)), "Req 38: 3+4 closed disclosures retain every job field");
+check(experience.filter(job => job.company === "Self-employed").map(job => job.dates.slice(0, 8)).join() ===
+  "Nov 2024,Nov 2019", "Req 38: distinct freelance periods");
 
 // 5. Experience & Verified Credentials
 check(experience.length === 7, "Experience: 7 LinkedIn entries (2018 – Present)");
