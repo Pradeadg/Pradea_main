@@ -17,7 +17,7 @@ export default function Skills() {
           <div className="sectionHeading">
             <h2 id="skills-heading">What I do, and what I build with</h2>
             <p>
-              Seven years in creative design, with a focus on UI/UX and product
+              Creative design since 2018, with a focus on UI/UX and product
               design since 2024.
             </p>
           </div>

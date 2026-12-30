@@ -112,20 +112,18 @@ export const toolCategories: readonly ToolCategory[] = [
 ];
 
 export const brandMotionTools: readonly string[] = [
-  "Illustrator",
   "Photoshop",
   "After Effects",
   "Premiere Pro",
-  "CorelDRAW",
   "Canva Pro",
   "CapCut",
 ];
 
 export const exploredTools: readonly string[] = [
-  "Adobe XD",
+  "Illustrator",
 ];
 
-export const earlierTools: readonly string[] = ["CorelDRAW"];
+export const earlierTools: readonly string[] = ["Adobe XD", "CorelDRAW"];
 
 export const tools = toolCategories.flatMap((cat) =>
   cat.tools.map((t) => [t.name, t.role] as const),

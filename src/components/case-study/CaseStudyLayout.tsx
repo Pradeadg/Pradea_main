@@ -241,7 +241,7 @@ const ANVIEO_TOC: TocItem[] = [
 const STANDARD_TOC: TocItem[] = [
   { id: "problem", label: "01. The Challenge" },
   { id: "solution", label: "02. Design Solution" },
-  { id: "outcomes", label: "03. Measurable Impact" },
+  { id: "outcomes", label: "03. Design Focus" },
   { id: "capabilities", label: "04. Key Capabilities" },
   { id: "deliverables", label: "05. Deliverables" },
 ];
@@ -607,7 +607,7 @@ export default function CaseStudyLayout({
                       <p>{item.solution}</p>
                       <div className={styles.placeholderSingle}>
                         <PlaceholderFrame
-                          caption={`${item.title} — Solution & Screen Preview`}
+                          caption={`${item.title} — Design approach`}
                         />
                       </div>
                     </section>
@@ -615,7 +615,7 @@ export default function CaseStudyLayout({
 
                   <ScrollReveal>
                     <section id="outcomes" className={styles.section}>
-                      <h2>03 — Measurable Impact</h2>
+                      <h2>03 — Design Focus</h2>
                       <div className={styles.outcomesStack}>
                         {item.metrics.map((metric) => (
                           <div

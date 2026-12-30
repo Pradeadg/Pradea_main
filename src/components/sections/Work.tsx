@@ -23,8 +23,7 @@ export default function Work() {
               &amp; Digital Products
             </h2>
             <p>
-              Selected digital products, SaaS workflows, and scalable design
-              architecture.
+              An e-commerce storefront and a credit review concept.
             </p>
           </div>
         </ScrollReveal>

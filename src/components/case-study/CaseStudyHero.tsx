@@ -64,7 +64,7 @@ export default function CaseStudyHero({
               <p>I designed, built and shipped FAZCH on my own.</p>
               <p>Families compare sizes on mobile. The owner publishes collections.</p>
               <p>I grouped sizes with colors and added a publishing preview.</p>
-              <p className={styles.limit}>I reviewed the storefront and variants. Checkout was not tested.</p>
+              <p className={styles.limit}>I reviewed the storefront and variants. Live checkout remains unverified.</p>
               <a className={styles.jump} href="#overview">Detailed design process ↓</a>
             </div>
             <StoreCapture view="product" />

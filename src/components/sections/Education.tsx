@@ -9,9 +9,9 @@ import styles from "./Sections.module.css";
 
 const GROUPS: readonly CredentialGroup[] = [
   "Featured",
-  "Digdaya x Hackathon",
   "Design & Product",
   "Build & AI",
+  "Digdaya x Hackathon",
   "Foundation",
 ];
 
@@ -38,7 +38,10 @@ export default function Education() {
         </ScrollReveal>
         <div className={styles.credentialGroups}>
           {GROUPS.map((groupName) => {
-            const items = education.filter((item) => item.group === groupName);
+            const items = education.filter((item) =>
+              item.group === groupName &&
+              !["cred-dicoding-pm", "cred-dicoding-genai", "cred-dicoding-dl", "cred-digdaya-essential"].includes(item.id)
+            );
             if (!items.length) return null;
             return (
               <div key={groupName} className={styles.credentialGroupBlock}>

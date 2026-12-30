@@ -49,7 +49,7 @@ assert(PERSONAL_INFO.alias === "Pradea", "PERSONAL_INFO.alias is 'Pradea'");
 assert(PERSONAL_INFO.role === "Product & UI/UX Designer", "PERSONAL_INFO.role is 'Product & UI/UX Designer'");
 assert(PERSONAL_INFO.location.includes("Bogor"), "PERSONAL_INFO.location specifies Bogor");
 assert(
-  PERSONAL_INFO.tagline === "Crafting High-Conversion Digital Products & Scalable Design Systems with Kinetic Elegance.",
+  PERSONAL_INFO.tagline === "I design product workflows and built FAZCH with AI-assisted development.",
   "PERSONAL_INFO.tagline matches verified headline copy"
 );
 

@@ -74,13 +74,10 @@ const bannedTerms = [
   "Mastered Competencies",
 ];
 
-const approvedDescription = "I design intuitive digital experiences for SaaS, enterprise systems, and e-commerce.";
-check(profile.hero.description === approvedDescription, "Req 36: exact approved Hero description");
+const approvedDescription = "I design product workflows and built FAZCH with AI-assisted development.";
+check(profile.hero.description === approvedDescription, "Req 44: exact approved Hero description");
 for (const file of activeFiles) {
-  // Only this approved sentence may mention enterprise systems.
-  const src = file === "src/data/profile.ts"
-    ? read(file).replace(approvedDescription, "")
-    : read(file);
+  const src = read(file);
   for (const term of bannedTerms) {
     check(
       !src.toLowerCase().includes(term.toLowerCase()),
@@ -176,9 +173,9 @@ check(skillGroups.length === 4 && skillGroups[3].secondary === true, "Skills: 4 
 const dailyTools = toolCategories.flatMap((c) => c.tools).filter((t) => t.daily).map((t) => t.name);
 check(
   ["Figma", "FigJam", "Notion", "Next.js", "TypeScript / JavaScript", "Supabase", "AWS Kiro"].every((t) =>
-    dailyTools.includes(t),
+    dailyTools.length === 0 && toolCategories.some(c => c.tools.some(tool => tool.name === t)),
   ),
-  "Tools: Daily badge marked on Figma, FigJam, Notion, Next.js, TypeScript, Supabase, AWS Kiro",
+  "Tools: no unverified Daily badges, retain Figma, FigJam, Notion, Next.js, TypeScript, Supabase, AWS Kiro",
 );
 
 const career = read("src/components/sections/Experience.tsx");
@@ -334,12 +331,32 @@ for (const asset of [
 }
 
 const workTs = read("src/data/work.ts");
+check(JSON.stringify(experience.map(job => [job.dates, job.role, job.company])) === JSON.stringify([
+  ["Apr 2026 – Present", "Co-founder & Product Designer", "Anvieo"],
+  ["Nov 2024 – Present", "Product & UI/UX Designer", "Self-employed"],
+  ["Oct 2024 – Present", "Creative Designer", "PT Shin Teknologi Indonesia"],
+  ["Nov 2019 – Nov 2024", "Graphic Designer", "Self-employed"],
+  ["Jun 2022 – Aug 2024", "Graphic Designer", "Dika’s Studio"],
+  ["Jan 2019 – Jan 2022", "Graphic Designer", "PT S.I.P Media"],
+  ["Jul 2018 – Jan 2019", "Graphic Designer", "PT Corona Promo"],
+]), "Req 41: all seven approved dates, titles and employers remain exact");
+const claims = ["work", "profile", "portfolioData", "experience", "fazch", "services", "skills"]
+  .map(name => read("src/data/" + name + ".ts")).join("\n");
+check(!/34\.5|98\.8|86\.5|94\.2|68%|250K|73K|150\+|80\+|100\+|Runner-Up|Brand Recall|under 2 seconds|25 minutes|52 unit|high-conversion/i.test(claims),
+  "Req 40: no unsupported performance, audience, attribution or test claims");
+check(experience.every(job => job.outcomes.length > 0 && job.outcomes.length <= 2 &&
+  !job.outcomes.includes(job.description)), "Req 41: concise, distinct experience details");
+check(profile.hero.description.includes("FAZCH") && profile.hero.description.includes("AI-assisted") &&
+  profile.role.startsWith("Product"), "Req 44: product design and flagship visible in hero copy");
+check(read("src/components/case-study/CaseStudyHero.tsx").includes("Live checkout remains unverified") &&
+  !read("src/components/case-study/CaseStudyLayout.tsx").includes("Measurable Impact"),
+  "Req 43: distinguish live checkout from synthetic checks and scope from impact");
 check(
   workTs.includes('slug: "anvieo"') &&
-    workTs.includes("64+ million") &&
+    !workTs.includes("64+ million") && workTs.includes("Staff and shifts") &&
     workTs.includes("PT Pixel Perdana Jaya") &&
     workTs.includes("HR-First SaaS"),
-  "Anvieo data: includes /work/anvieo, Kemenkop UKM macro stat, PT Pixel Perdana Jaya, and HR-First SaaS",
+  "Anvieo data: includes /work/anvieo, HR scope instead of macro stat, PT Pixel Perdana Jaya, and HR-First SaaS",
 );
 
 const caseStudyLayoutSrc = read("src/components/case-study/CaseStudyLayout.tsx");

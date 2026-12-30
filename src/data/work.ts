@@ -315,12 +315,12 @@ export const WORK_ITEMS: WorkItem[] = [
         heading: "Separating what we observed from what we are testing next.",
         findings: [
           "Daily updates are fragmented across chat threads, ad-hoc spreadsheets, and manual notes.",
-          "I reduced the fields shown during registration and deferred secondary modules.",
+          "I focused registration on essential fields and deferred secondary modules.",
           "We chose staff and shifts as the starting point for the general SaaS workspace.",
         ],
         hypotheses: [
-          "Launching general SaaS with an HR-first entry (employees, attendance, shifts, leave) reduces setup friction and gives owners an immediate daily habit.",
-          "Embedding GARDA directly inside operational screens helps non-technical owners ask plain questions and act faster.",
+          "Would starting with staff, attendance and leave make setup easier?",
+          "Would in-context GARDA chat help owners ask about the current task?",
         ],
       },
       exploration: {
@@ -358,7 +358,7 @@ export const WORK_ITEMS: WorkItem[] = [
           {
             number: "01",
             problem:
-              "Exposing full ERP modules on day one overwhelmed first-time MSME owners and slowed engineering delivery.",
+              "Which modules should owners see when they first open the workspace?",
             response:
               "Scoped the general SaaS navigation to HR-first workflows while preserving modular expansion through tenant-driven Dynamic UI.",
           },
@@ -372,7 +372,7 @@ export const WORK_ITEMS: WorkItem[] = [
           {
             number: "03",
             problem:
-              "Detached AI chat sidebars forced owners to re-explain context before getting a useful operational answer.",
+              "A separate chat panel lacks context about the current task.",
             response:
               "Embedded GARDA Chat directly inside operational views with pre-scoped context and 1-click follow-up actions.",
           },
@@ -941,7 +941,7 @@ export const WORK_ITEMS: WorkItem[] = [
       currentStatus: {
         heading: "Where the concept stands today.",
         statusBadge: "Concept Case Study · In Exploration (Logic & UI System)",
-        body: "The core decision logic system—risk score segmentation, AI confidence thresholds, four-quadrant matrix, automation guardrails, role permission matrix, five-branch decision tree, and five-level information architecture—has been designed and stress-tested against edge-case branches. The dashboard visual system and remaining UI states are progressing iteratively.",
+        body: "I mapped risk bands, confidence thresholds, role permissions and override paths. The dashboard is a design concept. Validation with risk analysts is still pending.",
       },
       nextSteps: {
         heading: "Validation milestones needed next.",
