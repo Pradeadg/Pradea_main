@@ -117,7 +117,7 @@ export const fazch: WorkItem = {
   productUrl: "https://fazchnew.vercel.app/",
   media: {
     kind: "image",
-    ref: "/projects/fazch/fazch-cover.png",
+    ref: "/projects/fazch/fazch-cover.webp",
     alt: "FAZCH fashion storefront for men and children",
   },
   caseStudyHref: "/work/fazch",

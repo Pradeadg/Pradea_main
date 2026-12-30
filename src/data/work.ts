@@ -575,7 +575,7 @@ export const WORK_ITEMS: WorkItem[] = [
     ],
     media: {
       kind: "image",
-      ref: "/projects/credit-risk/credit-risk-overview.png",
+      ref: "/projects/credit-risk/credit-risk-overview.webp",
     },
     caseStudyHref: "/work/credit-risk-management",
     features: [
