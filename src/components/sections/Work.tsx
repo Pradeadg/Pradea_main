@@ -31,7 +31,17 @@ export default function Work() {
           <div className={styles.list}>
             {work.map(({ item, index }) => (
               <ScrollReveal slow key={item.slug}>
-                <WorkCard item={item} index={index} />
+                <WorkCard
+                  item={item.slug === "fazch" ? {
+                    ...item,
+                    media: {
+                      kind: "image",
+                      ref: "/projects/fazch/catalog-cover.webp",
+                      alt: "FAZCH storefront catalog with product filters and a grid of clothing",
+                    },
+                  } : item}
+                  index={index}
+                />
               </ScrollReveal>
             ))}
           </div>

@@ -457,3 +457,14 @@ Audit saja pada portfolio-refresh 53a7fcd. Ketentuan Run 1–3 tetap berlaku. Ti
 ## Persetujuan Final Run Adam
 
 Implementasi Req 45–49 disetujui hanya untuk Git Preview portfolio-refresh. CV Inggris satu kolom, PDF dan DOCX, dua cover Home, H1 About dan kartu sosial 1200×630. Contact menjadi bagian pertama /services dengan #contact tetap, tautan Explore freelance services ↓ menuju #services di bawahnya hanya bila layanan aktif. Pertahankan form, tautan penawaran, fokus dan reduced motion. Uji kedua flag. Uji manusia dan pelaksanaan rilis produksi tetap di luar izin.
+
+## Dua revisi setelah e6e3647 — disetujui Adam
+
+Hanya Req 45 dan 48 diperbarui. CV dua halaman mengikuti referensi asli sebelum Final Run, satu alur ATS, tujuh peran dan periode dari situs, tanpa metrik tak terbukti. Home FAZCH memakai artwork bersih dari Git, WebP 2400×1800 maksimal sasaran 400 KB tanpa bingkai atau penempatan khusus. Pertahankan studi kasus dan Credit Risk. Uji empat ukuran, dua ekstraktor, unduhan dan transfer. Hanya preview portfolio-refresh diizinkan.
+
+### Bukti dua revisi • baseline e6e3647
+
+- [x] Req 45 • Word dan PDF dua halaman. pypdf dan PDFium cocok dengan teks Word setelah normalisasi spasi. Tujuh pekerjaan cocok, dua URL HTTP 200 dan unduhan Hero identik di empat ukuran.
+- [x] Req 48 • Home memakai katalog dari 5b75059, 2400×1800 WebP 195.264 byte. Transfer lokal 366.446 → 195.564 byte. Kotak gambar, tinggi kartu, Credit Risk dan studi kasus tetap. Versi awal f5f45ea sudah berisi perangkat, sehingga pemulihan memakai katalog asli tanpa bingkai.
+- [x] Typecheck, lint (13 peringatan), tes, build, keyboard, sentuh, reduced motion, navigasi, Contact, metadata dan perbandingan 1440×900, 768×1024, 390×844, 320×568. Bukti di final-refinements-b513c4806c194bc5baaa04df9b1f0cfe.
+- [ ] Tinjauan manusia pada perangkat nyata, validasi perekrut dan ATS eksternal. Bukti checkout tetap ditunda. Rilis produksi perlu persetujuan terpisah.

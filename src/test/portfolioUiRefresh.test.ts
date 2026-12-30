@@ -251,5 +251,15 @@ const social = read("src/config/siteUrl.ts");
 assert(["/social-preview.png", "summary_large_image", "width: 1200", "height: 630"].every(value => social.includes(value)),
   "Final: large social card dimensions and URL");
 
+const catalogPath = "/projects/fazch/catalog-cover.webp";
+const catalog = fs.readFileSync(path.join(root, "public", catalogPath));
+assert(read("src/components/sections/Work.tsx").includes(catalogPath) &&
+  catalog.toString("ascii", 8, 16) === "WEBPVP8 " && catalog.length <= 400000 &&
+  catalog.readUInt16LE(26) === 2400 && catalog.readUInt16LE(28) === 1800,
+  "Home: 4:3 FAZCH catalog cover stays within the WebP budget");
+assert(fs.readFileSync(path.join(root, "public", "Adam_Teja_CV_2026.pdf"))
+  .equals(fs.readFileSync(path.join(root, "public", "CV 2026.pdf"))),
+  "CV: both public URLs serve the same PDF");
+
 console.log(`\n=== Portfolio UI Refresh Suite: ${passed} passed, ${failed} failed ===`);
 if (failed > 0) process.exit(1);
