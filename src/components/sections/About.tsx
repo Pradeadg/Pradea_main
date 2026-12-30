@@ -12,9 +12,9 @@ export default function About() {
         <p className="eyebrow">About</p>
         <div className={styles.aboutGrid}>
           <ScrollReveal>
-            <h2 id="about-heading" className={styles.aboutTitle}>
+            <h1 id="about-heading" className={styles.aboutTitle}>
               {profile.aboutTitle}
-            </h2>
+            </h1>
             <p className={styles.quote}>{profile.aboutClosingCta}</p>
             <div className={styles.aboutActions}>
               <SmartBtn href={MOVED_SECTION_LINKS.contact} variant="soft">

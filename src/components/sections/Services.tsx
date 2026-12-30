@@ -25,9 +25,9 @@ export default function Services() {
       aria-labelledby="services-heading"
     >
       <div className="container">
-        <h1 className={`largeHeading ${styles.heading}`} id="services-heading">
+        <h2 className={`largeHeading ${styles.heading}`} id="services-heading">
           Also available for freelance
-        </h1>
+        </h2>
         <div className={styles.grid}>
           {services.map((service) => (
             <ScrollReveal key={service.id}>

@@ -235,5 +235,21 @@ assert(
   "Req 30: both sections move to Services while Contact remains independent of the Services flag",
 );
 
+const contactSection = read("src/components/sections/Contact.tsx");
+assert(servicesPage.indexOf("<Contact />") < servicesPage.indexOf("<Services />") &&
+  contactSection.includes('headingId="contact-heading" pageHeading>') &&
+  contactSection.includes('href="#services"') && contactSection.includes('Explore freelance services ↓') &&
+  contactSection.includes("FEATURES.services &&") &&
+  read("src/components/sections/Services.tsx").includes('href="#contact"'),
+  "Final: Contact leads, flag gates exploration, offers return to Contact");
+assert(read("src/components/sections/About.tsx").includes('<h1 id="about-heading" className={styles.aboutTitle}>'),
+  "Final: About preserves title styling on H1");
+for (const asset of ["social-preview.png", "projects/fazch/fazch-cover.webp", "projects/credit-risk/credit-risk-overview.webp", "Adam_Teja_CV_2026.pdf"]) {
+  assert(fs.statSync(path.join(root, "public", asset)).size > 0, "Final: " + asset);
+}
+const social = read("src/config/siteUrl.ts");
+assert(["/social-preview.png", "summary_large_image", "width: 1200", "height: 630"].every(value => social.includes(value)),
+  "Final: large social card dimensions and URL");
+
 console.log(`\n=== Portfolio UI Refresh Suite: ${passed} passed, ${failed} failed ===`);
 if (failed > 0) process.exit(1);

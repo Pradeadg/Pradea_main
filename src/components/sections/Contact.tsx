@@ -124,7 +124,7 @@ export default function Contact() {
       <div className="container">
         <p className="eyebrow">Contact</p>
         <div className={styles.grid}>
-          <ContactLead headingId="contact-heading" pageHeading={!FEATURES.services}>
+          <ContactLead headingId="contact-heading" pageHeading>
             <div className={styles.contactList}>
               <a
                 href={`https://wa.me/${profile.whatsapp}`}
@@ -181,6 +181,11 @@ export default function Contact() {
             <p className={styles.location}>
               {profile.location} · {profile.timezone}
             </p>
+            {FEATURES.services && (
+              <a className={styles.explore} href="#services">
+                Explore freelance services ↓
+              </a>
+            )}
           </ContactLead>
           <ScrollReveal delay={1}>
             <form className={styles.form} onSubmit={submit} noValidate>

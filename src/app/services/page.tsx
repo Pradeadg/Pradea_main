@@ -21,8 +21,8 @@ export default function ServicesPage() {
       <Nav />
       <div className="scroll-layer">
         <main id="main-content">
-          {FEATURES.services && <Services />}
           <Contact />
+          {FEATURES.services && <Services />}
         </main>
         <Footer />
       </div>
