@@ -530,3 +530,31 @@ Satu identitas utama Product & UI/UX Designer. AI sebagai cara kerja. Pertahanka
 ## Keputusan akhir Adam — Run 3
 
 Grup 29–33 disetujui untuk implementasi dan Git Preview hanya di portfolio-refresh. Keputusan ini menggantikan status pending dan ketentuan copy lama yang bertentangan. Hapus metrik rekaan AI dan klaim tanpa bukti di seluruh permukaan termasuk arsip, metadata dan navigasi. Jabatan serta tanggal situs menjadi acuan. Jangan ubah PDF. Pertahankan desain, kepemilikan tunggal FAZCH, Product Designer & AI-Assisted Developer, Pre-launch dan batas checkout. Gambar sosial baru ditunda hingga persiapan rilis. Tanpa merge atau perubahan produksi.
+
+## 16. Final Run — Rancangan dan checklist
+
+Audit saja pada portfolio-refresh 53a7fcd. Ketentuan Run 1–3 tetap berlaku. Tidak ada izin implementasi, perubahan PDF atau aset, merge, publikasi atau deploy. Seluruh langkah berikut berupa usulan.
+
+### 16.1 · Req 45 — Sinkronisasi CV dan ATS
+
+- [ ] Satu kolom dengan urutan identitas profesional, ringkasan, kompetensi, pengalaman, proyek dan pendidikan. Simpan kontak sebagai teks. Hindari tabel tata letak, ikon tunggal, pemenggalan kata dan elemen penting di header.
+
+### 16.2 · Req 46 — Preview sosial
+
+- [ ] Usulan gambar 1200×630, latar #141414, tulisan #dedede, aksen #c2a8ff, margin 72 px, identitas kiri dan potret berizin kanan. Pertahankan /about.png saat audit.
+
+### 16.3 · Req 47 — Uji pemahaman recruiter
+
+- [ ] Mulai dari Home tanpa petunjuk. Catat jawaban spontan, waktu dan hambatan. Jangan menyimpulkan data pengguna dari simulasi.
+
+### 16.4 · Req 48 — QA kandidat rilis
+
+- [ ] Pertahankan layout. Usulkan koreksi semantik About dan evaluasi bobot gambar secara terpisah. Bandingkan sebelum dan sesudah, ukur di jaringan representatif.
+
+### 16.5 · Req 49 — Keputusan rilis dan pemulihan
+
+- [ ] Pisahkan persetujuan implementasi, rilis dan pemulihan. Simpan referensi deployment dan SHA sebelum rilis. Tidak ada bypass proteksi, force push atau perubahan konfigurasi tersirat.
+
+## Persetujuan Final Run Adam
+
+Implementasi Req 45–49 disetujui hanya untuk Git Preview portfolio-refresh. CV Inggris satu kolom, PDF dan DOCX, dua cover Home, H1 About dan kartu sosial 1200×630. Contact menjadi bagian pertama /services dengan #contact tetap, tautan Explore freelance services ↓ menuju #services di bawahnya hanya bila layanan aktif. Pertahankan form, tautan penawaran, fokus dan reduced motion. Uji kedua flag. Uji manusia dan pelaksanaan rilis produksi tetap di luar izin.

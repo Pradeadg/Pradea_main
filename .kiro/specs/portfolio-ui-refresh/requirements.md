@@ -517,3 +517,41 @@ Pertahankan tata letak Run 1 dan 2. Dalam simulasi 30 detik catat apakah peran d
 ## Keputusan akhir Adam — Run 3
 
 Grup 29–33 disetujui untuk implementasi dan Git Preview hanya di portfolio-refresh. Keputusan ini menggantikan status pending dan ketentuan copy lama yang bertentangan. Hapus metrik rekaan AI dan klaim tanpa bukti di seluruh permukaan termasuk arsip, metadata dan navigasi. Jabatan serta tanggal situs menjadi acuan. Jangan ubah PDF. Pertahankan desain, kepemilikan tunggal FAZCH, Product Designer & AI-Assisted Developer, Pre-launch dan batas checkout. Gambar sosial baru ditunda hingga persiapan rilis. Tanpa merge atau perubahan produksi.
+
+## Final Run — Kriteria kesiapan rilis
+
+Audit saja pada portfolio-refresh 53a7fcd. Ketentuan Run 1–3 tetap berlaku. Tidak ada izin implementasi, perubahan PDF atau aset, merge, publikasi atau deploy. Seluruh langkah berikut berupa usulan.
+
+### Requirement 45 — Sinkronisasi CV dan ATS
+
+#### Acceptance Criteria
+
+Jadikan tujuh entri situs acuan perusahaan, jabatan, bulan, status dan periode paralel. Bedakan desain sejak 2018, fokus UI/UX sejak 2024 dan kemampuan implementasi berbantuan AI. Jangan memulihkan angka tanpa bukti.
+
+### Requirement 46 — Preview sosial
+
+#### Acceptance Criteria
+
+Semua sembilan rute memiliki canonical dan og:url setara pada origin yang disetujui, judul, deskripsi dan alt relevan. Pertahankan delapan URL sitemap dan noindex Ngelola.
+
+### Requirement 47 — Uji pemahaman recruiter
+
+#### Acceptance Criteria
+
+Catat terpisah simulasi dan respons manusia. Dalam 30 detik uji apakah peran utama, kontribusi pribadi, status FAZCH dan akses CV atau kontak dapat dikenali.
+
+### Requirement 48 — QA kandidat rilis
+
+#### Acceptance Criteria
+
+Uji sembilan rute pada 1440×900, 768×1024, 390×844 dan 320×568. Satu H1 per rute, tanpa overflow atau error baru. Catat masalah About, tautan, fokus, kontras, sentuh, reduced motion dan transfer jaringan.
+
+### Requirement 49 — Keputusan rilis dan pemulihan
+
+#### Acceptance Criteria
+
+Validasi SHA, diff, aturan branch, target produksi Vercel, domain, variabel dan deployment terakhir yang sehat. HOLD bila kandidat berubah tanpa QA, ada penghambat terbuka atau persetujuan belum ada.
+
+## Persetujuan Final Run Adam
+
+Implementasi Req 45–49 disetujui hanya untuk Git Preview portfolio-refresh. CV Inggris satu kolom, PDF dan DOCX, dua cover Home, H1 About dan kartu sosial 1200×630. Contact menjadi bagian pertama /services dengan #contact tetap, tautan Explore freelance services ↓ menuju #services di bawahnya hanya bila layanan aktif. Pertahankan form, tautan penawaran, fokus dan reduced motion. Uji kedua flag. Uji manusia dan pelaksanaan rilis produksi tetap di luar izin.

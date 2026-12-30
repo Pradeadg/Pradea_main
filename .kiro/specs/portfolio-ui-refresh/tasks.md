@@ -427,3 +427,33 @@ Grup 29–33 disetujui untuk implementasi dan Git Preview hanya di portfolio-ref
 - 31. Rakamin, UX, Kiro, front-end, Digdaya Practitioner dan pendidikan dasar tampil. Empat entri sekunder disimpan di data. Enam halaman Dicoding memuat nama dan kursus terkait. Rakamin dan Digdaya tetap catatan pemilik, tanpa lencana terverifikasi. Bukti penghargaan tim tidak dipakai.
 - 32–33. Enam narasi diperbarui. Simulasi 30 detik pada empat ukuran menunjukkan peran dan FAZCH di Hero, lalu status dan keputusan lewat CTA. Bukan uji recruiter. Header About tetap H2 seperti baseline. OG 731×731 dipertahankan. Untuk rilis, siapkan 1200×630 dengan nama, peran dan visual berizin di area aman serta periksa kontras dan crop.
 - Typecheck, lint (13 peringatan), tes termasuk 47 UI dan 529 copy, build, 36 kombinasi rute dan ukuran tanpa overflow horizontal, dua mode gerak, zoom 200%, Resume dan Contact sembilan rute lulus. Bukti lokal di Perbandingan.zip dan QA.zip. Validasi perangkat fisik, checkout, izin publikasi aset baru dan persetujuan produksi tidak termasuk.
+
+## Final Run — Implementasi preview dan tindak lanjut
+
+Audit saja pada portfolio-refresh 53a7fcd. Ketentuan Run 1–3 tetap berlaku. Tidak ada izin implementasi, perubahan PDF atau aset, merge, publikasi atau deploy. Seluruh langkah berikut berupa usulan.
+
+### Group 34 · Req 45 — Sinkronisasi CV dan ATS
+
+- [x] 34.1 CV Inggris satu kolom, DOCX dan PDF, tujuh peran, render Word, dua parser dan unduhan lokal cocok.
+
+### Group 35 · Req 46 — Preview sosial
+
+- [x] 35.1 Potret berizin dan kartu 1200×630, MIME lokal, OG dan Twitter sembilan rute teruji.
+- [ ] 35.2 Periksa cache crawler saat aset tersedia di domain publik.
+
+### Group 36 · Req 47 — Uji pemahaman recruiter
+
+- [ ] 36.1 Menunggu persetujuan Adam. Uji ponsel dan desktop dengan peserta yang setuju. Simpan temuan anonim dan minta keputusan Adam atas hambatan.
+
+### Group 37 · Req 48 — QA kandidat rilis
+
+- [x] 37.1 Typecheck, lint (13 peringatan), tes, build, 36 kombinasi rute, zoom 200%, dua flag, fokus dan motion lulus lokal. Transfer cover 7.905.081 → 522.352 byte. H1 About identik secara visual.
+- [ ] 37.2 Pembaca layar dan smoke isi preview terautentikasi.
+
+### Group 38 · Req 49 — Keputusan rilis dan pemulihan
+
+- [ ] 38.1 Menunggu persetujuan Adam. Minta persetujuan eksplisit, jalankan checklist rilis sesuai prosedur pemilik lalu verifikasi produksi. Jika regresi, ikuti prosedur pemulihan yang diotorisasi dan uji ulang.
+
+## Persetujuan Final Run Adam
+
+Implementasi Req 45–49 disetujui hanya untuk Git Preview portfolio-refresh. CV Inggris satu kolom, PDF dan DOCX, dua cover Home, H1 About dan kartu sosial 1200×630. Contact menjadi bagian pertama /services dengan #contact tetap, tautan Explore freelance services ↓ menuju #services di bawahnya hanya bila layanan aktif. Pertahankan form, tautan penawaran, fokus dan reduced motion. Uji kedua flag. Uji manusia dan pelaksanaan rilis produksi tetap di luar izin.
