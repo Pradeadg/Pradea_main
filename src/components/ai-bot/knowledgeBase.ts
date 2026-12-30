@@ -1,4 +1,4 @@
-import { profile } from "../../data/profile";
+import { profile, PROFILE_EXPERIENCE } from "../../data/profile";
 import {
   brandMotionTools,
   earlierTools,
@@ -21,29 +21,51 @@ export interface ChatMessage {
   text: string;
   timestamp: string;
   whatsappButton?: boolean;
+  followUp?: string;
 }
 
 export function getAIResponse(userPrompt: string): {
   text: string;
   whatsappButton?: boolean;
+  followUp?: string;
 } {
   const q = userPrompt.toLowerCase().trim();
 
-  // 1. Hold on case studies / unavailable project metrics
-  if (
-    q.includes("case study") ||
-    q.includes("studi kasus") ||
-    q.includes("metric") ||
-    q.includes("sus") ||
-    q.includes("ctr") ||
-    q.includes("pilot") ||
-    q.includes("proyek") ||
-    q.includes("project") ||
-    q.includes("portfolio") ||
-    q.includes("portofolio")
-  ) {
+  if (q === "what did adam build for fazch?") {
     return {
-      text: `Detailed case study metrics and individual project breakdowns aren’t available through this assistant right now.\n\nYou can browse the Selected Work section on this page or reach out via the Contact section if you’d like Adam to walk through relevant work.`,
+      text: "Adam designed the storefront in Figma and built it with Next.js. Shoppers can check sizes, stock and shipping on mobile, and the owner can publish collections. FAZCH is **Pre-launch**.",
+      followUp: "How does Credit Risk work?",
+    };
+  }
+  if (q === "how does credit risk work?") {
+    return {
+      text: "The dashboard concept shows why a case was flagged, how confident the model is and who can act. A decision log keeps the review traceable.",
+      followUp: "Skills & experience",
+    };
+  }
+
+  if (/\b(metrics?|sus|ctr|pilots?)\b/.test(q)) {
+    return { text: "I can walk you through the designs, but I can’t verify those results from the portfolio.", followUp: "Explore Adam's projects" };
+  }
+
+  if (/fazch|credit risk|case stud|studi kasus|proyek|project|port[o]?folio/.test(q)) {
+    return {
+      text: "Here are two of Adam’s projects:\n\n[FAZCH](/work/fazch) · **Pre-launch**\nA mobile storefront for Muslim clothing, including matching outfits for fathers and sons.\n\n[Credit Risk Management Dashboard](/work/credit-risk-management) · **Concept**\nA dashboard that helps reviewers see why a case was flagged and who can act.",
+      followUp: "What did Adam build for FAZCH?",
+    };
+  }
+
+  if (q === "skills & experience") {
+    return {
+      text: `Adam has **${PROFILE_EXPERIENCE.yearsLabel}** and has focused on product and UI/UX design since ${PROFILE_EXPERIENCE.uiuxFocusStartYear}. He designs in Figma and builds with Next.js, Tailwind CSS and Supabase.`,
+      followUp: "Explore Adam's projects",
+    };
+  }
+
+  if (/freelance|services?/.test(q)) {
+    return {
+      text: services.map(s => `**${s.name}**\n${s.description}`).join("\n\n"),
+      followUp: "Contact Adam",
     };
   }
 
@@ -70,7 +92,7 @@ export function getAIResponse(userPrompt: string): {
     q.includes("contact") ||
     q.includes("kontak") ||
     q.includes("whatsapp") ||
-    q.includes("wa") ||
+    /\bwa\b/.test(q) ||
     q.includes("telepon") ||
     q.includes("phone") ||
     q.includes("email") ||
@@ -81,17 +103,12 @@ export function getAIResponse(userPrompt: string): {
     q.includes("kerjasama") ||
     q.includes("reach") ||
     q.includes("role") ||
-    q.includes("remote") ||
-    q.includes("freelance") ||
-    q.includes("service")
+    q.includes("remote")
   ) {
-    const serviceSummary = services
-      .map((s) => `• **${s.name}:** ${s.description}`)
-      .join("\n");
-
     return {
-      text: `Adam is **open to remote Product & UI/UX roles** and select freelance projects.\n\n**Freelance Services:**\n${serviceSummary}\n\n**Direct Contact:**\n• **WhatsApp:** [${profile.whatsappLabel}](https://wa.me/${profile.whatsapp})\n• **Email:** ${profile.email}\n• **LinkedIn:** [Adam Teja Diwangsa](${profile.linkedin})\n• **Behance:** [Adam Teja Diwangsa](${profile.behance})`,
+      text: `Email Adam at [${profile.email}](mailto:${profile.email}) or message him on WhatsApp. For a project, a short brief and your timeline are a good start.`,
       whatsappButton: true,
+      followUp: "Freelance services",
     };
   }
 

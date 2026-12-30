@@ -280,6 +280,20 @@ check(
 );
 const contactAns = getAIResponse("How can I contact him?");
 check(contactAns.whatsappButton === true && contactAns.text.includes("pradea.dg@gmail.com"), "AI KB: contact response returns WhatsApp CTA and email");
+const projects = getAIResponse("Explore Adam's projects");
+check(["[FAZCH](/work/fazch)", "Pre-launch", "[Credit Risk Management Dashboard](/work/credit-risk-management)", "Concept"]
+  .every(term => projects.text.includes(term)) && !/\d|%/.test(projects.text),
+  "Req 53: project summaries link both studies without invented results");
+for (const [question, expected, next] of [
+  ["Explore Adam's projects", "storefront", "Next.js"],
+  ["Skills & experience", "creative design", "FAZCH"],
+  ["Freelance services", "Brand & Graphic Design", "WhatsApp"],
+  ["Contact Adam", "mailto:", "Product & UI/UX Design"],
+]) {
+  const answer = getAIResponse(question);
+  check(answer.text.includes(expected) && getAIResponse(answer.followUp ?? "").text.includes(next),
+    `Req 53: ${question} and follow-up`);
+}
 const holdAns = getAIResponse("Tell me about Ngelola and SUS 94.2%");
 check(
   !holdAns.text.toLowerCase().includes("ngelola") &&

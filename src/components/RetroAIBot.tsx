@@ -108,6 +108,7 @@ export default function RetroAIBot() {
         text: response.text,
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
         whatsappButton: response.whatsappButton,
+        followUp: response.followUp,
       };
 
       setMessages((prev) => [...prev, botMsg]);
@@ -152,6 +153,9 @@ export default function RetroAIBot() {
             const linkMatch = part.match(/^\[(.*?)\]\((.*?)\)$/);
             if (linkMatch) {
               const [, label, url] = linkMatch;
+              if (url.startsWith("/work/")) {
+                return <Link key={pIdx} href={url} onClick={close}>{label}</Link>;
+              }
               return (
                 <a
                   key={pIdx}
@@ -240,10 +244,7 @@ export default function RetroAIBot() {
               {msg.sender === "bot" && <span className={styles.orb} aria-hidden="true" />}
               <div>
                 <div className={styles.message} data-testid={msg.sender === "user" ? "user-bubble" : "bot-bubble"}>
-                  {renderFormattedText(msg.text)}
-                  {msg.sender === "bot" && messages[index - 1]?.text === PRESET_PROMPT_CHIPS[0] && (
-                    <Link href="/#work" onClick={close}>Selected Work ↗</Link>
-                  )}
+                  {msg.sender === "bot" ? renderFormattedText(msg.text) : <p>{msg.text}</p>}
                   {msg.sender === "bot" && messages[index - 1]?.text === PRESET_PROMPT_CHIPS[1] && (
                     <Link href="/about#skills" onClick={close}>View skills ↗</Link>
                   )}
@@ -254,14 +255,20 @@ export default function RetroAIBot() {
                   )}
                 </div>
                 <small>{msg.timestamp}</small>
+                {msg.followUp && index === messages.length - 1 && (
+                  <button className={styles.follow} data-testid="follow-up"
+                    onClick={() => { handleSend(msg.followUp); feed.current?.focus(); }}>
+                    {msg.followUp}<ArrowUpRight aria-hidden="true" />
+                  </button>
+                )}
               </div>
             </div>
           ))}
-          {active && isTyping && <div className={styles.thinking} data-testid="three-dot-wave-indicator" role="status">Thinking <span>•••</span></div>}
+          {active && isTyping && <div className={styles.thinking} data-testid="three-dot-wave-indicator" role="status"><span className={styles.orb} aria-hidden="true" />Thinking…</div>}
         </div>
 
         <div className={styles.dock}>
-          <form onSubmit={e => { e.preventDefault(); handleSend(); }}>
+          <form aria-busy={isTyping} onSubmit={e => { e.preventDefault(); handleSend(); }}>
             <input ref={inputRef} type="text" aria-label="Message Adam’s assistant" placeholder="Ask about Adam…"
               value={inputValue} onChange={e => setInputValue(e.target.value)} />
             <button type="submit" disabled={!inputValue.trim() || isTyping} aria-label="Send prompt"><Send /></button>

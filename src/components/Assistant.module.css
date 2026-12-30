@@ -19,7 +19,7 @@
   --paper: var(--color-white);
   --ink: var(--color-wine-2);
   --accent: var(--color-violet-6);
-  --shade: color-mix(in srgb, var(--accent) 11%, transparent);
+  --shade: color-mix(in srgb, var(--accent) 8%, transparent);
   position: fixed;
   inset: auto 24px 24px auto;
   z-index: var(--z-modal);
@@ -32,7 +32,10 @@
   overflow: hidden;
   border: none;
   border-radius: 28px;
-  background: linear-gradient(165deg, var(--color-violet-12), var(--paper) 36%, var(--paper) 70%, var(--color-violet-12));
+  background:
+    radial-gradient(ellipse 85% 38% at 40% 8%, var(--color-violet-12), transparent),
+    radial-gradient(ellipse 95% 38% at 100% 100%, var(--color-violet-12), transparent),
+    var(--paper);
   color: var(--ink);
   box-shadow: 0 16px 64px var(--shade);
   font: inherit;
@@ -66,6 +69,8 @@
 .welcome { text-align: center; padding: 12px 5px; }
 .orb {
   display: block;
+  position: relative;
+  overflow: hidden;
   width: 86px;
   aspect-ratio: 1;
   margin: 5px auto 24px;
@@ -76,12 +81,27 @@
     linear-gradient(135deg, var(--color-violet-10), var(--color-violet-8) 50%, var(--accent));
   box-shadow: inset 0 0 10px var(--paper), 0 9px 26px var(--shade);
 }
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse at 30% 65%, var(--color-violet-7), transparent 42%),
+    radial-gradient(ellipse at 65% 30%, var(--paper), transparent 37%),
+    radial-gradient(ellipse at 70% 70%, var(--color-violet-10), transparent 42%);
+}
 .welcome h2 { color: inherit; font-size: clamp(20px, 5vw, 25px); font-weight: 600; letter-spacing: -.045em; line-height: 1.18; }
 .welcome p { margin: 8px 0 24px; color: var(--color-wine-6); }
-.choices { display: grid; gap: 9px; }
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .choices button {
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: flex-start;
-  padding: 13px 15px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  padding: 14px;
   gap: 12px;
   border-radius: 16px;
   background: var(--paper);
@@ -90,7 +110,30 @@
   text-align: left;
 }
 .choices svg { color: var(--accent); }
-.choices svg:last-child { margin-left: auto; width: 16px; }
+.choices svg:first-child {
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--color-violet-12);
+}
+.choices svg:last-child { position: absolute; top: 15px; right: 12px; width: 16px; color: var(--color-wine-6); }
+.choices button:last-child:nth-child(odd) { grid-column: 1 / -1; align-items: center; }
+.panel .follow {
+  gap: 6px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--color-violet-12);
+  color: var(--accent);
+  font-size: 14px;
+  text-align: left;
+}
+.follow svg { flex: none; }
+@media (max-width: 359px) {
+  .choices { grid-template-columns: 1fr; gap: 8px; }
+  .choices button { flex-direction: row; align-items: center; gap: 8px; padding-right: 30px; }
+}
 .user, .answer { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 16px; }
 .user { justify-content: flex-end; }
 .user > div, .answer > div { min-width: 0; max-width: 88%; }
@@ -98,15 +141,18 @@
 .message {
   background: var(--paper);
   box-shadow: 0 3px 16px var(--shade);
-  padding: 12px 15px;
-  border-radius: 4px 19px 19px;
+  padding: 13px 16px;
+  border-radius: 7px 19px 19px;
   overflow-wrap: anywhere;
 }
-.user .message { background: var(--accent); color: var(--paper); border-radius: 19px 4px 19px 19px; }
+.user .message { background: var(--accent); color: var(--paper); border-radius: 19px 7px 19px 19px; }
 .message :is(p, strong, a, em) { color: inherit; }
-.message a { text-decoration: underline; }
+.message a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .message > a { display: inline-flex; align-items: center; min-height: 44px; }
 .panel small, .thinking, .dock p { display: block; font-size: 12px; color: var(--color-wine-6); margin-top: 6px; }
+.panel small { font-size: 11px; margin: 4px 6px 0; }
+.thinking { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.thinking .orb { width: 30px; margin: 0; }
 .user small { text-align: right; }
 .dock { padding: 10px 16px 15px; text-align: center; }
 .dock form {
@@ -118,6 +164,8 @@
   box-shadow: 0 6px 18px var(--shade);
 }
 .dock input { flex: 1; min-width: 0; font-size: 16px; padding: 0 12px; border-radius: 26px; }
+.dock form:has(input:focus) { border-color: transparent; outline: 2px solid var(--accent); }
+.dock input:focus { outline: none; box-shadow: none; }
 .dock input::placeholder { color: var(--color-wine-7); }
 .dock button, .dock button:hover { background: var(--accent); color: var(--paper); }
 .dock button:disabled { background: var(--color-violet-11); color: var(--accent); }
@@ -130,19 +178,34 @@
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     border-radius: 0;
   }
-  .welcome { max-width: 410px; margin: auto; padding-top: 7vh; }
+  .welcome { max-width: 410px; margin: auto; padding-top: 11vh; }
 }
 @media (max-height: 680px) {
   .bar { padding-block: 2px; }
   .welcome { padding: 0; }
   .welcome .orb { width: 48px; margin: 0 auto 12px; }
   .welcome p { margin: 4px 0 14px; }
-  .choices button { padding: 8px 12px; font-size: 14px; }
+  .choices button { padding-block: 6px; font-size: 14px; }
   .dock { padding-block: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .user, .answer { animation: arrive .22s ease-out; }
-  .thinking span { animation: pulse .4s ease-in-out; }
+  .welcome, .user, .answer, .thinking, .follow { animation: arrive .26s ease-out; }
+  .welcome .orb { animation: breathe 2.4s ease-in-out 2; }
+  .welcome .orb::before { animation: swirl 4.8s linear 1; }
+  .thinking .orb { animation: breathe .65s ease-in-out 2; }
+  .thinking .orb::before { animation: swirl 1s linear 1; }
+  .panel button { transition: transform .16s, box-shadow .2s, background-color .2s; }
+  .dock button:enabled svg { animation: arrive .2s ease-out; }
+  .dock form[aria-busy="true"] button svg { animation: send .3s ease-out; }
+  @media (hover: hover) {
+    .choices button:hover, .panel .follow:hover, .dock button:enabled:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 19px var(--shade);
+    }
+  }
+  .panel button:enabled:active { transform: scale(.96); }
 }
-@keyframes arrive { from { opacity: 0; transform: translateY(5px); } }
-@keyframes pulse { 50% { opacity: .35; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(7px); } }
+@keyframes breathe { 50% { transform: scale(1.055); } }
+@keyframes swirl { to { transform: rotate(1turn); } }
+@keyframes send { 45% { opacity: .2; transform: translate(5px, -5px); } }

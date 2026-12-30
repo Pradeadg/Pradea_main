@@ -569,3 +569,5 @@ Gunakan hero Credit Risk bersama untuk enam detail termasuk arsip, Quick Overvie
 Menggantikan warna Req 52. Pertahankan siluet, pakai token putih dan aksen situs, orb, salam dua baris, empat saran dan percakapan dengan input tetap. Panel desktop mengambang, ponsel mengikuti viewport visual dan safe area. Pertahankan mesin jawaban, tautan dan reset. Uji fokus, sentuh, keyboard, reduced motion serta tiga keadaan di empat ukuran. Hanya Git Preview.
 
 Terima jika empat prompt (proyek, keahlian dan pengalaman, jasa, kontak) memberi hasil dari pengetahuan lama, kembali dapat melanjutkan percakapan, reset menghapusnya, Escape memulihkan fokus dan input tetap dapat dijangkau saat viewport menyusut.
+
+Req 53 lanjutan. Empat kartu menjawab langsung dan menawarkan pertanyaan lanjutan. Tampilkan FAZCH (Pre-launch) dan konsep Credit Risk beserta dua tautan studi kasus. Gunakan hanya fakta portofolio tanpa klaim hasil atau riset baru. Pertahankan API, arsitektur dan pengaman.

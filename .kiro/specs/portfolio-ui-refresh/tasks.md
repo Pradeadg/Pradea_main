@@ -484,3 +484,5 @@ Menggantikan warna Req 52. Pertahankan siluet, pakai token putih dan aksen situs
 
 - [x] Req 53 • Tiga keadaan di empat ukuran, keyboard, sentuh emulasi, navigasi sembilan rute, fokus, reduced motion, scroll, resize, axe dialog, typecheck, lint, tes dan build. Bukti chat-ui-133c175cf13841458a04f25a73b7faed.
 - [ ] Uji keyboard virtual dan safe area pada perangkat fisik serta tinjauan visual Adam. Produksi di luar izin.
+
+- [x] Req 53 lanjutan. Uji empat alur dan saran lanjutan, dua studi kasus, fokus, sentuh, keyboard, reduced motion dan overflow di 1440x900, 768x1024, 390x844 dan 320x568. Simpan gambar sebelum/sesudah dan rekaman tanpa suara. Jalankan typecheck, lint, tes dan build sebelum Git Preview.
