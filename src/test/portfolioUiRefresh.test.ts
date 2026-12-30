@@ -31,11 +31,11 @@ assert(baseCss.includes("body[data-fast-entry] .reveal"), "Req 19.2: base.css de
 const heroTsx = read("src/components/sections/Hero.tsx");
 const heroCss = read("src/components/sections/Hero.module.css");
 assert(
-  heroTsx.includes("<WordReveal text={profile.intro} />") && heroTsx.includes("aria-label={profile.headline}"),
+  heroTsx.includes("<WordReveal text={profile.hero.description} />") && heroTsx.includes("aria-label={profile.headline}"),
   "Req 9.4: Hero subtitle uses WordReveal and H1 exposes single accessible label"
 );
 assert(
-  heroCss.includes("padding: clamp(88px, 11vw, 140px) 0 clamp(48px, 6vw, 80px);"),
+  heroCss.includes("padding: 126px 0 42px;") && !/min-height:\s*(100dvh|7em)/.test(heroCss),
   "Req 9.1: Hero uses updated above-the-fold desktop padding"
 );
 
@@ -121,14 +121,25 @@ const proseCss = read("src/components/case-study/Prose.module.css");
 const retroBotTsx = read("src/components/RetroAIBot.tsx");
 const aiModalTsx = read("src/components/ai-bot/AIChatModal.tsx");
 
+const store = visibleWork.find(item => item.slug === "fazch");
+assert(store?.role === "Product Designer & AI-Assisted Developer" && store.status === "Pre-launch" && store.caseStudy?.currentStatus.statusBadge === store.status &&
+  store.caseStudy.overview.lead.includes("shipped it myself") &&
+  caseStudyHeroTsx.includes('id="quick-overview"') && caseStudyHeroTsx.includes('href="#overview"') &&
+  ["390pdp.png", "390variant.png", "1440catalog.png"].every(file =>
+    caseStudyHeroTsx.includes(file) && fs.existsSync(path.join(root, "public/projects/fazch", file))),
+  "Req 39: solo Pre-launch case study, overview and public evidence");
 assert(!workTsx.includes("ProjectModal"), "Req 12.10: Work section removes ProjectModal pop-up");
 assert(
   workCardTsx.includes("work-cursor") &&
     workCardTsx.includes("href={href}") &&
     workCardTsx.includes("TransitionLink") &&
     workCardTsx.includes("data-work-img") &&
-    workCss.includes("aspect-ratio: 16/9;"),
-  "Req 13.5 & 23.8: WorkCard uses TransitionLink, data-work-img, work-cursor, and keeps 16:9 on /"
+    workCss.includes("aspect-ratio: 2.15;") && workCss.includes("aspect-ratio: 1.35;") &&
+    workCss.includes("object-fit: contain;") &&
+    workTsx.includes('["fazch", "credit-risk-management"].includes(item.slug)') &&
+    workTsx.indexOf(".map(") < workTsx.indexOf(".filter(") &&
+    workCardTsx.includes("Featured · Pre-launch") && workCardTsx.includes("View case study <span"),
+  "Req 13.5 & 23.8: WorkCard uses TransitionLink, data-work-img, work-cursor, and Req 37 responsive media with two Home projects"
 );
 assert(
   workPageTsx.includes("generateStaticParams") && workPageTsx.includes("<CaseStudyLayout"),

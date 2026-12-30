@@ -479,3 +479,25 @@ Tempatkan wrapper wordmark sebelum container dalam footer. Gunakan inline-size f
 ## Pembaruan FAZCH (20 Desember 2026, mengesampingkan aturan katalog sebelumnya)
 
 Gunakan data EN Portfolio/src/data/fazch.ts dan lima aset publik sesuai CaseStudyFramework dan portfolioData. Petakan 01–11 ke template terstruktur dan 12 More Work ke NextProject. Pisahkan eksplorasi awal, uji lokal sintetis, staging dan pemeriksaan produksi. Pertahankan margin, warna berdasarkan indeks katalog aktif, PageTransition, Lenis, TOC, CTA dan footer. Static params mencakup lima slug aktif dan arsip Ngelola yang noindex.
+
+## Group 25 — Run 1 · Fase 1 dan 4
+
+Req 36. Hero mengikuti konten, target desktop 585–675px, partikel dengan fallback solid. Nav Work, Experience, About, Resume dan Contact, Services di footer. Menu adaptif dengan Escape, inert dan safe area. Gunakan resolver origin pradeaiklan.vercel.app, localhost hanya pengembangan, metadata per path, Person, robots dan delapan URL XML. Ngelola tetap noindex. about.png 731×731, Twitter summary.
+
+## 14. Run 2 — Desain usulan, belum diimplementasikan
+
+### 14.1 Group 26 / Req 37 — Selected Work
+
+Pertahankan Plus Jakarta Sans, token gelap, aksen violet/kuning dan identitas tiap proyek. Seleksi lokal di Work.tsx setelah pemetaan indeks katalog agar palet tidak bergeser. Jangan mengubah getVisibleWork atau getRoutableWork. WorkCard memakai satu TransitionLink yang mengaitkan media dan label CTA, nama aksesibel mencakup judul. Pertahankan target animasi gambar, WorkCursor hanya pelengkap. Kelompokkan status → judul → kontribusi di kiri, CTA di kanan, bertumpuk di ponsel. Label usulan “I designed, built and shipped FAZCH on my own.” dan “UI/UX · Design system”, tanpa klaim hasil.
+
+Wireframe 2A menguji slot 2,25:1 desktop, 1,8:1 tablet, 1,35:1 ponsel dengan contain dan latar token, jarak 40/40/28/28px. Ini hipotesis, bukan rasio wajib. Periksa keterbacaan media asli dan ruang kosong di samping, utamakan isi yang terbaca. Bandingkan tinggi artikel tanpa transform, bukan seluruh section tiga vs dua proyek.
+
+### 14.2 Group 27 / Req 38 — Career Journey
+
+Experience.tsx dan Sections.module.css tetap memakai data/experience.ts tanpa perubahan fakta. Ganti grid kartu dengan baris berseparator. Desktop dan tablet memakai kolom role/company, dates/type, ikon +/− dekoratif. Ponsel menumpuk empat field dengan ruang ikon terpisah. Gunakan details/summary native untuk rincian dan grup terdahulu, tanpa kontrol interaktif bersarang di summary. Kunci stabil berdasarkan perusahaan dan tanggal. Jangan memakai tinggi maksimum tetap. Uji perubahan ukuran konten dengan Lenis dan ScrollReveal, fokus terlihat setelah grup berubah. Tidak memaksa tiga pekerjaan masuk satu layar 320.
+
+### 14.3 Group 28 / Req 39 — FAZCH
+
+Gunakan cabang khusus FAZCH pada CaseStudyHero dan CaseStudyLayout. Ringkasan kiri dan bukti kanan pada desktop, ringkasan dahulu di tablet/ponsel. Satu H1. Tampilkan konteks belanja keluarga dan publikasi koleksi, serta peran Product Designer & AI-Assisted Developer. Adam menangani sendiri desain, pengembangan dan shipping FAZCH. Gunakan “I designed, built and shipped FAZCH on my own.” Pertahankan tautan #overview untuk proses 01, beri ringkasan ID berbeda. Pertahankan TableOfContents, offset Req 36 dan deep link lain.
+
+Keputusan Adam untuk 2A dan 2C adalah Pre-launch. Catatan historis terpisah mencakup “18 December 2026 release” dan label “Live Product” di data/fazch.ts. Jangan menarik kesimpulan tentang peluncuran komersial. Adam mengizinkan penggunaan screenshot publik FAZCH untuk implementasi portofolio mendatang. Pilihan dari inventaris 30 Desember 2026 di folder store adalah 390pdp.png untuk Quick Overview, lalu 1440catalog.png dan 390variant.png untuk Detailed Design Process. Tampilkan gambar utuh dengan alt dan caption inventaris. Pertahankan pemberitahuan foto varian Cokelat Tanah belum tersedia. Keranjang kosong hanya menunjukkan keadaan kosong. Checkout belum diuji. Adam akan menambahkan buktinya kemudian tanpa menghambat implementasi. Jangan menyimpulkan transaksi, pembayaran atau hasil bisnis.

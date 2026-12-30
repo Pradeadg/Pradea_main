@@ -358,3 +358,34 @@ Output: kode + daftar file yang diubah + hasil cek task di group ini.
 ## Pembaruan FAZCH (20 Desember 2026, mengesampingkan aturan katalog sebelumnya)
 
 - [x] Ganti slot kedua dengan FAZCH dan simpan arsip langsung. Verifikasi enam route, sitemap, tiga kartu, lima gambar, tautan produk, TOC, CTA, Back, Prev/Next dan reduced motion di Chrome 1440/375/320 serta lint, tsc, test dan build terisolasi.
+
+## Group 25 — Run 1 · Fase 1 dan 4
+
+- [x] 25.1 Hero dan navigasi sesuai Req 36.
+- [x] 25.2 Metadata per rute dan resolver.
+- [x] 25.3 Uji lokal, empat viewport, keyboard, motion, zoom, PDF, HTML dan DOM. Tahan untuk review manusia.
+
+## Group 26 — Run 2A · Selected Work (Req 37, approved, verified locally)
+
+- [x] 26.1 P0 Terapkan Pre-launch dan kontribusi mandiri Adam dari desain, pengembangan hingga shipping sesuai 28.1. Uji pilihan fit dengan aset yang diizinkan. Batasi seleksi di src/components/sections/Work.tsx tanpa mengubah data global.
+- [x] 26.2 P0 Susun WorkCard.tsx dan Work.module.css, pertahankan WorkCursor, TransitionLink serta palet. Periksa media, satu CTA dan urutan fokus.
+- [x] 26.3 P0 Perbarui hanya ekspektasi Home tiga → dua di src/test/portfolioUiRefresh.test.ts dan copyV2.test.ts bila relevan. Verifikasi dua slug, pengukuran dua kartu, Anvieo langsung, lima proyek aktif, arsip dan Next/Prev.
+
+## Group 27 — Run 2B · Career Journey (Req 38, approved, verified locally)
+
+- [x] 27.1 P0 Cocokkan tujuh record src/data/experience.ts. Terapkan Layout B di src/components/sections/Experience.tsx dan Sections.module.css tanpa perubahan data.
+- [x] 27.2 P0 Tambahkan regresi 3+4, semua detail tertutup awal, empat field terbaca, lokasi dan fakta lengkap, dua periode freelance tetap berbeda. Uji keyboard, sentuh, buka semua, resize dan anchor setelah ekspansi.
+
+## Group 28 — Run 2C · FAZCH (Req 39, approved, verified locally)
+
+- [x] 28.1 P0 Persetujuan akhir Adam menetapkan peran Product Designer & AI-Assisted Developer. Terapkan Pre-launch dan atribusi tunggal kepada Adam untuk desain, pengembangan dan shipping. Pisahkan riwayat rilis 18 Desember 2026 dan label “Live Product” dari status komersial yang tidak disimpulkan. Gunakan screenshot publik FAZCH yang sudah diizinkan Adam sesuai inventaris 2C. Checkout belum diuji. Bukti dari Adam menyusul dan tidak menghambat implementasi. Jangan mengganti bukti yang hilang dengan mockup.
+- [x] 28.2 P0 Setelah persetujuan implementasi, susun dua lapisan di src/data/fazch.ts serta src/components/case-study/CaseStudyHero.tsx, CaseStudyLayout.tsx dan modul CSS terkait khusus FAZCH.
+- [x] 28.3 P0 Uji H1 tunggal, konsistensi badge, 01–11, TableOfContents, Back dan deep link, alt, caption, kecocokan sumber dan regresi template proyek lain.
+
+### Gerbang QA setiap grup setelah persetujuan
+
+- [x] Untuk masing-masing grup jalankan tsc --noEmit, lint, npm test dan build terisolasi. Bandingkan screenshot empat viewport Req 37–39, zoom 200%, keyboard, sentuh, normal dan reduced motion, kontras, overflow serta fokus. Periksa Hero dan CTA Req 36, menu/Escape, Resume dan Contact sembilan rute, hash CV, canonical, OG/Twitter, delapan URL sitemap dan noindex arsip. Catat hasil aktual sebelum mencentang. Skills, Certifications dan rekonsiliasi CV ditunda ke Run 3.
+
+Verifikasi lokal 30 Desember 2026 (27 → 26 → 28). Empat viewport × dua mode gerak, zoom 200%, 571 tes kedua suite UI dan copy, lint 0 error dan 13 peringatan, build berhasil. Bukti Run2-QA.zip, verified/ dan report.md. Checkout, perangkat fisik dan review manusia belum diuji. Tanpa deploy.
+
+- [x] Validasi akhir label FAZCH sesuai persetujuan Adam. Typecheck, lint (13 peringatan), tes, build, empat viewport dalam dua mode gerak, tujuh gambar, zoom 200% dan sembilan rute lulus lokal. Preview Git otomatis disetujui hanya untuk portfolio-refresh. Produksi tetap main. Review ponsel Adam dan checkout masih tertunda.

@@ -437,3 +437,44 @@ Presentasi ajakan Home dan About pada 31.5 mengikuti Req 32. Isi, aksi dan irama
 ## Pembaruan FAZCH (20 Desember 2026, mengesampingkan aturan katalog sebelumnya)
 
 Req 23, 30 dan 35. Home tepat tiga kartu Anvieo → FAZCH (/work/fazch) → Credit Risk Management Dashboard. FAZCH menggantikan slot dan warna Ngelola. Pertahankan lima proyek aktif termasuk Shin Tech dan Creator Vault. Ngelola tetap sebagai arsip langsung /work/ngelola-document-platform tanpa Prev/Next dan di luar sitemap.
+
+## Group 25 — Run 1 · Fase 1 dan 4
+
+Req 36. Persetujuan 30 Desember 2026 hanya mengganti ketentuan Hero, navigasi dan SEO yang bertentangan. Tampilkan identitas, H1 tunggal, deskripsi, pengalaman, Work → Download CV → Contact dan status sesuai copy pemilik. Ketiga aksi utuh pada 1440×900 dan 768×1024, dua pertama pada 390×844, Work pada 320×568. Label Selected Work terlihat di desktop. Resume PDF tab baru di sembilan rute. Pertahankan isi, arsip, flag dan aset. Tidak boleh rilis mandiri.
+
+## Run 2 — Usulan 30 Desember 2026, menunggu persetujuan implementasi
+
+Req 37–39 hanya merevisi tampilan yang disebutkan setelah disetujui. Pertahankan Group 25 / Req 36, seluruh sejarah dan perilaku lain. Uji pada 1440×900, 768×1024, 390×844 dan 320×568 dengan font siap, DPR 1, normal dan reduce. Nol overflow horizontal dokumen, tidak ada teks terpotong atau fokus tertutup nav/chat, urutan baca dan Tab logis, fokus terlihat, target sentuh minimal 44×44, kontras teks biasa ≥4,5:1 dan besar ≥3:1.
+
+### Requirement 37 — Run 2A · Selected Work
+
+**User Story:** Sebagai recruiter, saya ingin membandingkan kontribusi dan status sebelum membuka proyek.
+
+#### Acceptance Criteria
+
+1. Home #work saja menggantikan pilihan tiga kartu Req 35 dengan tepat dua kartu lebar penuh dalam urutan FAZCH (Featured, Pre-launch), Credit Risk Management Dashboard (Concept). Sembunyikan Anvieo sementara hanya dari daftar ini. Pertahankan data, riwayat kerja, akses langsung, SEO, sitemap dan navigasi antarproyek.
+2. Setiap kartu menampilkan judul, status teks, kontribusi berbasis sumber (FAZCH dikerjakan sendiri oleh Adam dari desain, pengembangan hingga shipping) dan “View case study” tanpa hover. Satu tujuan tautan semantik per kartu dengan nama proyek unik. Enter, klik dan sentuh menuju slug yang sama, Back kembali ke konteks Work.
+3. Media tidak terdistorsi. Tidak ada elemen UI penting hilang pada 320/390. Bandingkan dua kartu yang sama dari batas atas media FAZCH sampai akhir kartu Credit Risk termasuk satu gap. Sasaran tinggi tidak melebihi baseline 1632/1120/998/902px berurutan, tanpa memangkas teks untuk mengejar angka.
+4. Pertahankan identitas gelap, token, palet per proyek, gutter, transisi dan ticker. Anvieo tetap dapat dipulihkan lewat seleksi Home saja.
+
+### Requirement 38 — Run 2B · Career Journey
+
+**User Story:** Sebagai recruiter, saya ingin membaca peran terkini tanpa membuka rincian pekerjaan terdahulu.
+
+#### Acceptance Criteria
+
+1. Layout B Minimal Editorial List memakai separator horizontal. Tiga baris langsung tersedia tanpa interaksi sesuai urutan sumber, Anvieo, Self-employed (Nov 2024), PT Shin Teknologi Indonesia. Boleh scroll alami pada layar pendek.
+2. Peran, perusahaan, tanggal dan tipe kerja terlihat pada setiap baris yang ditampilkan. Deskripsi, tanggung jawab, capaian dan alat tertutup secara default untuk semua pekerjaan. Lokasi dan seluruh fakta dipertahankan.
+3. “Earlier Design Experience (4)” tertutup awal. Saat dibuka tampil empat Graphic Designer dalam urutan sumber, Self-employed (Nov 2019), Dika’s Studio, PT S.I.P Media dan PT Corona Promo. Tepat tujuh record unik, jangan menggabungkan dua periode Self-employed atau mengubah periode tumpang tindih.
+4. Enter, Space dan sentuh membuka/menutup satu rincian secara mandiri, status diumumkan, fokus tetap di kontrol, isi tersembunyi tidak masuk urutan Tab. Uji buka semua lalu tutup grup. Pertahankan #experience dan kualifikasi creative design.
+
+### Requirement 39 — Run 2C · FAZCH
+
+**User Story:** Sebagai recruiter, saya ingin memahami kontribusi dan batas bukti sebelum mendalami proses desain.
+
+#### Acceptance Criteria
+
+1. Pada /work/fazch tampilkan satu H1 FAZCH dan Pre-launch sebelum gambar besar pada layar awal keempat ukuran. Recruiter Quick Overview menyebut masalah, pengguna, peran Product Designer & AI-Assisted Developer sesuai persetujuan akhir Adam, periode 2025–2026, pekerjaan mandiri Adam dari desain, pengembangan hingga shipping, keputusan serta batas verifikasi. Tautan “Detailed design process” mendahului media panjang dan fokus ke proses.
+2. Lapisan kedua mempertahankan 01–11, TOC, ID lama, permalink, navigasi kembali dan antarproyek. Pisahkan temuan, hipotesis, konsep awal, uji sintetis, staging dan observasi publik. Jangan menyimpulkan konversi, peluncuran atau keberhasilan transaksi dari halaman yang dapat diakses.
+3. Adam mengizinkan screenshot publik FAZCH dipakai di portofolio saat implementasi disetujui. Gunakan hanya bukti terverifikasi dengan URL, tanggal, viewport, state, alt dan caption. Keranjang kosong tidak mewakili checkout. Checkout belum diuji dan bukti menyusul dari Adam tanpa menghambat implementasi. Jangan mengklaim transaksi, pembayaran atau hasil yang belum diuji. Pertahankan riwayat verifikasi.
+4. Selaraskan status kartu, ringkasan dan badge dengan arahan Pre-launch sesuai jawaban Adam. Catat rilis 18 Desember 2026 dan label historis “Live Product” secara terpisah tanpa menyimpulkan peluncuran komersial. Jangan mengubah status proyek lain, metadata publik atau template studi kasus lain.
